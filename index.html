@@ -1549,7 +1549,7 @@ function killed(t){
     if(!foes.some(f=>f.boss&&f!==t&&f.hp>0)){banner=foes.filter(f=>f.boss).length>1?"Boss vaincus !":"Boss vaincu !";bannerT=2;boss=null;mines.forEach(m=>m.life=Math.min(m.life,.01));shells=[];
       foes.filter(f=>!f.boss&&f.hp>0).forEach(f=>{f.hp=0;burst(f.x,f.y,20,true);if(!f.ty.drone&&!f.ty.jet)wrecks.push({x:f.x,y:f.y,a:f.a,tu:f.t,s:f.s,sm:0})});toSpawn=0}
     else{banner=t.name[0].toUpperCase()+t.name.slice(1)+" détruit !";bannerT=1.6}}
-  const m=t.elite?2:1;score+=t.ty.pts*m;kills++;meta.kills=(meta.kills||0)+1;if(meta.kills===100||meta.kills===1000)checkMetaAch();else if(meta.kills%25===0)saveMeta();if(t.boss){ach("boss1");st.runBoss=(st.runBoss||0)+1;meta.bossN=(meta.bossN||0)+1;if(XMAS&&!SEA()){meta.xq=meta.xq||{b:0};if(!meta.xq.claimed&&(meta.xq.b||0)<XQ_N){meta.xq.b=(meta.xq.b||0)+1;showToast(meta.xq.b>=XQ_N?"<b>QUÊTE DE NOËL RÉUSSIE !</b>🎁 Va dans « Événement de Noël » pour choisir ton skin":`<b>QUÊTE DE NOËL</b>🎄 Boss de Noël battus : ${meta.xq.b}/${XQ_N}`)}}saveMeta()}
+  const m=t.elite?2:1;score+=t.ty.pts*m;kills++;meta.kills=(meta.kills||0)+1;if(meta.kills===100||meta.kills===1000)checkMetaAch();else if(meta.kills%25===0)saveMeta();if(t.boss){ach("boss1");st.runBoss=(st.runBoss||0)+1;meta.bossN=(meta.bossN||0)+1;if(XMAS&&!SEA()&&!xqBanned()){meta.xq=meta.xq||{b:0};if(!meta.xq.claimed&&(meta.xq.b||0)<XQ_N){meta.xq.b=(meta.xq.b||0)+1;showToast(meta.xq.b>=XQ_N?"<b>QUÊTE DE NOËL RÉUSSIE !</b>🎁 Va dans « Événement de Noël » pour choisir ton skin":`<b>QUÊTE DE NOËL</b>🎄 Boss de Noël battus : ${meta.xq.b}/${XQ_N}`)}}saveMeta()}
   combo=comboT>0?combo+1:1;comboT=2.2;
   if(combo>=5)ach("combo5");
   if(combo>=2){sfx("combo");float(W/2,H*.3,COMBO[Math.min(5,combo)],"#ffcf5a",1);xp+=12*combo}
@@ -2988,7 +2988,8 @@ const SKPOOL=[
  [{id:"gold",n:"Or massif (blason royal)",fx:"gold"},{id:"galaxy",n:"Galaxie",fx:"galaxy"},{id:"ghost",n:"Fantôme",fx:"ghost"},{id:"rainbow",n:"Arc-en-ciel",fx:"rainbow"},{id:"dragon",n:"Dragon",fx:"dragon"}]];
 const skHash=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0};
 const XSKINS=[{id:"cane",n:"Sucre d'orge",d:"Rayures rouges et blanches avec un fil vert"},{id:"sweater",n:"Pull de Noël",d:"Tricot rouge, zigzags verts et flocons"},{id:"ginger",n:"Pain d'épices",d:"Biscuit doré, glaçage et boutons en sucre"},{id:"lights",n:"Guirlande lumineuse",d:"Vert sapin et ampoules qui clignotent"},{id:"gift",n:"Papier cadeau",d:"Papier doré, ruban vert et nœud"}];
-const XQ_N=70;
+const XQ_N=70,XQ_BAN=["hehehe","amg","enzo"];
+function xqBanned(){const K=tk();return !!(K&&XQ_BAN.includes(K.key))}
 function xSkinObj(id,veh){const x=XSKINS.find(q=>q.id===id);if(!x)return null;return {id,n:x.n,fx:"x_"+id,key:"XMS:"+id+":"+veh,tier:3,price:0,reward:1,veh}}
 function skinsOf(veh){if(meta&&meta.xskin&&meta.xskin.veh===veh){const r=skinsOf0(veh),o=xSkinObj(meta.xskin.id,veh);if(o)r.push(o);return r}return skinsOf0(veh)}
 function skinsOf0(veh){const K=TANKS[veh];if(!K)return[];const h=skHash(veh),out=[];
@@ -3558,11 +3559,11 @@ setInterval(()=>{const ov=$("ov");if(ov&&!ov.hidden&&!MENU.raf){MENU.last=0;MENU
   $("xmasBack").addEventListener("click",()=>{sfx("click");$("xmasov").hidden=true;$("ov").hidden=false})})();
 /* ===== Quête de Noël : 1 skin de Noël au choix, sur 1 char au choix ===== */
 let XR={step:0,id:null,veh:null},xrRAF=0;
-function xqTanks(){return (meta.tanks||[]).filter(k=>{const K=TANKS[k];return K&&!K.naval&&!K.plane&&!K.heli&&!K.removed})}
+function xqTanks(){return (meta.tanks||[]).filter(k=>{const K=TANKS[k];return K&&!K.naval&&!K.plane&&!K.heli&&!K.removed&&!XQ_BAN.includes(k)})}
 function renderXQ(){const q=meta.xq||{b:0},n=Math.min(XQ_N,q.b||0),el=$("xQuest");if(!el)return;
   let h=`<h3>🎯 Quête de Noël</h3><p>Bats <b>${XQ_N} boss de Noël</b> (Bonhomme de neige, Traîneau, Sapin…). Récompense : <b>choisis 1 skin de Noël parmi 5</b> et mets-le sur <b>1 char de ton choix</b>. Ces skins ne s'achètent pas avec des diamants.</p>`;
   if(q.claimed&&meta.xskin){const x=XSKINS.find(s=>s.id===meta.xskin.id),K=TANKS[meta.xskin.veh];h+=`<p>✔ Récompense obtenue : <b>${x?x.n:""}</b> sur <b>${K?K.name:""}</b>. Tu peux l'équiper dans le garage.</p>`}
-  else{h+=`<div class="xqbar"><i style="width:${n/XQ_N*100}%"></i></div><p><b>${n}/${XQ_N}</b> boss de Noël battus</p>`;if(n>=XQ_N)h+=`<button class="go" id="xqClaim">🎁 Choisir ma récompense</button>`}
+  else{h+=`<div class="xqbar"><i style="width:${n/XQ_N*100}%"></i></div><p><b>${n}/${XQ_N}</b> boss de Noël battus</p>`+(XQ_BAN.includes(meta.tank)?`<p>⚠️ Ton char actuel (${TANKS[meta.tank].name}) ne compte pas pour la quête. Zoulion, marpp_AMG et Enzo ne peuvent pas faire la quête de Noël.</p>`:"");if(n>=XQ_N)h+=`<button class="go" id="xqClaim">🎁 Choisir ma récompense</button>`}
   h+=`<div class="xqsk">${XSKINS.map(s=>`<div><canvas width="160" height="110" data-x="${s.id}"></canvas>${s.n}</div>`).join("")}</div>`;
   el.innerHTML=h;const v=xqTanks()[0]||"sherman";el.querySelectorAll("canvas").forEach(c=>{try{skinPrev(c,meta.xskin&&q.claimed?meta.xskin.veh:(meta.tank&&xqTanks().includes(meta.tank)?meta.tank:v),"XMS:"+c.dataset.x+":"+v)}catch(e){}});
   const b=$("xqClaim");if(b)b.addEventListener("click",()=>{sfx("click");openXR()})}
