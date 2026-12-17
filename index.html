@@ -2746,7 +2746,7 @@ function render(){
     if(ti===2){ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(x-3,y-6,4,0,7);ctx.arc(x+6,y-2,3,0,7);ctx.fill()}
     if(ti===1&&v%3===0){ctx.fillStyle="#e86a9a";ctx.beginPath();ctx.arc(x+4,y-4,2,0,7);ctx.arc(x-6,y+3,2,0,7);ctx.fill()}}
   ctx.globalAlpha=1;
-  if(P&&P.hp>0&&tk().plane&&(tk().missile||tk().heli)&&!(tk().gun2&&st.gMode)&&state==="play"){const h=radarA(),R=480,lock=radarFoe(P.x,P.y,P.a,h,R);ctx.save();ctx.globalAlpha=lock?.16:.08;ctx.fillStyle=lock?"#ff6a4a":"#5fd0ff";ctx.beginPath();ctx.moveTo(P.x,P.y);ctx.arc(P.x,P.y,R,P.a-h,P.a+h);ctx.closePath();ctx.fill();ctx.globalAlpha=lock?.5:.25;ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=1.5;ctx.stroke();
+  if(P&&P.hp>0&&tk().plane&&(tk().missile||tk().heli)&&!(tk().gun2&&st.gMode)&&state==="play"){const h=radarA(),R=480,lock=radarFoe(P.x,P.y,P.a,h,R);ctx.save();ctx.globalAlpha=lock?.05:.025;ctx.fillStyle=lock?"#ff6a4a":"#5fd0ff";ctx.beginPath();ctx.moveTo(P.x,P.y);ctx.arc(P.x,P.y,R,P.a-h,P.a+h);ctx.closePath();ctx.fill();ctx.globalAlpha=lock?.18:.1;ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=1;ctx.stroke();
     if(lock){ctx.globalAlpha=.9;ctx.strokeStyle="#ff6a4a";ctx.lineWidth=2;const r=16*lock.s+6;ctx.strokeRect(lock.x-r,lock.y-r,2*r,2*r)}ctx.restore()}
   if(P&&P.hp>0&&tk().plane&&!P.hid)skinned(P,mySkin(),tk(),()=>drawPlane(P));
   for(const q of OTH){const Q=q.p;if(Q&&Q.hp>0&&Q.s){const v=VEH;VEH=q.veh;try{skinned(Q,q.skin,tk(),()=>{if(tk().plane)drawPlane(Q);else drawTank(Q,tk().col,tk().dk,true)})}finally{VEH=v}}}
