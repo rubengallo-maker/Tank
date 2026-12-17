@@ -890,7 +890,7 @@ const THREAT=["Menace faible","Menace modérée","Menace élevée","Menace sév�
 const COMBO=["","","Double !","Triple !","Quadruple !","Carnage !"];
 const RG=[20,15,11,8,6],SH=[30,24,18,13];const rgv=i=>i<5?RG[i]:Math.max(1.5,6-(i-4)*.75),shv=i=>i<4?SH[i]:Math.max(3,13-(i-3)*2);
 const P_=(d,c)=>`<path d="${d}" fill="${c}"/>`;
-const RAD0=15,RADS=10;const radarA=()=>(RAD0+RADS*(st.lv.radar||0))*Math.PI/180;
+const RAD0=150,RADS=0;const radarA=()=>RAD0*Math.PI/180; // radar à 300°
 function radarFoe(x,y,a,half,range){let b=null,bd=1e9;for(const f of foes)if(f.hp>0&&!(f.spawn>0)&&!(f.inv>0)){const q=Math.hypot(f.x-x,f.y-y);if(q<range&&q<bd&&Math.abs(ang(a,Math.atan2(f.y-y,f.x-x)))<=half){bd=q;b=f}}return b}
 const ICON={
   mortar:'<path d="M10 36l10-14 6 4-10 14z" fill="#7d726a"/><circle cx="12" cy="38" r="4" fill="#4b443f"/><path d="M22 20C24 8 34 6 38 14" stroke="#ffcf5a" stroke-width="2" fill="none" stroke-dasharray="3 3"/><circle cx="38" cy="16" r="3.5" fill="#2a2622"/>',
@@ -1542,7 +1542,7 @@ function offerUp(){
 }
 function drawCards(){
   const MAXU=5,own=UPS.filter(u=>st.lv[u.id]>0).length;
-  const pool=UPS.filter(u=>(own<MAXU||st.lv[u.id]>0)&&((st.lv[u.id]||0)<u.max||tk().nolim)&&!(u.id==='drone'&&tk().plane)&&!(u.id==='radar'&&!(tk().plane&&(tk().missile||tk().heli)))&&!(u.id==='mine'&&tk().plane)&&!(u.id==='multi'&&tk().plane)&&!(u.id==='bounce'&&tk().zs)).sort(()=>Math.random()-.5).slice(0,3);
+  const pool=UPS.filter(u=>(own<MAXU||st.lv[u.id]>0)&&((st.lv[u.id]||0)<u.max||tk().nolim)&&!(u.id==='drone'&&tk().plane)&&u.id!=='radar'&&!(u.id==='mine'&&tk().plane)&&!(u.id==='multi'&&tk().plane)&&!(u.id==='bounce'&&tk().zs)).sort(()=>Math.random()-.5).slice(0,3);
   $("upp").innerHTML=own>=MAXU?`Tu as déjà tes <b>5 améliorations</b> : tu peux seulement les renforcer.`:`Choisis une amélioration pour ton ${SEA()?"bateau":AIR()?"avion":"char"}. <b>${own}/${MAXU}</b> améliorations différentes`;
   if(!pool.length){if(P.hp<st.maxhp){P.hp=Math.min(st.maxhp,P.hp+pendingUps);float(P.x,P.y-20,"Réparé !","#9fdc5a")}pendingUps=0;$("up").hidden=true;state="play";return}
   $("cards").innerHTML=pool.map(u=>{const l=st.lv[u.id]||0;return`<button class="card${l?"":" new"}" data-id="${u.id}"><svg viewBox="0 0 44 44" aria-hidden="true">${upI(u)}</svg><b>${upN(u)}<em>${l?`niv. ${l} → ${l+1}`:"nouveau"} / ${tk().nolim?"∞":u.max}</em></b><small>${upD(u,l)}</small></button>`}).join("");
@@ -3309,14 +3309,14 @@ function aiFor(e,dt){const run=()=>{if(e.boss)bossAI(e,dt);else enemyAI(e,dt)};
   for(const q of everyone())if(q.p&&q.p.hp>0){const d=Math.hypot(q.p.x-e.x,q.p.y-e.y);if(d<bd){bd=d;b=q}}
   return b?runAs(b,run):run()}
 function upOffer(q){if(!q.st||!q.conn)return;try{asPl(q,()=>{const own=UPS.filter(u=>st.lv[u.id]>0).length,K=tk();
-  const pool=UPS.filter(u=>(own<5||st.lv[u.id]>0)&&((st.lv[u.id]||0)<u.max||K.nolim)&&!(u.id==='drone'&&K.plane)&&!(u.id==='radar'&&!(K.plane&&(K.missile||K.heli)))&&!(u.id==='mine'&&K.plane)&&!(u.id==='multi'&&K.plane)&&!(u.id==='bounce'&&K.zs)).sort(()=>Math.random()-.5).slice(0,3);
+  const pool=UPS.filter(u=>(own<5||st.lv[u.id]>0)&&((st.lv[u.id]||0)<u.max||K.nolim)&&!(u.id==='drone'&&K.plane)&&u.id!=='radar'&&!(u.id==='mine'&&K.plane)&&!(u.id==='multi'&&K.plane)&&!(u.id==='bounce'&&K.zs)).sort(()=>Math.random()-.5).slice(0,3);
   if(!pool.length)return;const o=pool.map(u=>u.id);(q.offers=q.offers||[]).push(o);netSendTo(q,{t:"up",opts:o.map(id=>[id,st.lv[id]||0]),own,nolim:!!K.nolim,rank})})}catch(e){}}
 function guestShowUp(){const m=NET.upq[0];if(!m)return;$("uph").textContent="Rang "+m.rank+" !";
   $("upp").innerHTML=m.own>=5?"Tu as déjà tes <b>5 améliorations</b> : tu peux seulement les renforcer.":`Choisis ton amélioration. <b>${m.own}/5</b> améliorations différentes`;
   $("cards").innerHTML=m.opts.map(([id,l])=>{const u=UPS.find(x=>x.id===id);if(!u)return"";return`<button class="card${l?"":" new"}" data-id="${u.id}"><svg viewBox="0 0 44 44" aria-hidden="true">${upI(u)}</svg><b>${upN(u)}<em>${l?`niv. ${l} → ${l+1}`:"nouveau"} / ${m.nolim?"∞":u.max}</em></b><small>${upD(u,l)}</small></button>`}).join("");
   $("reroll").hidden=true;$("up").hidden=false;sfx("levelup")}
 function plUpgrade(q){if(!q.st)return;asPl(q,()=>{const own=UPS.filter(u=>st.lv[u.id]>0).length,K=tk();
-  const ok=UPS.filter(u=>(own<5||st.lv[u.id]>0)&&((st.lv[u.id]||0)<u.max||K.nolim)&&!(u.id==='drone'&&K.plane)&&!(u.id==='radar'&&!(K.plane&&(K.missile||K.heli)))&&!(u.id==='mine'&&K.plane)&&!(u.id==='multi'&&K.plane)&&!(u.id==='bounce'&&K.zs));
+  const ok=UPS.filter(u=>(own<5||st.lv[u.id]>0)&&((st.lv[u.id]||0)<u.max||K.nolim)&&!(u.id==='drone'&&K.plane)&&u.id!=='radar'&&!(u.id==='mine'&&K.plane)&&!(u.id==='multi'&&K.plane)&&!(u.id==='bounce'&&K.zs));
   if(!ok.length)return;const u=ok[Math.floor(Math.random()*ok.length)];try{u.f(st);st.lv[u.id]=(st.lv[u.id]||0)+1;netSendTo(q,{t:"msg",s:"Amélioration : "+upN(u)})}catch(e){}})}
 /* carte symétrique, apparitions, zones */
 function spawnCell(i){const m=NET.mode;
