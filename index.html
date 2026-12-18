@@ -265,7 +265,7 @@ body.land .gunbtn{position:fixed;left:auto;top:auto;transform:none;right:max(14p
 .medals{color:var(--sand);font-weight:700}
 .sh3{font:400 18px "Black Ops One",sans-serif;color:var(--sand);margin:8px 0 0;text-align:left}
 .card.sel{border-color:var(--sand);background:#323820}
-.card.tkc{grid-template-columns:78px minmax(0,1fr)}
+.card.tkc{grid-template-columns:78px minmax(0,1fr)}.tkgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tkgrid .card.tkc{grid-template-columns:1fr;justify-items:center;text-align:center;gap:6px;padding:10px 8px}.tkgrid .tkc .thumb{grid-row:auto;width:100%;height:78px}.tkgrid .tkc b{font-size:14px}.tkt{font-size:12px;color:#c9c19a}
 .card img.thumb{grid-row:1/5;width:78px;height:48px;object-fit:contain}
 .card .stats{grid-column:2;display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;color:var(--mute)}
 .bars{display:inline-flex;gap:2px;margin-left:4px;vertical-align:middle}
@@ -1062,7 +1062,7 @@ const TANKS={
   f16:{key:"f16",name:"F-16 Fighting Falcon",country:"États-Unis",flag:"us",year:1978,plane:1,missile:1,gun2:1,jx:"f16",d:"Le premier avion de la campagne Avion, offert. Petit chasseur agile : le bouton change de mode entre missiles guidés et canon (100 obus, puis il refroidit 20 secondes).",hp:6,sp:1.4,dmg:1,cd:1.9,s:1.05,col:"#9aa2ab",dk:"#545b63",cost:0,hull:"plane",hl:14,hw:11,tur:"none",tox:0,bw:3,len:14},
   m2000:{key:"m2000",name:"Mirage 2000",country:"France",flag:"fr",year:1984,plane:1,missile:1,gun2:1,jx:"m2000",d:"Chasseur français à aile delta : très rapide et vif. Missiles guidés ou canon (bouton de mode). Moins blindé que les autres.",hp:5,sp:1.6,dmg:2,cd:1.7,s:1.05,col:"#8e98a4",dk:"#4c545e",cost:1500,hull:"plane",hl:15,hw:12,tur:"none",tox:0,bw:3,len:14},
   f18:{key:"f18",name:"F/A-18E Super Hornet",country:"États-Unis",flag:"us",year:2001,plane:1,missile:1,gun2:1,jx:"f18",d:"Chasseur de la marine américaine, solide et bien armé : plus de blindage, missiles guidés ou canon (bouton de mode).",hp:8,sp:1.3,dmg:2,cd:1.75,s:1.12,col:"#8a929c",dk:"#4a525a",cost:3000,hull:"plane",hl:15,hw:12,tur:"none",tox:0,bw:3,len:14},
-  typhoon:{key:"typhoon",name:"Eurofighter Typhoon",country:"Royaume-Uni",flag:"gb",year:2003,plane:1,missile:1,gun2:1,jx:"typhoon",d:"Chasseur européen avec des petites ailes à l'avant (canards) : très rapide et puissant. Missiles guidés ou canon (bouton de mode).",hp:7,sp:1.65,dmg:2,cd:1.6,s:1.1,col:"#8c949c",dk:"#4a5058",cost:5000,hull:"plane",hl:15,hw:12,tur:"none",tox:0,bw:3,len:14},
+  typhoon:{key:"typhoon",name:"Eurofighter Typhoon",country:"Royaume-Uni",flag:"uk",year:2003,plane:1,missile:1,gun2:1,jx:"typhoon",d:"Chasseur européen avec des petites ailes à l'avant (canards) : très rapide et puissant. Missiles guidés ou canon (bouton de mode).",hp:7,sp:1.65,dmg:2,cd:1.6,s:1.1,col:"#8c949c",dk:"#4a5058",cost:5000,hull:"plane",hl:15,hw:12,tur:"none",tox:0,bw:3,len:14},
   f22:{key:"f22",name:"F-22 Raptor",country:"États-Unis",flag:"us",year:2005,plane:1,missile:1,gun2:1,jx:"f22",d:"Le chasseur furtif le plus fort de la campagne : blindé, rapide et ses missiles font plus de dégâts. Missiles guidés ou canon (bouton de mode).",hp:9,sp:1.7,dmg:3,cd:1.5,s:1.15,col:"#7c848c",dk:"#40464c",cost:8000,hull:"plane",hl:16,hw:13,tur:"none",tox:0,bw:3,len:14},
   f35:{key:"f35",name:"F-35B Lightning II",country:"États-Unis",flag:"us",year:2015,plane:1,missile:1,hover:1,bossUp:1.15,d:"Avion furtif à décollage vertical (avec lui, les boss sont 15 % plus durs) : appuie sur « Vol stationnaire » pour t'arrêter en l'air et tourner vers ta cible. Seuls les drones, les missiles et la DCA peuvent le toucher.",hp:7,sp:1.5,dmg:2,cd:1.754,s:1.1,col:"#a3a6ab",dk:"#5d6066",cost:25000,
     hull:"plane",hl:15,hw:14,tur:"none",tox:0,bw:3,len:14},
@@ -2877,9 +2877,10 @@ function thumb(id){
 }
 function renderShop(){
   $("shopm").textContent=meta.medals;$("shopg").textContent=meta.gems||0;$("medN").textContent=meta.medals;
-  let h='<h3 class="sh3">'+(SEA()?"Bateaux (taille réelle comparée)":AIR()?"Avions et hélicoptères":"Chars")+'</h3>';
+  let h='<h3 class="sh3">'+(SEA()?"Bateaux (taille réelle comparée)":AIR()?"Avions et hélicoptères":"Chars")+'</h3><div class="tkgrid">';
   for(const id of Object.keys(TANKS).sort((a,b)=>(SEA()||AIR())?((TANKS[a].cost||0)-(TANKS[b].cost||0)):0)){const K=TANKS[id],own=meta.tanks.includes(id),sel=meta.tank===id;if(K.removed||(K.secret&&!own)||(campOf(K)!==CAMP()))continue;
-    h+=`<button class="card tkc${sel?" sel":""}" data-tank="${id}" ${!own&&meta.medals<K.cost?"disabled":""}><img class="thumb" src="${thumb(id)}" alt=""><b>${svgFlag(K.flag)}${K.name}</b><small>${K.country} · ${K.year}${K.lenM?" · "+K.lenM+" m de long":""} — ${K.d}</small><span class="stats">${tstats(K).map(([n,v])=>`<span>${n}${bars(v)}</span>`).join("")}</span><span class="cost">${sel?"Choisi":own?"Choisir":"Débloquer : "+K.cost+" médailles"}${own?` · 🎨 ${mySkin(id)?skinDef(mySkin(id)).n:"Skins"}`:""}</span></button>`}
+    h+=`<button class="card tkc${sel?" sel":""}" data-tank="${id}" ${!own&&meta.medals<K.cost?"disabled":""}><img class="thumb" src="${thumb(id)}" alt=""><b>${svgFlag(K.flag)}${K.name}</b><span class="tkt">${sel?"✔ Choisi":own?"":"🔒 "+K.cost+" médailles"}</span></button>`}
+  h+='</div>';
   h+='<h3 class="sh3">Expérience</h3>';
   h+=MUP.map(u=>{const l=ml(u.id),mx=l>=u.max,c=mcost(u);
     return`<button class="card${mx?" maxed":""}" data-id="${u.id}" ${mx||meta.medals<c?"disabled":""}><svg viewBox="0 0 44 44" aria-hidden="true">${ICON[u.icon]}</svg><b>${u.name}<em>niv. ${l} / ${u.max}</em></b><small>${u.d} (actuel : +${l*10} %)</small><span class="cost">${mx?"Niveau max":c+" médailles"}</span></button>`}).join("");
