@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Assaut blindé</title>
+<title>Assaut blindé — Aperçu Arbre dans le jeu</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -209,7 +209,7 @@ canvas{display:block;width:100%;aspect-ratio:480/576;touch-action:none}
 .menu .go{width:100%}
 .mrow{display:flex;gap:10px;margin-top:10px}
 .pbtn{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:10px;border:1px solid #ffffff44;background:#0d0f08aa;color:var(--ink);font-size:17px;font-weight:700;z-index:3;padding:0}
-#toast{position:absolute;left:50%;top:10px;transform:translate(-50%,-120%);opacity:0;transition:transform .35s,opacity .35s;background:#1d2113ee;border:2px solid #d8b878;color:var(--ink);border-radius:12px;padding:8px 14px;z-index:5;font-size:14px;text-align:center;pointer-events:none;max-width:86%}
+#toast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-120%);opacity:0;transition:transform .35s,opacity .35s;background:#1d2113ee;border:2px solid #d8b878;color:var(--ink);border-radius:12px;padding:8px 14px;z-index:90;font-size:14px;text-align:center;pointer-events:none;max-width:86%}#shop.tm~#toast,body:has(#shop.tm:not([hidden])) #toast{top:calc(118px + env(safe-area-inset-top))}
 #toast.on{transform:translate(-50%,0);opacity:1}
 #toast b{color:#ffcf5a;display:block;font-size:12px;letter-spacing:.06em}
 .achl{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;text-align:left;margin:10px 0}
@@ -265,7 +265,18 @@ body.land .gunbtn{position:fixed;left:auto;top:auto;transform:none;right:max(14p
 .medals{color:var(--sand);font-weight:700}
 .sh3{font:400 18px "Black Ops One",sans-serif;color:var(--sand);margin:8px 0 0;text-align:left}
 .card.sel{border-color:var(--sand);background:#323820}
-.card.tkc{grid-template-columns:78px minmax(0,1fr)}.tkgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tkgrid .card.tkc{grid-template-columns:1fr;justify-items:center;text-align:center;gap:6px;padding:10px 8px}.tkgrid .tkc .thumb{grid-row:auto;width:100%;height:78px}.tkgrid .tkc b{font-size:14px}.tkt{font-size:12px;color:#c9c19a}
+.card.tkc{grid-template-columns:78px minmax(0,1fr)}#shop.tm{overflow:hidden}#shop.tm>div>h2,#shop.tm>div>p:not(#secretMsg),#shop.tm #back,#shop.tm .ttip,#shop.tm #mcards>h3{display:none}
+#shop.tm #tvp{position:fixed;left:0;right:0;top:calc(108px + env(safe-area-inset-top));bottom:0;height:auto;margin:0;border:0;border-top:2px solid #6c7a3a;border-radius:0;z-index:20}
+#gbar{position:fixed;left:0;right:0;top:0;height:calc(108px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 10px 0;box-sizing:border-box;display:none;flex-direction:column;justify-content:center;gap:8px;z-index:30;background:linear-gradient(#1f2414,#181b10)}
+#shop.tm #gbar{display:flex}.gr1,.gr2{display:flex;align-items:center;gap:10px}.gr2{gap:8px}#gbar .gb{width:42px;height:42px;border-radius:13px;border:2px solid #6c7a3a;background:#262b1a;color:#f2c45a;font:700 24px system-ui;flex:none}
+#gbar .gs{padding:6px 8px;font-size:14px}#gbar h3{margin:0;font:400 24px Anton,Impact,sans-serif;color:#f2c45a;letter-spacing:1px;flex:1}#gbar .gs{font:700 15px system-ui;color:#f4e6b5;background:#262b1a;border:1px solid #6c7a3a;border-radius:20px;padding:6px 10px;white-space:nowrap}
+.gtab{flex:1;font:700 14px system-ui;color:#1d1f12;background:#e6b43a;border:0;border-radius:12px;padding:10px 6px;box-shadow:0 3px 10px #0006}
+.gpan{position:fixed;top:calc(108px + env(safe-area-inset-top));bottom:0;width:min(88vw,380px);z-index:32;background:#1b1f12f5;border:2px solid #6c7a3a;overflow:auto;padding:14px 14px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;transition:transform .28s ease;-webkit-overflow-scrolling:touch;display:none}
+#shop.tm .gpan{display:block}#gpl{left:0;border-left:0;border-radius:0 16px 16px 0;transform:translateX(-105%)}#gpr{right:0;border-right:0;border-radius:16px 0 0 16px;transform:translateX(105%)}.gpan.on{transform:none!important}
+.gpan h3{margin:4px 0 10px;color:var(--sand)}.gpan .gx{position:sticky;top:0;float:right;width:36px;height:36px;border-radius:10px;border:2px solid #6c7a3a;background:#262b1a;color:#f2c45a;font:700 18px system-ui;z-index:2}
+.gpan .cards{display:grid;gap:10px}.gpan .tkgrid{grid-template-columns:1fr 1fr}
+#tnat{position:absolute;left:0;right:0;top:0;z-index:7;display:flex;gap:6px;overflow-x:auto;padding:8px;background:#1b1f12ee;border-bottom:1px solid #6c7a3a;-webkit-overflow-scrolling:touch;scrollbar-width:none}#tnat button{flex:none;display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:12px;background:#262b1a;border:2px solid #55602f;color:#c9c19a;font:700 13px system-ui;white-space:nowrap}#tnat button svg{width:22px;height:14px}#tnat button.on{background:#e6b43a;border-color:#e6b43a;color:#1d1f12}.tcell{display:flex;flex-direction:column;gap:10px;justify-content:center}.tg{grid-auto-rows:auto}#tst{top:52px!important}#tnat button{flex:1!important;justify-content:center;font-size:14px!important;padding:8px 6px!important}#tnat button.gal.on{background:#3a7ad8!important;border-color:#9ac0ff!important;color:#fff!important}#tnat button.gax.on{background:#c8302a!important;border-color:#ff9a8a!important;color:#fff!important}#tnat button.got.on{background:#6c7a3a!important;border-color:#c9d88a!important;color:#fff!important}#tvp{position:relative;height:min(82vh,820px);margin-left:-10px;margin-right:-10px;overflow:hidden;border:2px solid #6c7a3a;border-radius:16px;background:radial-gradient(ellipse at 30% 0,#2f3620,#14170d 80%);touch-action:none;margin:4px 0 14px}#tst{position:absolute;left:0;top:0;transform-origin:0 0}.tg{display:grid;gap:8px 26px;position:relative;padding:8px}.tln{position:absolute;left:0;top:0;pointer-events:none;z-index:1}.thd{grid-column:1;z-index:1;font:700 15px/1.1 Anton,Impact,sans-serif;letter-spacing:.5px;text-align:center;background:#262b1a;border:2px solid #6c7a3a;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#f4e6b5;padding:4px}.thd span{color:#e6b43a;font-size:20px}.tband{z-index:0;border-radius:12px;margin:-4px -10px;background:rgba(255,255,255,.03)}.tband.o{background:rgba(0,0,0,.14)}.trk{grid-row:1;z-index:1;font:700 18px Anton,Impact,sans-serif;color:#f2c45a;display:flex;align-items:center;justify-content:center;border-bottom:2px solid #6c7a3a}.tn{z-index:2;position:relative;background:#262b1a;border:3px solid #55602f;border-radius:13px;padding:5px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);font:inherit;cursor:pointer;min-width:0}.tn img{width:100%;height:66px;object-fit:contain;pointer-events:none}.tn b{font-size:13px;line-height:1.1;display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap}.tn b svg{width:18px;height:12px}.tn i{font-style:normal;font-size:11px;color:#a9a37f}.tn s{text-decoration:none;font-size:12px;font-weight:700;margin-top:2px;padding:2px 8px;border-radius:20px}.tn.own{border-color:#e6b43a}.tn.own s{background:#e6b43a;color:#1d1f12}.tn.sel{box-shadow:0 0 0 2px #fff6,0 0 18px rgba(230,180,58,.45);background:#353b20}.tn.next{border-color:#5fd06a;box-shadow:0 0 16px rgba(95,208,106,.3)}.tn.next s{background:#2e6b34;color:#d9ffdc}.tn.next.poor s,.tn.buy.poor s{background:#5a3a2a;color:#ffd2c2}.tn.buy{border-color:#5fb0ff;box-shadow:0 0 16px rgba(95,176,255,.3)}.tn.buy s{background:#1f4f7a;color:#d8ecff}.tn.lock{background:#1e2218}.tn.lock img,.tn.lock b,.tn.lock i{filter:grayscale(.6) brightness(.6)}.tn.lock s{background:#3a3e2a;color:#c9c19a}#tzb{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:6px;z-index:5}#tzb button{width:42px;height:42px;border-radius:12px;border:2px solid #e6b43a;background:#262b1acc;color:#f2c45a;font:700 22px system-ui}#tzb button.s{width:auto;padding:0 10px;font-size:13px}#tmsg{position:absolute;left:50%;top:62px;transform:translate(-50%,-8px);opacity:0;transition:.25s;z-index:9;background:#1d2113ee;border:2px solid #e6b43a;border-radius:14px;padding:8px 14px;font-size:14px;font-weight:600;color:#f4e6b5;pointer-events:none;width:max-content;max-width:90%;text-align:center}#tmsg.on{opacity:1;transform:translate(-50%,0)}.ttip{font-size:13px;color:#a9a37f;text-align:center;margin-top:-6px}.upgc{background:#262b1a;border:2px solid #5fb0ff;border-radius:16px;padding:12px 14px;margin:6px 0 14px;text-align:left}.upgc>b{font-size:17px;color:#d8ecff}.upgc p{margin:6px 0;font-size:14px;color:var(--sand)}.upgd{display:flex;gap:6px;margin:8px 0}.upgd i{flex:1;height:9px;border-radius:5px;background:#3a3e2a}.upgd i.on{background:#5fb0ff;box-shadow:0 0 8px #5fb0ff88}.upgs{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:14px;margin:8px 0 10px}.upgs i{font-style:normal;color:#7ee08a;font-weight:700}.upgc .mbtn{width:100%}.upgc .mbtn small{opacity:.75;font-weight:400}.upgmax{color:#7ee08a!important;font-weight:700}
+.bsh{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#3b2a6a,#6a2a7a);border:3px solid #ffd23a;border-radius:18px;padding:10px 12px;margin:4px 0 10px;box-shadow:0 5px 0 #0006}.bstier{width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe06a,#e69a1a);border:3px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#3a1a00;box-shadow:0 4px 0 #0005}.bstier span{font:800 9px system-ui;letter-spacing:1px}.bstier b{font:400 34px Anton,Impact,sans-serif;line-height:1}.bsinfo{flex:1;display:flex;flex-direction:column;gap:6px;text-align:left}.bsbar{position:relative;height:22px;border-radius:12px;background:#1b1030;border:2px solid #000;overflow:hidden}.bsbar u{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#9aff6a,#3ac03a)}.bsbar span{position:relative;display:block;text-align:center;font:800 12px system-ui;color:#fff;line-height:18px;text-shadow:0 1px 2px #000}.bsinfo small{color:#ffe8a0;font-weight:700;font-size:12px}.bstabs{display:flex;gap:8px;margin-bottom:10px}.bstabs button{flex:1;padding:10px 6px;border-radius:14px;border:2px solid #000;background:#3a3e2a;color:#e8dfbf;font:800 14px system-ui;box-shadow:0 4px 0 #0006}.bstabs button.on{background:#ffd23a;color:#2a1a00}.bstabs i{font-style:normal;background:#e23a2a;color:#fff;border-radius:10px;padding:1px 7px;font-size:12px;margin-left:4px}.bstabs i.n{background:#1b1030}.bstrack{position:relative;display:flex;gap:10px;overflow-x:auto;padding:34px 12px 14px;margin:0 -10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}.bsline{position:absolute;left:12px;top:22px;height:8px;width:calc(50 * 106px);border-radius:5px;background:#1b1030}.bsline u{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#3ac03a,#9aff6a)}.bst{flex:none;width:96px;display:flex;flex-direction:column;align-items:center;gap:8px;scroll-snap-align:center;position:relative}.bsn{position:absolute;top:-24px;width:30px;height:30px;border-radius:50%;background:#2a2440;border:3px solid #55507a;color:#c9c3e8;font:800 13px system-ui;display:flex;align-items:center;justify-content:center;z-index:1}.bst.on .bsn{background:#3ac03a;border-color:#fff;color:#fff}.bst.cur .bsn{background:#ffd23a;border-color:#fff;color:#2a1a00;transform:scale(1.15)}.bsc{position:relative;width:96px;height:118px;margin-top:14px;border-radius:16px;border:3px solid #000;background:linear-gradient(180deg,#4a6ad8,#2a3a9a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;box-shadow:0 5px 0 #0007;font:inherit}.bsc.rp{background:linear-gradient(180deg,#2ab8a8,#1a6a7a)}.bsc.big{background:linear-gradient(180deg,#ffb83a,#d86a1a);border-color:#fff}.bsi{font-size:34px;line-height:1;filter:drop-shadow(0 3px 0 #0006)}.bsc b{font:400 24px Anton,Impact,sans-serif;text-shadow:0 2px 0 #000}.bsc small{font:700 10px system-ui;opacity:.85}.bsc:disabled{filter:saturate(.55) brightness(.75)}.bsc.can{filter:none;animation:bsp 1s ease-in-out infinite;box-shadow:0 0 0 3px #ffd23a,0 5px 0 #0007}.bsc.got{filter:grayscale(.7) brightness(.6)}.bsc em{position:absolute;top:-10px;right:-8px;font-style:normal;width:24px;height:24px;border-radius:50%;background:#3ac03a;border:2px solid #fff;font-size:12px;display:flex;align-items:center;justify-content:center}.bsc em.g{background:#e23a2a;font-weight:900}.bsc em.lk{background:#2a2440;font-size:10px}@keyframes bsp{50%{transform:translateY(-4px)}}.bshint{text-align:center;color:#c9c19a;font-size:12px;margin:2px 0 8px}.bsql{display:flex;flex-direction:column;gap:8px}.bsq{background:linear-gradient(180deg,#3a3460,#2a2448);border:2px solid #000;border-radius:14px;padding:10px 12px;box-shadow:0 4px 0 #0006;text-align:left}.bsq.ok{opacity:.65}.bsqt{display:flex;justify-content:space-between;gap:8px;align-items:center}.bsqt b{color:#fff;font-size:14px}.bsqt i{font-style:normal;font-weight:800;color:#9aff6a;font-size:13px;white-space:nowrap}.bsqb{position:relative;height:18px;margin-top:7px;border-radius:10px;background:#1b1030;overflow:hidden;border:1px solid #000}.bsqb u{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#ffd23a,#e69a1a)}.bsqb span{position:relative;display:block;text-align:center;font:800 11px system-ui;color:#fff;line-height:16px;text-shadow:0 1px 2px #000}.bph{display:flex;gap:14px;align-items:center;background:#262b1a;border:2px solid #e6b43a;border-radius:16px;padding:12px;margin:6px 0 12px}.bplv{font:400 46px Anton,Impact,sans-serif;color:#f2c45a;line-height:1;text-align:center;min-width:70px}.bplv small{display:block;font-size:14px;color:#c9c19a}.bpinfo{flex:1;display:flex;flex-direction:column;gap:5px;text-align:left;font-size:13px;color:#c9c19a}.bpinfo b{color:#f4e6b5;font-size:15px}.bpbar{height:12px;border-radius:7px;background:#3a3e2a;overflow:hidden}.bpbar u{display:block;height:100%;background:linear-gradient(90deg,#e6b43a,#ffd86a)}.bpq{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#262b1a;border:2px solid #55602f;border-radius:12px;padding:10px 12px;margin:0 0 8px;text-align:left}.bpq div{display:flex;flex-direction:column;gap:2px;z-index:1}.bpq b{font-size:14px;color:#f4e6b5}.bpq span{font-size:12px;color:#c9c19a}.bpq i{font-style:normal;font-weight:700;font-size:13px;color:#ffd86a;z-index:1;white-space:nowrap}.bpq u{position:absolute;left:0;bottom:0;height:4px;background:#5fd06a}.bpq.ok{border-color:#5fd06a;opacity:.75}.bptr{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.bpl{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px;border-radius:11px;border:2px solid #3a3e2a;background:#1e2218;color:#8a8a70;font:inherit}.bpl b{font-size:13px}.bpl span{font-size:11px;font-weight:700}.bpl .e{opacity:.4}.bpl.on{border-color:#6c7a3a;color:#e8dfbf;background:#262b1a}.bpl.can{border-color:#e6b43a;box-shadow:0 0 12px rgba(230,180,58,.5);color:#fff}.bpl.got{opacity:.55}.bpl.big{border-width:3px}.bpl em{position:absolute;top:-6px;right:-4px;font-style:normal;background:#5fd06a;color:#10200f;border-radius:8px;font-size:10px;padding:1px 4px}#tobp,#toach,#toset{grid-column:span 2!important}.tkgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tkgrid .card.tkc{grid-template-columns:1fr;justify-items:center;text-align:center;gap:6px;padding:10px 8px}.tkgrid .tkc .thumb{grid-row:auto;width:100%;height:78px}.tkgrid .tkc b{font-size:14px}.tkt{font-size:12px;color:#c9c19a}
 .card img.thumb{grid-row:1/5;width:78px;height:48px;object-fit:contain}
 .card .stats{grid-column:2;display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;color:var(--mute)}
 .bars{display:inline-flex;gap:2px;margin-left:4px;vertical-align:middle}
@@ -353,6 +364,11 @@ body.land .gunbtn{position:fixed;left:auto;top:auto;transform:none;right:max(14p
       <p class="setnote">Jusqu'à 4 joueurs, tous sur internet. Chacun joue avec le véhicule de son garage (même campagne que l'hôte).</p>
       <button class="go" id="netBack">Retour</button>
     </div></div>
+    <div class="ov" id="bpov" hidden><div class="menu" style="width:100%">
+      <h2>Battle pass</h2>
+      <div id="bpBody"></div>
+      <button class="go" id="bpBack">Retour</button>
+    </div></div>
     <div class="ov" id="achov" hidden><div class="menu" style="width:100%">
       <h2>Succès</h2>
       <p id="achSum"></p>
@@ -372,7 +388,7 @@ body.land .gunbtn{position:fixed;left:auto;top:auto;transform:none;right:max(14p
       <div class="mpills"><span><b id="mTanks">1/8</b> véhicules</span><span id="mCampP">Campagne Terre</span></div>
       <button class="go" id="cont" hidden>Continuer</button>
       <button class="go" id="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Jouer</button>
-      <div class="mgrid"><button class="mt" id="toshop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6v10H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 20v-6h10v6M7 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Garage</button><button class="mt" id="tocamp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Campagne <small id="tocampL">Terre</small></span></button><button class="mt" id="toonline"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>En ligne</button><button class="mt w" id="toach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Succès</button><button class="mt w" id="toset"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Réglages</button></div>
+      <div class="mgrid"><button class="mt" id="toshop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6v10H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 20v-6h10v6M7 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Garage</button><button class="mt" id="tocamp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Campagne <small id="tocampL">Terre</small></span></button><button class="mt" id="toonline"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>En ligne</button><button class="mt w" id="tobp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-4-7 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 7l1.2 2.5 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z" fill="currentColor"/></svg>Pass</button><button class="mt w" id="toach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Succès</button><button class="mt w" id="toset"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Réglages</button></div>
     </div></div>
     <div class="ov" id="xmasov" hidden><div class="menu" style="width:100%">
       <h2>Événement de Noël</h2>
@@ -419,6 +435,9 @@ body.land .gunbtn{position:fixed;left:auto;top:auto;transform:none;right:max(14p
       <button class="reroll" id="tSkip">Passer le tutoriel</button>
     </div></div>
     <div class="ov" id="shop" hidden><div style="width:100%">
+      <div id="gbar"><div class="gr1"><button class="gb" id="gback" aria-label="Retour">‹</button><h3>Garage</h3><span class="gs">🔬 <b id="gbr">0</b></span><span class="gs">🏅 <b id="gbm">0</b></span><span class="gs">💎 <b id="gbg">0</b></span></div><div class="gr2"><button class="gtab" id="gtl">⭐ Spéciaux · Code</button><button class="gtab" id="gtr">⬆ Expérience</button></div></div>
+      <div class="gpan" id="gpl"><button class="gx" data-close="gpl" aria-label="Fermer">✕</button><div id="gplc"></div><h3>Code secret</h3><div id="gplcode"></div></div>
+      <div class="gpan" id="gpr"><button class="gx" data-close="gpr" aria-label="Fermer">✕</button><div id="gprc" class="cards"></div></div>
       <h2>Garage</h2>
       <p>Choisis ton char et augmente ton gain d'expérience. Tout est gardé d'une partie à l'autre. Tu as <span class="medals" id="shopm">0</span> médailles et <span class="medals" id="shopg">0</span> 💎 diamants (pour les skins).</p>
       <div class="cards" id="mcards"></div>
@@ -429,6 +448,7 @@ body.land .gunbtn{position:fixed;left:auto;top:auto;transform:none;right:max(14p
     <div class="ov" id="skinov" hidden><div class="menu" style="width:100%">
       <h2 id="skt">Skins</h2>
       <p class="setnote">Touche un skin pour l'acheter ou l'équiper. Les skins s'achètent avec des 💎 diamants : tu en gagnes en fin de partie (chars détruits, boss, caisses MUN, niveaux) et en gagnant en ligne. Tu as <b id="skg">0</b> 💎.</p>
+      <div id="upgBox"></div>
       <div id="skl"></div>
       <button class="go" id="skBack">Retour au garage</button>
     </div></div>
@@ -460,13 +480,14 @@ body.land .gunbtn{position:fixed;left:auto;top:auto;transform:none;right:max(14p
     isUnifiedPlanSupported:${this.isUnifiedPlanSupported()}`}constructor(){this.isIOS="undefined"!=typeof navigator&&["iPad","iPhone","iPod"].includes(navigator.platform),this.supportedBrowsers=["firefox","chrome","safari"],this.minFirefoxVersion=59,this.minChromeVersion=72,this.minSafariVersion=605}},el=e=>!e||/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/.test(e),eh=()=>Math.random().toString(36).slice(2),eu={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:["turn:eu-0.turn.peerjs.com:3478","turn:us-0.turn.peerjs.com:3478"],username:"peerjs",credential:"peerjsp"}],sdpSemantics:"unified-plan"},ef=new class extends n{noop(){}blobToArrayBuffer(e,t){let n=new FileReader;return n.onload=function(e){e.target&&t(e.target.result)},n.readAsArrayBuffer(e),n}binaryStringToArrayBuffer(e){let t=new Uint8Array(e.length);for(let n=0;n<e.length;n++)t[n]=255&e.charCodeAt(n);return t.buffer}isSecure(){return"https:"===location.protocol}constructor(...e){super(...e),this.CLOUD_HOST="0.peerjs.com",this.CLOUD_PORT=443,this.chunkedBrowsers={Chrome:1,chrome:1},this.defaultConfig=eu,this.browser=ed.getBrowser(),this.browserVersion=ed.getVersion(),this.pack=s,this.unpack=i,this.supports=function(){let e,t={browser:ed.isBrowserSupported(),webRTC:ed.isWebRTCSupported(),audioVideo:!1,data:!1,binaryBlob:!1,reliable:!1};if(!t.webRTC)return t;try{let n;e=new RTCPeerConnection(eu),t.audioVideo=!0;try{n=e.createDataChannel("_PEERJSTEST",{ordered:!0}),t.data=!0,t.reliable=!!n.ordered;try{n.binaryType="blob",t.binaryBlob=!ed.isIOS}catch(e){}}catch(e){}finally{n&&n.close()}}catch(e){}finally{e&&e.close()}return t}(),this.validateId=el,this.randomToken=eh}};"use strict";var em=new class{get logLevel(){return this._logLevel}set logLevel(e){this._logLevel=e}log(...e){this._logLevel>=3&&this._print(3,...e)}warn(...e){this._logLevel>=2&&this._print(2,...e)}error(...e){this._logLevel>=1&&this._print(1,...e)}setLogFunction(e){this._print=e}_print(e,...t){let n=["PeerJS: ",...t];for(let e in n)n[e]instanceof Error&&(n[e]="("+n[e].name+") "+n[e].message);e>=3?console.log(...n):e>=2?console.warn("WARNING",...n):e>=1&&console.error("ERROR",...n)}constructor(){this._logLevel=0}},e_={},eg=Object.prototype.hasOwnProperty,ey="~";function eC(){}function ev(e,t,n){this.fn=e,this.context=t,this.once=n||!1}function eb(e,t,n,r,i){if("function"!=typeof n)throw TypeError("The listener must be a function");var s=new ev(n,r||e,i),o=ey?ey+t:t;return e._events[o]?e._events[o].fn?e._events[o]=[e._events[o],s]:e._events[o].push(s):(e._events[o]=s,e._eventsCount++),e}function eT(e,t){0==--e._eventsCount?e._events=new eC:delete e._events[t]}function eS(){this._events=new eC,this._eventsCount=0}Object.create&&(eC.prototype=Object.create(null),new eC().__proto__||(ey=!1)),eS.prototype.eventNames=function(){var e,t,n=[];if(0===this._eventsCount)return n;for(t in e=this._events)eg.call(e,t)&&n.push(ey?t.slice(1):t);return Object.getOwnPropertySymbols?n.concat(Object.getOwnPropertySymbols(e)):n},eS.prototype.listeners=function(e){var t=ey?ey+e:e,n=this._events[t];if(!n)return[];if(n.fn)return[n.fn];for(var r=0,i=n.length,s=Array(i);r<i;r++)s[r]=n[r].fn;return s},eS.prototype.listenerCount=function(e){var t=ey?ey+e:e,n=this._events[t];return n?n.fn?1:n.length:0},eS.prototype.emit=function(e,t,n,r,i,s){var o=ey?ey+e:e;if(!this._events[o])return!1;var a,c,p=this._events[o],d=arguments.length;if(p.fn){switch(p.once&&this.removeListener(e,p.fn,void 0,!0),d){case 1:return p.fn.call(p.context),!0;case 2:return p.fn.call(p.context,t),!0;case 3:return p.fn.call(p.context,t,n),!0;case 4:return p.fn.call(p.context,t,n,r),!0;case 5:return p.fn.call(p.context,t,n,r,i),!0;case 6:return p.fn.call(p.context,t,n,r,i,s),!0}for(c=1,a=Array(d-1);c<d;c++)a[c-1]=arguments[c];p.fn.apply(p.context,a)}else{var l,h=p.length;for(c=0;c<h;c++)switch(p[c].once&&this.removeListener(e,p[c].fn,void 0,!0),d){case 1:p[c].fn.call(p[c].context);break;case 2:p[c].fn.call(p[c].context,t);break;case 3:p[c].fn.call(p[c].context,t,n);break;case 4:p[c].fn.call(p[c].context,t,n,r);break;default:if(!a)for(l=1,a=Array(d-1);l<d;l++)a[l-1]=arguments[l];p[c].fn.apply(p[c].context,a)}}return!0},eS.prototype.on=function(e,t,n){return eb(this,e,t,n,!1)},eS.prototype.once=function(e,t,n){return eb(this,e,t,n,!0)},eS.prototype.removeListener=function(e,t,n,r){var i=ey?ey+e:e;if(!this._events[i])return this;if(!t)return eT(this,i),this;var s=this._events[i];if(s.fn)s.fn!==t||r&&!s.once||n&&s.context!==n||eT(this,i);else{for(var o=0,a=[],c=s.length;o<c;o++)(s[o].fn!==t||r&&!s[o].once||n&&s[o].context!==n)&&a.push(s[o]);a.length?this._events[i]=1===a.length?a[0]:a:eT(this,i)}return this},eS.prototype.removeAllListeners=function(e){var t;return e?(t=ey?ey+e:e,this._events[t]&&eT(this,t)):(this._events=new eC,this._eventsCount=0),this},eS.prototype.off=eS.prototype.removeListener,eS.prototype.addListener=eS.prototype.on,eS.prefixed=ey,eS.EventEmitter=eS,e_=eS;var ek=function(e){return e.Data="data",e.Media="media",e}({}),eR=function(e){return e.BrowserIncompatible="browser-incompatible",e.Disconnected="disconnected",e.InvalidID="invalid-id",e.InvalidKey="invalid-key",e.Network="network",e.PeerUnavailable="peer-unavailable",e.SslUnavailable="ssl-unavailable",e.ServerError="server-error",e.SocketError="socket-error",e.SocketClosed="socket-closed",e.UnavailableID="unavailable-id",e.WebRTC="webrtc",e}({}),eP=function(e){return e.NegotiationFailed="negotiation-failed",e.ConnectionClosed="connection-closed",e}({}),ew=function(e){return e.NotOpenYet="not-open-yet",e.MessageToBig="message-too-big",e}({}),eE=function(e){return e.Binary="binary",e.BinaryUTF8="binary-utf8",e.JSON="json",e.None="raw",e}({}),ex=function(e){return e.Message="message",e.Disconnected="disconnected",e.Error="error",e.Close="close",e}({}),eD=function(e){return e.Heartbeat="HEARTBEAT",e.Candidate="CANDIDATE",e.Offer="OFFER",e.Answer="ANSWER",e.Open="OPEN",e.Error="ERROR",e.IdTaken="ID-TAKEN",e.InvalidKey="INVALID-KEY",e.Leave="LEAVE",e.Expire="EXPIRE",e}({});let eI="1.5.5";class eM extends e_.EventEmitter{start(e,t){this._id=e;let n=`${this._baseUrl}&id=${e}&token=${t}`;!this._socket&&this._disconnected&&(this._socket=new WebSocket(n+"&version="+eI),this._disconnected=!1,this._socket.onmessage=e=>{let t;try{t=JSON.parse(e.data),em.log("Server message received:",t)}catch(t){em.log("Invalid server message",e.data);return}this.emit(ex.Message,t)},this._socket.onclose=e=>{this._disconnected||(em.log("Socket closed.",e),this._cleanup(),this._disconnected=!0,this.emit(ex.Disconnected))},this._socket.onopen=()=>{this._disconnected||(this._sendQueuedMessages(),em.log("Socket open"),this._scheduleHeartbeat())})}_scheduleHeartbeat(){this._wsPingTimer=setTimeout(()=>{this._sendHeartbeat()},this.pingInterval)}_sendHeartbeat(){if(!this._wsOpen())return void em.log("Cannot send heartbeat, because socket closed");let e=JSON.stringify({type:eD.Heartbeat});this._socket.send(e),this._scheduleHeartbeat()}_wsOpen(){return!!this._socket&&1===this._socket.readyState}_sendQueuedMessages(){let e=[...this._messagesQueue];for(let t of(this._messagesQueue=[],e))this.send(t)}send(e){if(this._disconnected)return;if(!this._id)return void this._messagesQueue.push(e);if(!e.type)return void this.emit(ex.Error,"Invalid message");if(!this._wsOpen())return;let t=JSON.stringify(e);this._socket.send(t)}close(){this._disconnected||(this._cleanup(),this._disconnected=!0)}_cleanup(){this._socket&&(this._socket.onopen=this._socket.onmessage=this._socket.onclose=null,this._socket.close(),this._socket=void 0),clearTimeout(this._wsPingTimer)}constructor(e,t,n,r,i,s=5e3){super(),this.pingInterval=s,this._disconnected=!0,this._messagesQueue=[],this._baseUrl=(e?"wss://":"ws://")+t+":"+n+r+"peerjs?key="+i}}class eO{startConnection(e){let t=this._startPeerConnection();if(this.connection.peerConnection=t,this.connection.type===ek.Media&&e._stream&&this._addTracksToConnection(e._stream,t),e.originator){let n=this.connection,r={ordered:!!e.reliable},i=t.createDataChannel(n.label,r);n._initializeDataChannel(i),this._makeOffer()}else this.handleSDP("OFFER",e.sdp)}_startPeerConnection(){em.log("Creating RTCPeerConnection.");let e=new RTCPeerConnection(this.connection.provider.options.config);return this._setupListeners(e),e}_setupListeners(e){let t=this.connection.peer,n=this.connection.connectionId,r=this.connection.type,i=this.connection.provider;em.log("Listening for ICE candidates."),e.onicecandidate=e=>{e.candidate&&e.candidate.candidate&&(em.log(`Received ICE candidates for ${t}:`,e.candidate),i.socket.send({type:eD.Candidate,payload:{candidate:e.candidate,type:r,connectionId:n},dst:t}))},e.oniceconnectionstatechange=()=>{switch(e.iceConnectionState){case"failed":em.log("iceConnectionState is failed, closing connections to "+t),this.connection.emitError(eP.NegotiationFailed,"Negotiation of connection to "+t+" failed."),this.connection.close();break;case"closed":em.log("iceConnectionState is closed, closing connections to "+t),this.connection.emitError(eP.ConnectionClosed,"Connection to "+t+" closed."),this.connection.close();break;case"disconnected":em.log("iceConnectionState changed to disconnected on the connection with "+t);break;case"completed":e.onicecandidate=()=>{}}this.connection.emit("iceStateChanged",e.iceConnectionState)},em.log("Listening for data channel"),e.ondatachannel=e=>{em.log("Received data channel");let r=e.channel;i.getConnection(t,n)._initializeDataChannel(r)},em.log("Listening for remote stream"),e.ontrack=e=>{em.log("Received remote stream");let r=e.streams[0],s=i.getConnection(t,n);s.type===ek.Media&&this._addStreamToMediaConnection(r,s)}}cleanup(){em.log("Cleaning up PeerConnection to "+this.connection.peer);let e=this.connection.peerConnection;if(!e)return;this.connection.peerConnection=null,e.onicecandidate=e.oniceconnectionstatechange=e.ondatachannel=e.ontrack=()=>{};let t="closed"!==e.signalingState,n=!1,r=this.connection.dataChannel;r&&(n=!!r.readyState&&"closed"!==r.readyState),(t||n)&&e.close()}async _makeOffer(){let e=this.connection.peerConnection,t=this.connection.provider;try{let n=await e.createOffer(this.connection.options.constraints);em.log("Created offer."),this.connection.options.sdpTransform&&"function"==typeof this.connection.options.sdpTransform&&(n.sdp=this.connection.options.sdpTransform(n.sdp)||n.sdp);try{await e.setLocalDescription(n),em.log("Set localDescription:",n,`for:${this.connection.peer}`);let r={sdp:n,type:this.connection.type,connectionId:this.connection.connectionId,metadata:this.connection.metadata};if(this.connection.type===ek.Data){let e=this.connection;r={...r,label:e.label,reliable:e.reliable,serialization:e.serialization}}t.socket.send({type:eD.Offer,payload:r,dst:this.connection.peer})}catch(e){"OperationError: Failed to set local offer sdp: Called in wrong state: kHaveRemoteOffer"!=e&&(t.emitError(eR.WebRTC,e),em.log("Failed to setLocalDescription, ",e))}}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to createOffer, ",e)}}async _makeAnswer(){let e=this.connection.peerConnection,t=this.connection.provider;try{let n=await e.createAnswer();em.log("Created answer."),this.connection.options.sdpTransform&&"function"==typeof this.connection.options.sdpTransform&&(n.sdp=this.connection.options.sdpTransform(n.sdp)||n.sdp);try{await e.setLocalDescription(n),em.log("Set localDescription:",n,`for:${this.connection.peer}`),t.socket.send({type:eD.Answer,payload:{sdp:n,type:this.connection.type,connectionId:this.connection.connectionId},dst:this.connection.peer})}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to setLocalDescription, ",e)}}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to create answer, ",e)}}async handleSDP(e,t){t=new RTCSessionDescription(t);let n=this.connection.peerConnection,r=this.connection.provider;em.log("Setting remote description",t);try{await n.setRemoteDescription(t),em.log(`Set remoteDescription:${e} for:${this.connection.peer}`),"OFFER"===e&&await this._makeAnswer()}catch(e){r.emitError(eR.WebRTC,e),em.log("Failed to setRemoteDescription, ",e)}}async handleCandidate(e){em.log("handleCandidate:",e);try{await this.connection.peerConnection.addIceCandidate(e),em.log(`Added ICE candidate for:${this.connection.peer}`)}catch(e){this.connection.provider.emitError(eR.WebRTC,e),em.log("Failed to handleCandidate, ",e)}}_addTracksToConnection(e,t){if(em.log(`add tracks from stream ${e.id} to peer connection`),!t.addTrack)return em.error("Your browser does't support RTCPeerConnection#addTrack. Ignored.");e.getTracks().forEach(n=>{t.addTrack(n,e)})}_addStreamToMediaConnection(e,t){em.log(`add stream ${e.id} to media connection ${t.connectionId}`),t.addStream(e)}constructor(e){this.connection=e}}class eL extends e_.EventEmitter{emitError(e,t){em.error("Error:",t),this.emit("error",new eA(`${e}`,t))}}class eA extends Error{constructor(e,t){"string"==typeof t?super(t):(super(),Object.assign(this,t)),this.type=e}}class ej extends eL{get open(){return this._open}constructor(e,t,n){super(),this.peer=e,this.provider=t,this.options=n,this._open=!1,this.metadata=n.metadata}}class eB extends ej{get type(){return ek.Media}get localStream(){return this._localStream}get remoteStream(){return this._remoteStream}_initializeDataChannel(e){this.dataChannel=e,this.dataChannel.onopen=()=>{em.log(`DC#${this.connectionId} dc connection success`),this.emit("willCloseOnRemote")},this.dataChannel.onclose=()=>{em.log(`DC#${this.connectionId} dc closed for:`,this.peer),this.close()}}addStream(e){em.log("Receiving stream",e),this._remoteStream=e,super.emit("stream",e)}handleMessage(e){let t=e.type,n=e.payload;switch(e.type){case eD.Answer:this._negotiator.handleSDP(t,n.sdp),this._open=!0;break;case eD.Candidate:this._negotiator.handleCandidate(n.candidate);break;default:em.warn(`Unrecognized message type:${t} from peer:${this.peer}`)}}answer(e,t={}){if(this._localStream)return void em.warn("Local stream already exists on this MediaConnection. Are you answering a call twice?");for(let n of(this._localStream=e,t&&t.sdpTransform&&(this.options.sdpTransform=t.sdpTransform),this._negotiator.startConnection({...this.options._payload,_stream:e}),this.provider._getMessages(this.connectionId)))this.handleMessage(n);this._open=!0}close(){this._negotiator&&(this._negotiator.cleanup(),this._negotiator=null),this._localStream=null,this._remoteStream=null,this.provider&&(this.provider._removeConnection(this),this.provider=null),this.options&&this.options._stream&&(this.options._stream=null),this.open&&(this._open=!1,super.emit("close"))}constructor(e,t,n){super(e,t,n),this._localStream=this.options._stream,this.connectionId=this.options.connectionId||eB.ID_PREFIX+ef.randomToken(),this._negotiator=new eO(this),this._localStream&&this._negotiator.startConnection({_stream:this._localStream,originator:!0})}}eB.ID_PREFIX="mc_";class eU{_buildRequest(e){let t=this._options.secure?"https":"http",{host:n,port:r,path:i,key:s}=this._options,o=new URL(`${t}://${n}:${r}${i}${s}/${e}`);return o.searchParams.set("ts",`${Date.now()}${Math.random()}`),o.searchParams.set("version",eI),fetch(o.href,{referrerPolicy:this._options.referrerPolicy})}async retrieveId(){try{let e=await this._buildRequest("id");if(200!==e.status)throw Error(`Error. Status:${e.status}`);return e.text()}catch(t){em.error("Error retrieving ID",t);let e="";throw"/"===this._options.path&&this._options.host!==ef.CLOUD_HOST&&(e=" If you passed in a `path` to your self-hosted PeerServer, you'll also need to pass in that same path when creating a new Peer."),Error("Could not get an ID from the server."+e)}}async listAllPeers(){try{let e=await this._buildRequest("peers");if(200!==e.status){if(401===e.status){let e="";throw e=this._options.host===ef.CLOUD_HOST?"It looks like you're using the cloud server. You can email team@peerjs.com to enable peer listing for your API key.":"You need to enable `allow_discovery` on your self-hosted PeerServer to use this feature.",Error("It doesn't look like you have permission to list peers IDs. "+e)}throw Error(`Error. Status:${e.status}`)}return e.json()}catch(e){throw em.error("Error retrieving list peers",e),Error("Could not get list peers from the server."+e)}}constructor(e){this._options=e}}class eF extends ej{get type(){return ek.Data}_initializeDataChannel(e){this.dataChannel=e,this.dataChannel.onopen=()=>{em.log(`DC#${this.connectionId} dc connection success`),this._open=!0,this.emit("open")},this.dataChannel.onmessage=e=>{em.log(`DC#${this.connectionId} dc onmessage:`,e.data)},this.dataChannel.onclose=()=>{em.log(`DC#${this.connectionId} dc closed for:`,this.peer),this.close()}}close(e){if(e?.flush)return void this.send({__peerData:{type:"close"}});this._negotiator&&(this._negotiator.cleanup(),this._negotiator=null),this.provider&&(this.provider._removeConnection(this),this.provider=null),this.dataChannel&&(this.dataChannel.onopen=null,this.dataChannel.onmessage=null,this.dataChannel.onclose=null,this.dataChannel=null),this.open&&(this._open=!1,super.emit("close"))}send(e,t=!1){return this.open?this._send(e,t):void this.emitError(ew.NotOpenYet,"Connection is not open. You should listen for the `open` event before sending messages.")}async handleMessage(e){let t=e.payload;switch(e.type){case eD.Answer:await this._negotiator.handleSDP(e.type,t.sdp);break;case eD.Candidate:await this._negotiator.handleCandidate(t.candidate);break;default:em.warn("Unrecognized message type:",e.type,"from peer:",this.peer)}}constructor(e,t,n){super(e,t,n),this.connectionId=this.options.connectionId||eF.ID_PREFIX+eh(),this.label=this.options.label||this.connectionId,this.reliable=!!this.options.reliable,this._negotiator=new eO(this),this._negotiator.startConnection(this.options._payload||{originator:!0,reliable:this.reliable})}}eF.ID_PREFIX="dc_",eF.MAX_BUFFERED_AMOUNT=8388608;class eN extends eF{get bufferSize(){return this._bufferSize}_initializeDataChannel(e){super._initializeDataChannel(e),this.dataChannel.binaryType="arraybuffer",this.dataChannel.addEventListener("message",e=>this._handleDataMessage(e))}_bufferedSend(e){(this._buffering||!this._trySend(e))&&(this._buffer.push(e),this._bufferSize=this._buffer.length)}_trySend(e){if(!this.open)return!1;if(this.dataChannel.bufferedAmount>eF.MAX_BUFFERED_AMOUNT)return this._buffering=!0,setTimeout(()=>{this._buffering=!1,this._tryBuffer()},50),!1;try{this.dataChannel.send(e)}catch(e){return em.error(`DC#:${this.connectionId} Error when sending:`,e),this._buffering=!0,this.close(),!1}return!0}_tryBuffer(){if(!this.open||0===this._buffer.length)return;let e=this._buffer[0];this._trySend(e)&&(this._buffer.shift(),this._bufferSize=this._buffer.length,this._tryBuffer())}close(e){if(e?.flush)return void this.send({__peerData:{type:"close"}});this._buffer=[],this._bufferSize=0,super.close()}constructor(...e){super(...e),this._buffer=[],this._bufferSize=0,this._buffering=!1}}class ez extends eN{close(e){super.close(e),this._chunkedData={}}_handleDataMessage({data:e}){let t=i(e),n=t.__peerData;if(n)return"close"===n.type?void this.close():void this._handleChunk(t);this.emit("data",t)}_handleChunk(e){let t=e.__peerData,n=this._chunkedData[t]||{data:[],count:0,total:e.total};if(n.data[e.n]=new Uint8Array(e.data),n.count++,this._chunkedData[t]=n,n.total===n.count){delete this._chunkedData[t];let e=function(e){let t=0;for(let n of e)t+=n.byteLength;let n=new Uint8Array(t),r=0;for(let t of e)n.set(t,r),r+=t.byteLength;return n}(n.data);this._handleDataMessage({data:e})}}_send(e,t){let n=s(e);return n instanceof Promise?this._send_blob(n):!t&&n.byteLength>this.chunker.chunkedMTU?void this._sendChunks(n):void this._bufferedSend(n)}async _send_blob(e){let t=await e;if(t.byteLength>this.chunker.chunkedMTU)return void this._sendChunks(t);this._bufferedSend(t)}_sendChunks(e){let t=this.chunker.chunk(e);for(let e of(em.log(`DC#${this.connectionId} Try to send ${t.length} chunks...`),t))this.send(e,!0)}constructor(e,t,r){super(e,t,r),this.chunker=new n,this.serialization=eE.Binary,this._chunkedData={}}}class e$ extends eN{_handleDataMessage({data:e}){super.emit("data",e)}_send(e,t){this._bufferedSend(e)}constructor(...e){super(...e),this.serialization=eE.None}}class eV extends eN{_handleDataMessage({data:e}){let t=this.parse(this.decoder.decode(e)),n=t.__peerData;if(n&&"close"===n.type)return void this.close();this.emit("data",t)}_send(e,t){let n=this.encoder.encode(this.stringify(e));if(n.byteLength>=ef.chunkedMTU)return void this.emitError(ew.MessageToBig,"Message too big for JSON channel");this._bufferedSend(n)}constructor(...e){super(...e),this.serialization=eE.JSON,this.encoder=new TextEncoder,this.decoder=new TextDecoder,this.stringify=JSON.stringify,this.parse=JSON.parse}}class eG extends eL{get id(){return this._id}get options(){return this._options}get open(){return this._open}get socket(){return this._socket}get connections(){let e=Object.create(null);for(let[t,n]of this._connections)e[t]=n;return e}get destroyed(){return this._destroyed}get disconnected(){return this._disconnected}_createServerConnection(){let e=new eM(this._options.secure,this._options.host,this._options.port,this._options.path,this._options.key,this._options.pingInterval);return e.on(ex.Message,e=>{this._handleMessage(e)}),e.on(ex.Error,e=>{this._abort(eR.SocketError,e)}),e.on(ex.Disconnected,()=>{this.disconnected||(this.emitError(eR.Network,"Lost connection to server."),this.disconnect())}),e.on(ex.Close,()=>{this.disconnected||this._abort(eR.SocketClosed,"Underlying socket is already closed.")}),e}_initialize(e){this._id=e,this.socket.start(e,this._options.token)}_handleMessage(e){let t=e.type,n=e.payload,r=e.src;switch(t){case eD.Open:this._lastServerId=this.id,this._open=!0,this.emit("open",this.id);break;case eD.Error:this._abort(eR.ServerError,n.msg);break;case eD.IdTaken:this._abort(eR.UnavailableID,`ID "${this.id}" is taken`);break;case eD.InvalidKey:this._abort(eR.InvalidKey,`API KEY "${this._options.key}" is invalid`);break;case eD.Leave:em.log(`Received leave message from ${r}`),this._cleanupPeer(r),this._connections.delete(r);break;case eD.Expire:this.emitError(eR.PeerUnavailable,`Could not connect to peer ${r}`);break;case eD.Offer:{let e=n.connectionId,t=this.getConnection(r,e);if(t&&(t.close(),em.warn(`Offer received for existing Connection ID:${e}`)),n.type===ek.Media){let i=new eB(r,this,{connectionId:e,_payload:n,metadata:n.metadata});t=i,this._addConnection(r,t),this.emit("call",i)}else{if(n.type!==ek.Data)return void em.warn(`Received malformed connection type:${n.type}`);let i=new this._serializers[n.serialization](r,this,{connectionId:e,_payload:n,metadata:n.metadata,label:n.label,serialization:n.serialization,reliable:n.reliable});t=i,this._addConnection(r,t),this.emit("connection",i)}for(let n of this._getMessages(e))t.handleMessage(n);break}default:{if(!n)return void em.warn(`You received a malformed message from ${r} of type ${t}`);let i=n.connectionId,s=this.getConnection(r,i);s&&s.peerConnection?s.handleMessage(e):i?this._storeMessage(i,e):em.warn("You received an unrecognized message:",e)}}}_storeMessage(e,t){this._lostMessages.has(e)||this._lostMessages.set(e,[]),this._lostMessages.get(e).push(t)}_getMessages(e){let t=this._lostMessages.get(e);return t?(this._lostMessages.delete(e),t):[]}connect(e,t={}){if(t={serialization:"default",...t},this.disconnected){em.warn("You cannot connect to a new Peer because you called .disconnect() on this Peer and ended your connection with the server. You can create a new Peer to reconnect, or call reconnect on this peer if you believe its ID to still be available."),this.emitError(eR.Disconnected,"Cannot connect to new Peer after disconnecting from server.");return}let n=new this._serializers[t.serialization](e,this,t);return this._addConnection(e,n),n}call(e,t,n={}){if(this.disconnected){em.warn("You cannot connect to a new Peer because you called .disconnect() on this Peer and ended your connection with the server. You can create a new Peer to reconnect."),this.emitError(eR.Disconnected,"Cannot connect to new Peer after disconnecting from server.");return}if(!t)return void em.error("To call a peer, you must provide a stream from your browser's `getUserMedia`.");let r=new eB(e,this,{...n,_stream:t});return this._addConnection(e,r),r}_addConnection(e,t){em.log(`add connection ${t.type}:${t.connectionId} to peerId:${e}`),this._connections.has(e)||this._connections.set(e,[]),this._connections.get(e).push(t)}_removeConnection(e){let t=this._connections.get(e.peer);if(t){let n=t.indexOf(e);-1!==n&&t.splice(n,1)}this._lostMessages.delete(e.connectionId)}getConnection(e,t){let n=this._connections.get(e);if(!n)return null;for(let e of n)if(e.connectionId===t)return e;return null}_delayedAbort(e,t){setTimeout(()=>{this._abort(e,t)},0)}_abort(e,t){em.error("Aborting!"),this.emitError(e,t),this._lastServerId?this.disconnect():this.destroy()}destroy(){this.destroyed||(em.log(`Destroy peer with ID:${this.id}`),this.disconnect(),this._cleanup(),this._destroyed=!0,this.emit("close"))}_cleanup(){for(let e of this._connections.keys())this._cleanupPeer(e),this._connections.delete(e);this.socket.removeAllListeners()}_cleanupPeer(e){let t=this._connections.get(e);if(t)for(let e of t)e.close()}disconnect(){if(this.disconnected)return;let e=this.id;em.log(`Disconnect peer with ID:${e}`),this._disconnected=!0,this._open=!1,this.socket.close(),this._lastServerId=e,this._id=null,this.emit("disconnected",e)}reconnect(){if(this.disconnected&&!this.destroyed)em.log(`Attempting reconnection to server with ID ${this._lastServerId}`),this._disconnected=!1,this._initialize(this._lastServerId);else if(this.destroyed)throw Error("This peer cannot reconnect to the server. It has already been destroyed.");else if(this.disconnected||this.open)throw Error(`Peer ${this.id} cannot reconnect because it is not disconnected from the server!`);else em.error("In a hurry? We're still trying to make the initial connection!")}listAllPeers(e=e=>{}){this._api.listAllPeers().then(t=>e(t)).catch(e=>this._abort(eR.ServerError,e))}constructor(e,t){let n;if(super(),this._serializers={raw:e$,json:eV,binary:ez,"binary-utf8":ez,default:ez},this._id=null,this._lastServerId=null,this._destroyed=!1,this._disconnected=!1,this._open=!1,this._connections=new Map,this._lostMessages=new Map,e&&e.constructor==Object?t=e:e&&(n=e.toString()),t={debug:0,host:ef.CLOUD_HOST,port:ef.CLOUD_PORT,path:"/",key:eG.DEFAULT_KEY,token:ef.randomToken(),config:ef.defaultConfig,referrerPolicy:"strict-origin-when-cross-origin",serializers:{},...t},this._options=t,this._serializers={...this._serializers,...this.options.serializers},"/"===this._options.host&&(this._options.host=window.location.hostname),this._options.path&&("/"!==this._options.path[0]&&(this._options.path="/"+this._options.path),"/"!==this._options.path[this._options.path.length-1]&&(this._options.path+="/")),void 0===this._options.secure&&this._options.host!==ef.CLOUD_HOST?this._options.secure=ef.isSecure():this._options.host==ef.CLOUD_HOST&&(this._options.secure=!0),this._options.logFunction&&em.setLogFunction(this._options.logFunction),em.logLevel=this._options.debug||0,this._api=new eU(t),this._socket=this._createServerConnection(),!ef.supports.audioVideo&&!ef.supports.data)return void this._delayedAbort(eR.BrowserIncompatible,"The current browser does not support WebRTC");if(n&&!ef.validateId(n))return void this._delayedAbort(eR.InvalidID,`ID "${n}" is invalid`);n?this._initialize(n):this._api.retrieveId().then(e=>this._initialize(e)).catch(e=>this._abort(eR.ServerError,e))}}eG.DEFAULT_KEY="peerjs",window.peerjs={Peer:eG,util:ef},window.Peer=eG})();
 </script>
 <script>
+try{if(!localStorage.getItem("assaut-reset1")){["assaut-meta","assaut-run","assaut-best"].forEach(k=>localStorage.removeItem(k));localStorage.setItem("assaut-reset1","1")}}catch(e){}
 {
 const T=32;let C=15,R=18,W=C*T,H=R*T,M=7;
 const isNight=()=>level>=4&&level%4===0&&!isBoss();
 let nightC=null;
 let DENS=1;
 function seaScale(){try{if(AIR()&&!NET.on)return{f:1.3,v:1,d:1};if(!SEA()||NET.on)return{f:1,v:1,d:1};const K=TANKS[meta.tank];if(!K||!K.naval)return{f:1,v:1,d:1};const t=Math.max(0,Math.min(1,(K.hl-11)/13));return{f:1+.6*t,v:1+.2*t,d:.8-.4*t}}catch(e){return{f:1,v:1,d:1}}}
-function setMapSize(){let land=0;try{land=SET.land?1:0}catch(e){}const f=Math.pow(1.05,Math.floor((Math.max(1,level)-1)/2)),c0=land?25:17,r0=land?15:21;const sk=seaScale();DENS=sk.d;C=2*Math.round((c0*f*sk.f-1)/2)+1;R=Math.round(r0*f*sk.f);let vc=C,vr=R;if(sk.f>1.01){vc=Math.min(C,Math.round(c0*f*sk.v));vr=Math.min(R,Math.round(r0*f*sk.v))}VW=vc*T;VH=vr*T;CAM=NET.on||vc<C||vr<R;if(NET.on){C=C*2+1;R=R*2}W=C*T;H=R*T;M=(C-1)/2;
+function setMapSize(){let land=0;try{land=SET.land?1:0}catch(e){}const f=Math.pow(1.05,Math.floor((Math.max(1,level)-1)/2)),c0=land?25:17,r0=land?15:21;const sk=seaScale();BIG=false;try{BIG=CAMP()==="land"&&!NET.on&&!isBoss()&&!(typeof TUT!=="undefined"&&TUT)}catch(e){}if(BIG)sk.f=Math.sqrt(10),sk.v=1;DENS=sk.d;C=2*Math.round((c0*f*sk.f-1)/2)+1;R=Math.round(r0*f*sk.f);let vc=C,vr=R;if(sk.f>1.01){vc=Math.min(C,Math.round(c0*f*sk.v));vr=Math.min(R,Math.round(r0*f*sk.v))}VW=vc*T;VH=vr*T;CAM=NET.on||vc<C||vr<R;if(NET.on){C=C*2+1;R=R*2}W=C*T;H=R*T;M=(C-1)/2;
   try{cv.style.aspectRatio=VW+"/"+VH;document.documentElement.style.setProperty("--ar",(VW/VH).toFixed(4));size()}catch(e){}}
 const $=id=>document.getElementById(id);
 const cv=$("cv");let ctx=cv.getContext("2d");
@@ -965,7 +986,7 @@ function ach(id){if(!meta.ach)meta.ach={};if(TANKS[meta.tank]&&TANKS[meta.tank].
 function checkMetaAch(){if(meta.tanks&&meta.tanks.length>=5)ach("garage5");if(meta.tanks&&meta.tanks.some(k=>TANKS[k]&&TANKS[k].secret&&!TANKS[k].nomedal))ach("secret");if((meta.kills||0)>=100)ach("k100");if((meta.kills||0)>=1000)ach("k1000")}
 function renderAch(){if(!meta.ach)meta.ach={};const n=ACH.filter(a=>meta.ach[a.id]).length;$("achSum").innerHTML=`<b>Au total :</b> 🎯 ${meta.kills||0} chars battus · 💀 ${meta.bossN||0} boss battus · 📦 ${meta.munN||0} caisses MUN<br>${n} / ${ACH.length} succès débloqués`;
   $("achList").innerHTML=ACH.map(a=>{const ok=meta.ach[a.id],pr=a.goal&&!ok?` (${Math.min(a.goal,meta.kills||0)}/${a.goal})`:"";return`<div class="ach${ok?" ok":""}"><i>${ok?a.ic:"🔒"}</i><div><b>${a.n}</b><small>${a.d}${pr}</small></div><em>${ok?"✔":"+"+a.r}</em></div>`}).join("")}
-try{const j=JSON.parse(localStorage.getItem("assaut-meta")||"null");if(j&&typeof j.medals==="number")meta={medals:j.medals,lv:j.lv||{},tanks:j.tanks,tank:j.tank,ach:j.ach||{},kills:j.kills||0,bossN:j.bossN||0,munN:j.munN||0,camp:j.camp||"land",tankLand:j.tankLand,tankSea:j.tankSea,tankAir:j.tankAir,gems:typeof j.gems==="number"?j.gems:0,skins:(j.skins&&typeof j.skins==="object")?j.skins:{},skin:(j.skin&&typeof j.skin==="object")?j.skin:{},used:Array.isArray(j.used)?j.used:[],xq:(j.xq&&typeof j.xq==="object")?j.xq:{b:0},xskin:(j.xskin&&typeof j.xskin==="object")?j.xskin:null}}catch(e){}
+try{const j=JSON.parse(localStorage.getItem("assaut-meta")||"null");if(j&&typeof j.medals==="number")meta={medals:j.medals,lv:j.lv||{},tanks:j.tanks,tank:j.tank,ach:j.ach||{},kills:j.kills||0,bossN:j.bossN||0,munN:j.munN||0,camp:j.camp||"land",tankLand:j.tankLand,tankSea:j.tankSea,tankAir:j.tankAir,gems:typeof j.gems==="number"?j.gems:0,skins:(j.skins&&typeof j.skins==="object")?j.skins:{},skin:(j.skin&&typeof j.skin==="object")?j.skin:{},used:Array.isArray(j.used)?j.used:[],xq:(j.xq&&typeof j.xq==="object")?j.xq:{b:0},xskin:(j.xskin&&typeof j.xskin==="object")?j.xskin:null,rp:typeof j.rp==="number"?j.rp:0,up:(j.up&&typeof j.up==="object")?j.up:{},stars:(j.stars&&typeof j.stars==="object")?j.stars:{},bp:(j.bp&&typeof j.bp==="object")?j.bp:null,bpc:(j.bpc&&typeof j.bpc==="object")?j.bpc:{},res:Array.isArray(j.res)?j.res:[]}}catch(e){}
 if(meta.tank==="himars")meta.tank="sherman";
 const ml=id=>meta.lv[id]||0;
 const mcost=u=>Math.round(u.base*Math.pow(1.7,ml(u.id)));
@@ -1075,7 +1096,7 @@ const TANKS={
 };
 let VEH=null,OTH=[],ME=0,NOHUD=false,CURPL=0,CAM=false,VW=0,VH=0,camX=0,camY=0;
 const NET={sc:[0,0,0,0],zones:[],started:false,on:false,role:null,mode:"coop",peer:null,conn:null,code:"",pin:{mx:0,my:0,ax:0,ay:0,aon:false,sh:false,fh:false,hv:0,gm:0},ev:[],sT:0,gT:0,iT:0,duel:[0,0],dRound:0,lastSt:""};
-const tk=()=>TANKS[VEH||meta.tank]||TANKS.sherman;
+const tk=()=>{const id=VEH||meta.tank;return upK(TANKS[id]?id:"sherman")};
 function drawFlag(c,k,x,y,w,h){
   if(k==="ch"){c.fillStyle="#d52b1e";c.fillRect(x,y,w,h);c.fillStyle="#fff";c.fillRect(x+w*.4,y+h*.18,w*.2,h*.64);c.fillRect(x+w*.18,y+h*.4,w*.64,h*.2)}
   else if(k==="fr")["#0055a4","#fff","#ef4135"].forEach((col,i)=>{c.fillStyle=col;c.fillRect(x+i*w/3,y,w/3+.3,h)});
@@ -1095,7 +1116,8 @@ function drawFlag(c,k,x,y,w,h){
   else{for(let i=0;i<7;i++){c.fillStyle=i%2?"#fff":"#b22234";c.fillRect(x,y+i*h/7,w,h/7+.3)}c.fillStyle="#3c3b6e";c.fillRect(x,y,w*.42,h*4/7)}
 }
 const GOICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>';
-function svgFlag(k){const r=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;let b="";
+function svgFlag(k){if(k==="it")return'<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg>';return svgFlag0(k)}
+function svgFlag0(k){const r=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;let b="";
   if(k==="ch")b=r(0,0,30,20,"#d52b1e")+r(12.5,4,5,12,"#fff")+r(9,7.5,12,5,"#fff");
   else if(k==="fr")b=r(0,0,10,20,"#0055a4")+r(10,0,10,20,"#fff")+r(20,0,10,20,"#ef4135");
   else if(k==="de")b=r(0,0,30,7,"#000")+r(0,6.6,30,7,"#dd0000")+r(0,13.3,30,6.7,"#ffce00");
@@ -1255,6 +1277,175 @@ function setMute(m){muted=m;try{localStorage.setItem("assaut-mute",m?"1":"0")}ca
 const hiddenP=()=>over&&P&&over[Math.floor(P.y/T)*C+Math.floor(P.x/T)]===1;
 function dropPower(x,y){if(!NET.on&&Math.random()<.001){picks.push({x,y,life:30,kind:"b52"});return}picks.push({x,y,life:15,kind:["rapid","xp","rep","air"][Math.floor(rnd(0,4))]})}
 
+/* ===== Battle pass ===== */
+const BPMS=3*86400000,BPL=50,BPX=5000;
+const BPDAY=[["kills",15,"Détruis 15 ennemis"],["kills",30,"Détruis 30 ennemis"],["lvl",3,"Termine 3 niveaux"],["lvl",5,"Termine 5 niveaux"],["boss",1,"Bats 1 boss"],["mun",3,"Ramasse 3 caisses MUN"],["star3",2,"Gagne 3 étoiles sur 2 niveaux"],["games",3,"Joue 3 parties"],["house",6,"Détruis 6 morceaux de maison"],["radar",1,"Réussis 1 mission radar"],["surv",1,"Réussis 1 mission survie"]];
+const BPSEA=[["kills",150,"Détruis 150 ennemis"],["lvl",20,"Termine 20 niveaux"],["boss",5,"Bats 5 boss"],["star3",10,"Gagne 3 étoiles sur 10 niveaux"],["mun",15,"Ramasse 15 caisses MUN"]];
+function bpReward(L){if(L===50)return{m:250,r:0};if(L===25)return{m:150,r:0};if(L%10===0)return{m:40,r:0};if(L%2===1)return{m:(L===15||L===35)?22:18,r:0};return{m:0,r:50}}
+function bpMk(d,xp){const c=meta.bpc||{};return{k:d[0],n:d[1],t:d[2],xp,base:c[d[0]]||0,done:0}}
+function bpCheck(){const sid=Math.floor(Date.now()/BPMS),day=Math.floor(Date.now()/86400000);meta.bpc=meta.bpc||{};let b=meta.bp;
+  if(!b||b.sid!==sid){b=meta.bp={sid,xp:0,cl:[],day:-1,sq:BPSEA.map(d=>bpMk(d,3200)),dq:[]}}
+  if(b.day!==day||b.dq.length<6){b.day=day;const pool=BPDAY.slice().sort(()=>Math.random()-.5),used={};b.dq=[];for(const d of pool){if(used[d[0]])continue;used[d[0]]=1;b.dq.push(bpMk(d,1000));if(b.dq.length>=6)break}}
+  for(const q of b.dq)if(q.xp>1000)q.xp=1000;for(const q of b.sq)if(q.xp>3200)q.xp=3200;
+  return b}
+function bpLvl(){const b=bpCheck();return Math.min(BPL,Math.floor(b.xp/BPX))}
+function bpAdd(k,n){try{const b=bpCheck();meta.bpc[k]=(meta.bpc[k]||0)+n;let ch=false;
+  for(const q of b.dq.concat(b.sq))if(!q.done&&q.k===k&&meta.bpc[k]-q.base>=q.n){q.done=1;const l0=bpLvl();b.xp+=q.xp;ch=true;toastQ.push(`🎖️ Quête du pass terminée : ${q.t} · +${q.xp} XP de pass`);if(bpLvl()>l0)toastQ.push(`⭐ Pass : niveau ${bpLvl()} atteint !`);if(!toastOn)nextToast()}
+  if(ch)saveMeta()}catch(e){}}
+function bpClaim(L){const b=bpCheck();if(L>bpLvl()||b.cl.includes(L))return;const w=bpReward(L);b.cl.push(L);meta.medals+=w.m;meta.rp=(meta.rp||0)+w.r;saveMeta()}
+function bpLeft(){const ms=(bpCheck().sid+1)*BPMS-Date.now(),h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60;return h>=24?`${Math.floor(h/24)} j ${h%24} h`:`${h} h ${m} min`}
+function renderBP(){const b=bpCheck(),L=bpLvl(),inL=L>=BPL?BPX:b.xp-L*BPX,c=meta.bpc,tab=renderBP.tab||"r";
+  const q=x=>{const p=Math.max(0,Math.min(x.n,(c[x.k]||0)-x.base));return`<div class="bsq${x.done?" ok":""}"><div class="bsqt"><b>${x.t}</b><i>+${x.xp.toLocaleString("fr")} XP</i></div><div class="bsqb"><u style="width:${Math.round(100*p/x.n)}%"></u><span>${x.done?"✔ Terminée":p+" / "+x.n}</span></div></div>`};
+  let tr="";for(let l=1;l<=BPL;l++){const w=bpReward(l),got=b.cl.includes(l),can=l<=L&&!got,big=w.m>=20,ic=w.m?"🏅":"🔬",n=w.m||w.r;
+    tr+=`<div class="bst${l<=L?" on":""}${l===L+1?" cur":""}"><div class="bsn">${l}</div><button class="bsc${big?" big":""}${got?" got":""}${can?" can":""}${w.r?" rp":""}" data-l="${l}" ${can?"":"disabled"}><span class="bsi">${ic}</span><b>${n}</b><small>${w.m?"médailles":"recherche"}</small>${got?'<em>✔</em>':can?'<em class="g">!</em>':l>L?'<em class="lk">🔒</em>':""}</button></div>`}
+  const nc=[...Array(L)].map((_,i)=>i+1).filter(l=>!b.cl.includes(l)).length,dd=b.dq.filter(x=>x.done).length;
+  $("bpBody").innerHTML=`<div class="bsh"><div class="bstier"><span>PALIER</span><b>${L}</b></div><div class="bsinfo"><div class="bsbar"><u style="width:${Math.round(100*inL/BPX)}%"></u><span>${L>=BPL?"PASS TERMINÉ !":inL.toLocaleString("fr")+" / "+BPX.toLocaleString("fr")+" XP"}</span></div><small>⏳ Nouvelle saison dans ${bpLeft()}</small></div></div>
+   <div class="bstabs"><button data-t="r" class="${tab==="r"?"on":""}">🎁 Récompenses${nc?` <i>${nc}</i>`:""}</button><button data-t="q" class="${tab==="q"?"on":""}">📜 Quêtes <i class="n">${dd}/${b.dq.length}</i></button></div>
+   ${tab==="r"?`${nc?`<button class="go" id="bpAll">Tout récupérer (${nc})</button>`:""}<div class="bstrack" id="bstrack"><div class="bsline"><u style="width:${Math.min(100,(L+inL/BPX)/BPL*100)}%"></u></div>${tr}</div><p class="bshint">← Fais glisser pour voir les 50 paliers →</p>`
+   :`<h3 class="sh3">Quêtes du jour</h3><div class="bsql">${b.dq.map(q).join("")}</div><h3 class="sh3">Quêtes de la saison</h3><div class="bsql">${b.sq.map(q).join("")}</div>`}`;
+  $("bpBody").querySelectorAll(".bstabs button").forEach(e=>e.onclick=()=>{renderBP.tab=e.dataset.t;sfx("click");renderBP()});
+  $("bpBody").querySelectorAll(".bsc.can").forEach(e=>e.onclick=()=>{bpClaim(+e.dataset.l);sfx("levelup");const sl=$("bstrack").scrollLeft;renderBP();$("bstrack").scrollLeft=sl});
+  const a=$("bpAll");if(a)a.onclick=()=>{for(let l=1;l<=L;l++)bpClaim(l);sfx("levelup");renderBP()};
+  const t=$("bstrack");if(t&&renderBP.sl===undefined){const cur=t.querySelector(".bst.cur")||t.querySelector(".bst.on:last-of-type");if(cur)t.scrollLeft=Math.max(0,cur.offsetLeft-t.clientWidth/2+cur.offsetWidth/2)}}
+
+/* ===== Grande carte : routes, villages, villes, mini-carte ===== */
+let BIG=false,HOUSE=null,HOUSES=[],ROADS=[],MINI=null;
+function bigOK(){try{return CAMP()==="land"&&!NET.on&&!isBoss()&&state!=="menu"||(CAMP()==="land"&&!NET.on&&!isBoss()&&level>=1)}catch(e){return false}}
+function bigGen(){HOUSE=null;HOUSES=[];ROADS=[];if(!BIG)return;HOUSE=new Uint16Array(C*R);
+  const set=(c,r,v,h)=>{if(c>0&&r>0&&c<C-1&&r<R-1){const k=r*C+c;grid[k]=v;hpg[k]=h;over[k]=0}};
+  // routes : 2 horizontales, 2 verticales (2 cases de large)
+  const hr=[Math.floor(R*.3),Math.floor(R*.62)],vc=[Math.floor(C*.28),Math.floor(C*.7)];
+  for(const r of hr){ROADS.push({h:1,r});for(let c=1;c<C-1;c++)for(const dr of[0,1])set(c,r+dr,0,0)}
+  for(const c of vc){ROADS.push({h:0,c});for(let r=1;r<R-1;r++)for(const dc of[0,1])set(c+dc,r,0,0)}
+  // route vers le départ du joueur
+  for(let r=hr[1];r<R-1;r++)for(const dc of[0,1])set(M+dc,r,0,0);ROADS.push({h:0,c:M,from:hr[1]});
+  const houseAt=(c,r,w,h)=>{for(let y=r-1;y<=r+h;y++)for(let x=c-1;x<=c+w;x++){if(x<1||y<1||x>=C-1||y>=R-1)return false;const k=y*C+x;if(HOUSE[k])return false;if(ROADS.some(q=>q.h?(y===q.r||y===q.r+1):((x===q.c||x===q.c+1)&&(q.from===undefined||y>=q.from))))return false}
+    if(Math.hypot(c*T-M*T,r*T-(R-3)*T)<T*6)return false;
+    const id=HOUSES.length+1,col=["#a8442e","#8a5a3a","#6a5a4a","#9a3a2e","#7a6a5a","#b05a34"][Math.floor(Math.random()*6)];HOUSES.push({c,r,w,h,col});
+    for(let y=r;y<r+h;y++)for(let x=c;x<c+w;x++){set(x,y,1,3+Math.floor(level/4));HOUSE[y*C+x]=id}return true};
+  const clearZ=(cx,cy,rad)=>{for(let y=cy-rad;y<=cy+rad;y++)for(let x=cx-rad;x<=cx+rad;x++)if(x>0&&y>0&&x<C-1&&y<R-1&&Math.hypot(x-cx,y-cy)<=rad){const k=y*C+x;if(grid[k]!==5&&!HOUSE[k]){grid[k]=0;hpg[k]=0;over[k]=0}}};
+  const village=(cx,cy,n,spread)=>{clearZ(cx,cy,spread+2);let made=0;for(let t=0;t<n*25&&made<n;t++){const w=2+(Math.random()<.4?1:0),h=2,c=cx+Math.round(rnd(-spread,spread)),r=cy+Math.round(rnd(-spread,spread));if(houseAt(c,r,w,h))made++}};
+  const inter=[];for(const r of hr)for(const c of vc)inter.push([c,r]);inter.sort(()=>Math.random()-.5);
+  const nv=Math.min(level>=6?3:4,2+Math.floor(level/3));for(let i=0;i<nv&&i<inter.length-(level>=6?1:0);i++)village(inter[i][0],inter[i][1],4+Math.floor(Math.random()*3),5);
+  // petite ville aux hauts niveaux : pâtés de maisons le long de rues en grille
+  if(level>=6){const [tc,tr]=inter[inter.length-1];clearZ(tc,tr,12);for(let y=tr-11;y<=tr+10;y+=3)for(let x=tc-11;x<=tc+10;x+=4){if(Math.random()<.92)houseAt(x,y,3,2)}}
+  // caisses dans les villages
+  for(const H of HOUSES)if(Math.random()<.12){const c=H.c+H.w,r=H.r;if(grid[r*C+c]===0){grid[r*C+c]=5;hpg[r*C+c]=1}}}
+function paintRoads(g){if(!BIG)return;g.save();for(const q of ROADS){g.fillStyle="#5d5a54";g.globalAlpha=.92;
+    if(q.h)g.fillRect(0,q.r*T,W,2*T);else g.fillRect(q.c*T,(q.from||0)*T,2*T,H-(q.from||0)*T);
+    g.globalAlpha=.8;g.strokeStyle="#e8dcb0";g.lineWidth=2;g.setLineDash([14,12]);g.beginPath();if(q.h){g.moveTo(0,q.r*T+T);g.lineTo(W,q.r*T+T)}else{g.moveTo(q.c*T+T,(q.from||0)*T);g.lineTo(q.c*T+T,H)}g.stroke();g.setLineDash([]);
+    g.globalAlpha=.35;g.fillStyle="#2c2a26";if(q.h){g.fillRect(0,q.r*T,W,2);g.fillRect(0,q.r*T+2*T-2,W,2)}else{g.fillRect(q.c*T,(q.from||0)*T,2,H);g.fillRect(q.c*T+2*T-2,(q.from||0)*T,2,H)}}
+  // jardins et trottoirs autour des maisons
+  for(const H of HOUSES){g.globalAlpha=.35;g.fillStyle="#7a8a4a";g.fillRect(H.c*T-6,H.r*T-6,H.w*T+12,H.h*T+12);g.globalAlpha=.5;g.fillStyle="#b8ad90";g.fillRect(H.c*T-6,(H.r+H.h)*T+2,H.w*T+12,5)}
+  g.restore()}
+function drawHouseTile(x,y,c,r,k){const H=HOUSES[HOUSE[k]-1];if(!H)return false;const hp=hpg[k],lx=c-H.c,ly=r-H.r,top=ly<H.h/2;
+  ctx.fillStyle="#0003";ctx.fillRect(x+4,y+5,T,T);
+  const g=ctx.createLinearGradient(0,y,0,y+T);const base=H.col;g.addColorStop(0,top?shade(base,.25):shade(base,-.15));g.addColorStop(1,top?base:shade(base,-.3));ctx.fillStyle=g;ctx.fillRect(x,y,T,T);
+  ctx.strokeStyle="rgba(0,0,0,.22)";ctx.lineWidth=1;for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(x,y+i*8);ctx.lineTo(x+T,y+i*8);ctx.stroke()}
+  if(ly===Math.floor(H.h/2)-(H.h%2?0:1)+ (H.h%2?0:0)&&H.h%2===0&&ly===H.h/2-1){ctx.fillStyle="rgba(0,0,0,.35)";ctx.fillRect(x,y+T-2,T,3)}
+  if(lx===0){ctx.fillStyle="rgba(0,0,0,.25)";ctx.fillRect(x,y,2,T)}if(lx===H.w-1){ctx.fillStyle="rgba(255,255,255,.12)";ctx.fillRect(x+T-2,y,2,T)}
+  if(lx===1&&ly===0){ctx.fillStyle="#6a6a6a";ctx.fillRect(x+8,y+6,7,9);ctx.fillStyle="#3a3a3a";ctx.fillRect(x+9,y+6,5,2)}
+  if(hp<3){ctx.fillStyle="rgba(30,20,15,.5)";ctx.beginPath();ctx.arc(x+10+(k%9),y+12+(k%7),5+(3-hp)*3,0,7);ctx.fill()}
+  return true}
+function shade(h,a){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=a<0?0:255,t=Math.abs(a);r=Math.round(r+(f-r)*t);g=Math.round(g+(f-g)*t);b=Math.round(b+(f-b)*t);return`rgb(${r},${g},${b})`}
+function buildMini(){MINI=null;if(!BIG)return;const m=document.createElement("canvas");m.width=C;m.height=R;const g=m.getContext("2d"),im=g.createImageData(C,R);
+  for(let k=0;k<C*R;k++){const v=grid[k];let col=[118,128,96,255];if(over&&over[k]===2)col=[70,130,175,255];else if(over&&over[k]===1)col=[96,112,70,255];
+    if(v===1)col=HOUSE&&HOUSE[k]?[200,70,45,255]:[138,124,100,255];else if(v===2)col=[78,80,84,255];else if(v===4)col=[150,140,110,255];else if(v===5)col=[255,205,60,255];
+    if(!v&&ROADS.some(q=>q.h?((k/C|0)===q.r||(k/C|0)===q.r+1):((k%C===q.c||k%C===q.c+1)&&(q.from===undefined||(k/C|0)>=q.from))))col=[222,214,190,255];
+    im.data.set(col,k*4)}g.putImageData(im,0,0);MINI=m}
+function miniDirty(){if(BIG&&MINI&&Math.random()<.05)buildMini()}
+function drawMini(){if(!BIG||!MINI||!P)return;const WW=C*T,HH=R*T,mw=Math.min(132,VW*.32),mh=mw*R/C,x=8,y=38,sx=mw/WW,sy=mh/HH;
+  ctx.save();ctx.globalAlpha=.92;ctx.fillStyle="#141710";ctx.beginPath();ctx.roundRect(x-4,y-4,mw+8,mh+8,7);ctx.fill();ctx.globalAlpha=1;ctx.imageSmoothingEnabled=false;ctx.drawImage(MINI,x,y,mw,mh);ctx.imageSmoothingEnabled=true;
+  ctx.strokeStyle="#ffffff";ctx.lineWidth=1.2;ctx.strokeRect(x+camX*sx,y+camY*sy,VW*sx,VH*sy);
+  for(const f of foes){if(f.hp<=0||f.inv>0||f.spawn>0)continue;const fx=x+f.x*sx,fy=y+f.y*sy;if(f.radar){ctx.fillStyle="#3ad0ff";ctx.fillRect(fx-2.5,fy-2.5,5,5);continue}
+    ctx.fillStyle=f.boss?"#ff2a10":"#ff4a2a";ctx.strokeStyle="#000";ctx.lineWidth=.8;ctx.beginPath();ctx.arc(fx,fy,f.boss?4:2.4,0,7);ctx.fill();ctx.stroke()}
+  const px=x+P.x*sx,py=y+P.y*sy,a=P.a||0;ctx.save();ctx.translate(px,py);ctx.rotate(a);ctx.fillStyle="#ffe14a";ctx.strokeStyle="#000";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(5,0);ctx.lineTo(-3.5,3.5);ctx.lineTo(-2,0);ctx.lineTo(-3.5,-3.5);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
+  ctx.strokeStyle="#e6b43a";ctx.lineWidth=1.5;ctx.strokeRect(x-.5,y-.5,mw+1,mh+1);ctx.fillStyle="#e6b43a";ctx.font="700 8px system-ui";ctx.textAlign="left";ctx.fillText("CARTE",x+2,y+mh+11);ctx.restore()}
+/* ===== Routes en virages, chemins de terre, vieux villages ===== */
+let RMASK=null,DECO=[];
+function mkPath(x0,y0,x1,y1,wig){const pts=[],n=Math.max(4,Math.round(Math.hypot(x1-x0,y1-y0)/(T*3.5)));const nx=-(y1-y0),ny=x1-x0,L=Math.hypot(nx,ny)||1;let off=0,v=0;
+  for(let i=0;i<=n;i++){const t=i/n;if(i>0&&i<n){v+=rnd(-1,1)*wig*.6;v*=.75;off+=v;off=Math.max(-wig*3,Math.min(wig*3,off))}else off=0;pts.push([x0+(x1-x0)*t+nx/L*off,y0+(y1-y0)*t+ny/L*off])}return pts}
+function pathPts(P,step){const o=[];for(let i=0;i<P.length-1;i++){const [a,b]=[P[i],P[i+1]];const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(d/step));for(let k=0;k<n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}o.push(P[P.length-1]);return o}
+function carve(q){const half=q.w/2+T*.35;for(const [x,y] of pathPts(q.pts,8)){const c0=Math.floor((x-half)/T),c1=Math.floor((x+half)/T),r0=Math.floor((y-half)/T),r1=Math.floor((y+half)/T);
+  for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){if(c<1||r<1||c>=C-1||r>=R-1)continue;if(Math.hypot(c*T+T/2-x,r*T+T/2-y)>half)continue;const k=r*C+c;if(grid[k]!==5){grid[k]=0;hpg[k]=0}over[k]=0;RMASK[k]=Math.max(RMASK[k],q.type==="road"?2:1)}}}
+function strokeSmooth(g,P){g.beginPath();g.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length-1;i++){const mx=(P[i][0]+P[i+1][0])/2,my=(P[i][1]+P[i+1][1])/2;g.quadraticCurveTo(P[i][0],P[i][1],mx,my)}const L=P[P.length-1];g.lineTo(L[0],L[1]);g.stroke()}
+function offsetPath(P,d){return P.map((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;return[p[0]-dy/L*d,p[1]+dx/L*d]})}
+bigGen=function(){HOUSE=null;HOUSES=[];ROADS=[];DECO=[];RMASK=null;if(!BIG)return;HOUSE=new Uint16Array(C*R);RMASK=new Uint8Array(C*R);
+  const set=(c,r,v,h)=>{if(c>0&&r>0&&c<C-1&&r<R-1){const k=r*C+c;grid[k]=v;hpg[k]=h;over[k]=0}};
+  // grande route goudronnée qui serpente de gauche à droite, et une autre de haut en bas
+  const yA=H*rnd(.25,.4),xB=W*rnd(.3,.7);
+  ROADS.push({type:"road",w:T*2,pts:mkPath(-T,yA,W+T,yA+rnd(-T*4,T*4),T*1.2)});
+  ROADS.push({type:"road",w:T*2,pts:mkPath(xB,-T,xB+rnd(-T*5,T*5),H*.62,T*1.1)});
+  // villages : le long des routes
+  const near=(P,t)=>{const p=pathPts(P,T)[Math.floor(t*(pathPts(P,T).length-1))];return p};
+  const nv=Math.min(5,2+Math.floor(level/2)),VC=[];
+  for(let i=0;i<nv*6&&VC.length<nv;i++){const q=ROADS[i%2],p=near(q.pts,rnd(.12,.88)),side=Math.random()<.5?-1:1;const x=p[0]+(q===ROADS[0]?0:side*T*6),y=p[1]+(q===ROADS[0]?side*T*6:0);
+    const c=Math.round(x/T),r=Math.round(y/T);if(c<6||r<6||c>C-7||r>R-9)continue;if(VC.some(v=>Math.hypot(v[0]-c,v[1]-r)<14))continue;if(Math.hypot(c-M,r-(R-3))<12)continue;VC.push([c,r])}
+  // chemins de terre : chaque village relié à la grande route la plus proche, et le départ du joueur
+  const nearestOn=(x,y)=>{let best=null,bd=1e9;for(const q of ROADS.filter(q=>q.type==="road"))for(const p of pathPts(q.pts,T)){const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=p}}return best};
+  for(const [c,r] of VC){const x=c*T+T/2,y=r*T+T/2,n=nearestOn(x,y);ROADS.push({type:"dirt",w:T*1.4,pts:mkPath(x,y,n[0],n[1],T*.9)})}
+  {const x=M*T+T/2,y=(R-2)*T,n=nearestOn(x,y-T*8);ROADS.push({type:"dirt",w:T*1.4,pts:mkPath(x,y,n[0],n[1],T)})}
+  for(let i=0;i<VC.length-1;i++)if(Math.random()<.6){const a=VC[i],b=VC[i+1];ROADS.push({type:"dirt",w:T*1.2,pts:mkPath(a[0]*T+T/2,a[1]*T+T/2,b[0]*T+T/2,b[1]*T+T/2,T*1.3)})}
+  for(const q of ROADS)carve(q);
+  const clearZ=(cx,cy,rad)=>{for(let y=cy-rad;y<=cy+rad;y++)for(let x=cx-rad;x<=cx+rad;x++)if(x>0&&y>0&&x<C-1&&y<R-1&&Math.hypot(x-cx,y-cy)<=rad){const k=y*C+x;if(grid[k]!==5&&!HOUSE[k]){grid[k]=0;hpg[k]=0;over[k]=0}}};
+  const houseAt=(c,r,w,h,kind)=>{for(let y=r-1;y<=r+h;y++)for(let x=c-1;x<=c+w;x++){if(x<1||y<1||x>=C-1||y>=R-1)return false;const k=y*C+x;if(HOUSE[k]||RMASK[k])return false}
+    if(Math.hypot(c-M,r-(R-3))<7)return false;
+    const id=HOUSES.length+1,roofs=kind==="church"?["#5a6068"]:["#a8442e","#8a4a32","#9a3a2e","#7a5a42","#b05a34","#6a5a4a","#8c6a48"],H={c,r,w,h,kind:kind||"house",col:roofs[Math.floor(Math.random()*roofs.length)],moss:Math.random()<.6,old:Math.random()};
+    HOUSES.push(H);for(let y=r;y<r+h;y++)for(let x=c;x<c+w;x++){set(x,y,1,(kind==="church"?5:3)+Math.floor(level/4));HOUSE[y*C+x]=id}return true};
+  for(const [vc,vr] of VC){clearZ(vc,vr,8);
+    DECO.push({t:"square",x:vc*T+T/2,y:vr*T+T/2,r:T*2.2});DECO.push({t:"well",x:vc*T+T/2,y:vr*T+T/2});
+    if(Math.random()<.7)houseAt(vc+3,vr-4,3,4,"church");
+    let made=0;for(let t=0;t<120&&made<7+Math.floor(level/3);t++){const a=rnd(0,6.28),d=rnd(3.2,7),w=2+(Math.random()<.35?1:0),h=2;const c=Math.round(vc+Math.cos(a)*d-w/2),r=Math.round(vr+Math.sin(a)*d-h/2);if(houseAt(c,r,w,h))made++}
+    for(let i=0;i<5;i++)DECO.push({t:Math.random()<.5?"hay":"tree",x:(vc+rnd(-8,8))*T,y:(vr+rnd(-8,8))*T});
+    for(let i=0;i<2;i++){const a=rnd(0,6.28),d=rnd(9,11);DECO.push({t:"field",x:(vc+Math.cos(a)*d)*T,y:(vr+Math.sin(a)*d)*T,w:T*rnd(4,6),h:T*rnd(3,4),a:rnd(-.4,.4)})}}
+  // petite ville aux hauts niveaux, autour du croisement des grandes routes
+  if(level>=6){const q=pathPts(ROADS[1].pts,T),hit=q.reduce((b,p)=>{const d=Math.abs(p[1]-yA);return d<b[0]?[d,p]:b},[1e9,q[0]])[1];const tc=Math.round(hit[0]/T),tr=Math.round(hit[1]/T);clearZ(tc,tr,12);
+    DECO.push({t:"square",x:tc*T,y:tr*T,r:T*3.5,town:1});for(let y=tr-11;y<=tr+10;y+=3)for(let x=tc-11;x<=tc+10;x+=4)if(Math.random()<.92)houseAt(x,y,3,2);houseAt(tc+4,tr+4,3,4,"church")}
+  for(const H of HOUSES)if(H.kind==="house"&&Math.random()<.12){const c=H.c+H.w,r=H.r;if(grid[r*C+c]===0){grid[r*C+c]=5;hpg[r*C+c]=1}}};
+paintRoads=function(g){if(!BIG)return;g.save();g.lineCap="round";g.lineJoin="round";
+  for(const d of DECO.filter(d=>d.t==="field")){g.save();g.translate(d.x,d.y);g.rotate(d.a);g.globalAlpha=.5;g.fillStyle="#8a7a4a";g.fillRect(-d.w/2,-d.h/2,d.w,d.h);g.strokeStyle="#6a5a32";g.lineWidth=2;g.globalAlpha=.45;for(let y=-d.h/2+5;y<d.h/2;y+=7){g.beginPath();g.moveTo(-d.w/2+2,y);g.lineTo(d.w/2-2,y);g.stroke()}g.strokeStyle="#5a4a2a";g.globalAlpha=.6;g.setLineDash([3,5]);g.strokeRect(-d.w/2,-d.h/2,d.w,d.h);g.setLineDash([]);g.restore()}
+  for(const q of ROADS.filter(q=>q.type==="dirt")){g.globalAlpha=.55;g.strokeStyle="#6e8a46";g.lineWidth=q.w+10;strokeSmooth(g,q.pts);
+    g.globalAlpha=.95;g.strokeStyle="#7a5e3e";g.lineWidth=q.w;strokeSmooth(g,q.pts);g.globalAlpha=.5;g.strokeStyle="#9a7a52";g.lineWidth=q.w*.55;strokeSmooth(g,q.pts);
+    g.globalAlpha=.55;g.strokeStyle="#4e3a24";g.lineWidth=3;for(const o of[-q.w*.22,q.w*.22])strokeSmooth(g,offsetPath(q.pts,o));
+    g.globalAlpha=.8;for(const [x,y] of pathPts(q.pts,T*2.2))if(Math.random()<.35){g.fillStyle="#4a3a28";g.beginPath();g.ellipse(x+rnd(-6,6),y+rnd(-6,6),rnd(6,12),rnd(4,7),rnd(0,3),0,7);g.fill();g.fillStyle="rgba(120,150,170,.55)";g.beginPath();g.ellipse(x+rnd(-4,4),y+rnd(-3,3),rnd(3,7),rnd(2,4),rnd(0,3),0,7);g.fill()}}
+  for(const q of ROADS.filter(q=>q.type==="road")){g.globalAlpha=.5;g.strokeStyle="#8a8a70";g.lineWidth=q.w+8;strokeSmooth(g,q.pts);g.globalAlpha=1;g.strokeStyle="#4e4c48";g.lineWidth=q.w;strokeSmooth(g,q.pts);
+    g.strokeStyle="#5c5a55";g.lineWidth=q.w*.7;g.globalAlpha=.5;strokeSmooth(g,q.pts);g.globalAlpha=.85;g.strokeStyle="#d8d0b0";g.lineWidth=1.5;for(const o of[-q.w/2+4,q.w/2-4])strokeSmooth(g,offsetPath(q.pts,o));
+    g.strokeStyle="#ecdc9a";g.lineWidth=2;g.setLineDash([14,12]);strokeSmooth(g,q.pts);g.setLineDash([]);
+    g.globalAlpha=.35;for(const [x,y] of pathPts(q.pts,T*3))if(Math.random()<.4){g.fillStyle="#2e2c28";g.beginPath();g.ellipse(x+rnd(-14,14),y+rnd(-14,14),rnd(3,6),rnd(2,4),rnd(0,3),0,7);g.fill()}}
+  g.globalAlpha=1;
+  for(const d of DECO){if(d.t==="square"){g.fillStyle="#9a9080";g.globalAlpha=.9;g.beginPath();g.arc(d.x,d.y,d.r,0,7);g.fill();g.globalAlpha=.35;g.strokeStyle="#6e665a";g.lineWidth=1;for(let i=0;i<70;i++){const a=rnd(0,6.28),rr=rnd(0,d.r-4);g.strokeRect(d.x+Math.cos(a)*rr-3,d.y+Math.sin(a)*rr-3,6,5)}g.globalAlpha=1}
+    else if(d.t==="well"){g.fillStyle="#0003";g.beginPath();g.arc(d.x+3,d.y+4,10,0,7);g.fill();g.fillStyle="#8a8478";g.beginPath();g.arc(d.x,d.y,10,0,7);g.fill();g.fillStyle="#1e2a34";g.beginPath();g.arc(d.x,d.y,6,0,7);g.fill();g.strokeStyle="#5a4028";g.lineWidth=3;g.beginPath();g.moveTo(d.x-12,d.y);g.lineTo(d.x+12,d.y);g.stroke()}
+    else if(d.t==="hay"){g.fillStyle="#0002";g.beginPath();g.arc(d.x+2,d.y+3,8,0,7);g.fill();g.fillStyle="#d8b860";g.beginPath();g.arc(d.x,d.y,8,0,7);g.fill();g.strokeStyle="#a88a40";g.lineWidth=1.2;for(let k=2;k<8;k+=2){g.beginPath();g.arc(d.x,d.y,k,0,6.28);g.stroke()}}
+    else if(d.t==="tree"){g.fillStyle="#0003";g.beginPath();g.arc(d.x+4,d.y+5,12,0,7);g.fill();for(const [dx,dy,r,c] of[[0,0,11,"#3f5e2a"],[-4,-3,7,"#4f7234"],[4,2,6,"#5a8038"]]){g.fillStyle=c;g.beginPath();g.arc(d.x+dx,d.y+dy,r,0,7);g.fill()}}}
+  // clôtures et jardins des maisons
+  for(const H of HOUSES){const x=H.c*T-8,y=H.r*T-8,w=H.w*T+16,h=H.h*T+16;g.globalAlpha=.4;g.fillStyle=H.kind==="church"?"#9a9080":"#7a8a4a";g.fillRect(x,y,w,h);
+    if(H.kind!=="church"){g.globalAlpha=.85;g.strokeStyle="#6a4a2a";g.lineWidth=2;g.setLineDash([5,3]);g.strokeRect(x,y,w,h);g.setLineDash([]);g.fillStyle="#6a4a2a";for(let i=0;i<=w;i+=10){g.fillRect(x+i-1,y-2,2,4);g.fillRect(x+i-1,y+h-2,2,4)}}}
+  g.restore()};
+drawHouseTile=function(x,y,c,r,k){const H=HOUSES[HOUSE[k]-1];if(!H)return false;const hp=hpg[k],lx=c-H.c,ly=r-H.r,ch=H.kind==="church";
+  const vert=ch||H.h>H.w,top=vert?lx<H.w/2:ly<H.h/2;
+  ctx.fillStyle="#0003";ctx.fillRect(x+4,y+5,T,T);
+  const g=vert?ctx.createLinearGradient(x,0,x+T,0):ctx.createLinearGradient(0,y,0,y+T);const b=H.col;
+  g.addColorStop(0,top?shade(b,.22):shade(b,-.12));g.addColorStop(1,top?b:shade(b,-.32));ctx.fillStyle=g;ctx.fillRect(x,y,T,T);
+  // tuiles
+  ctx.strokeStyle="rgba(0,0,0,.25)";ctx.lineWidth=1;
+  if(vert){for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(x+i*8+4,y);ctx.lineTo(x+i*8+4,y+T);ctx.stroke()}for(let j=0;j<6;j++){for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(x+i*8+4+((j%2)*4),y+j*6+6,3.5,0,Math.PI);ctx.stroke()}}}
+  else{for(let j=0;j<4;j++){ctx.beginPath();ctx.moveTo(x,y+j*8+4);ctx.lineTo(x+T,y+j*8+4);ctx.stroke();for(let i=0;i<6;i++){ctx.beginPath();ctx.arc(x+i*6+3+((j%2)*3),y+j*8+8,3,Math.PI*.5,Math.PI*1.5);ctx.stroke()}}}
+  // faîtage
+  if(vert&&lx===Math.floor(H.w/2)-(H.w%2?0:1)&&H.w%2===0){ctx.fillStyle="rgba(0,0,0,.35)";ctx.fillRect(x+T-2,y,3,T)}
+  if(!vert&&H.h%2===0&&ly===H.h/2-1){ctx.fillStyle="rgba(0,0,0,.35)";ctx.fillRect(x,y+T-2,T,3)}
+  if(H.moss&&((k*7)%5===0)){ctx.fillStyle="rgba(80,110,50,.45)";ctx.beginPath();ctx.arc(x+8+(k%13),y+10+(k%11),5+(k%4),0,7);ctx.fill()}
+  // bords
+  if(lx===0){ctx.fillStyle="rgba(0,0,0,.28)";ctx.fillRect(x,y,2,T)}if(lx===H.w-1){ctx.fillStyle="rgba(255,255,255,.12)";ctx.fillRect(x+T-2,y,2,T)}if(ly===0){ctx.fillStyle="rgba(255,255,255,.1)";ctx.fillRect(x,y,T,2)}if(ly===H.h-1){ctx.fillStyle="rgba(0,0,0,.3)";ctx.fillRect(x,y+T-2,T,2)}
+  // cheminée / clocher
+  if(!ch&&lx===H.w-1&&ly===0){ctx.fillStyle="#8a7a6a";ctx.fillRect(x+16,y+6,8,8);ctx.fillStyle="#3a3430";ctx.fillRect(x+17,y+7,6,3);const t=performance.now()/600+k;ctx.fillStyle="rgba(200,200,200,.35)";ctx.beginPath();ctx.arc(x+20+Math.sin(t)*2,y+2-((t*6)%8),3,0,7);ctx.fill()}
+  if(ch&&lx===0&&ly===0){ctx.fillStyle="#6e6a62";ctx.fillRect(x+4,y+4,T*2-8,T-6);ctx.fillStyle="#4a4640";ctx.beginPath();ctx.moveTo(x+T,y-6);ctx.lineTo(x+T*2-4,y+4);ctx.lineTo(x+4,y+4);ctx.closePath();ctx.fill();ctx.fillStyle="#e8d27a";ctx.fillRect(x+T-1.5,y-14,3,12);ctx.fillRect(x+T-6,y-10,12,3)}
+  if(hp<3){ctx.fillStyle="rgba(30,20,15,.55)";ctx.beginPath();ctx.arc(x+10+(k%9),y+12+(k%7),5+(3-hp)*3,0,7);ctx.fill();ctx.fillStyle="#4a3a30";ctx.fillRect(x+12+(k%6),y+10,3,10)}
+  return true};
+const _bm=buildMini;buildMini=function(){_bm();if(!MINI||!RMASK)return;const g=MINI.getContext("2d"),im=g.getImageData(0,0,C,R);for(let k=0;k<C*R;k++)if(RMASK[k]&&!grid[k])im.data.set(RMASK[k]===2?[120,118,112,255]:[140,104,64,255],k*4);g.putImageData(im,0,0)};
+
+function bigSpawnPts(){const o=[];if(!P)return o;for(let r=1;r<R-1;r+=1)for(let c=1;c<C-1;c+=1){if(grid[r*C+c]!==0)continue;const x=c*T+T/2,y=r*T+T/2,d=Math.hypot(x-P.x,y-P.y);if(d>VW*.62&&d<VW*1.15)o.push({x,y})}
+  return o.filter(p=>!alive().some(q=>Math.hypot(q.x-p.x,q.y-p.y)<34)).sort(()=>Math.random()-.5).slice(0,6)}
+
 function makeMap(){
   setMapSize();
   grid=new Uint8Array(C*R);hpg=new Uint8Array(C*R);
@@ -1277,11 +1468,13 @@ function makeMap(){
   const blob=(v,n,sz)=>{for(let i=0;i<n;i++){let c=1+Math.floor(rnd(0,C-2)),r=2+Math.floor(rnd(0,R-5));for(let k=0;k<sz;k++){if(c>0&&r>0&&c<C-1&&r<R-1&&grid[r*C+c]===0)over[r*C+c]=v;if(Math.random()<.5)c+=Math.random()<.5?1:-1;else r+=Math.random()<.5?1:-1}}};
   blob(1,5,4);blob(2,2+(level>4?1:0),5);
   for(let r=R-5;r<R-1;r++)for(let c=M-2;c<=M+2;c++)over[r*C+c]=0;
-  if(level>=2){const n=Math.min(4,Math.floor(level/2))-(isBoss()?1:0);for(let i=0;i<n;i++)for(let t=0;t<60;t++){const c=2+Math.floor(rnd(0,C-4)),r=4+Math.floor(rnd(0,R-10));
+  if(level>=2){const n=Math.min(BIG?9:4,Math.floor(level/2)*(BIG?2:1))-(isBoss()?1:0);for(let i=0;i<n;i++)for(let t=0;t<60;t++){const c=2+Math.floor(rnd(0,C-4)),r=4+Math.floor(rnd(0,R-10));
     if((!isBoss()||r>=7)&&free(c,r)&&!turretSpots.some(p=>Math.abs(p[0]-c)+Math.abs(p[1]-r)<4)){turretSpots.push([c,r]);over[r*C+c]=0;break}}}
+  if(BIG){try{bigGen()}catch(e){console.error(e)}}
   if(theme.sea){over.fill(0);for(let k=0;k<grid.length;k++)if(grid[k]===4){grid[k]=1;hpg[k]=2}}
   if(theme.air){over.fill(0);turretSpots=[];CLOUDS=[];for(let k=0;k<grid.length;k++){const c=k%C,r=(k/C)|0;if(c>0&&r>0&&c<C-1&&r<R-1&&grid[k]!==5){grid[k]=0;hpg[k]=0}}}
   if(NET.on)netMapPrep();
+  try{buildMini()}catch(e){}
   paintGround()}
 function paintGround(){
   const th=theme,lava=th===THEMES[3];
@@ -1291,6 +1484,7 @@ function paintGround(){
   g.globalAlpha=lava?.7:.25;g.strokeStyle=th.crack;g.lineWidth=lava?2.5:2;if(lava){g.shadowColor="#ff4a1a";g.shadowBlur=8}
   for(let i=0;i<10;i++){g.beginPath();let x=rnd(0,W),y=rnd(0,H);g.moveTo(x,y);for(let k=0;k<4;k++){x+=rnd(-40,40);y+=rnd(-40,40);g.lineTo(x,y)}g.stroke()}
   g.globalAlpha=1;g.shadowBlur=0;
+  try{paintRoads(g)}catch(e){}
   if(th.sea){g.globalAlpha=.22;g.strokeStyle=th.crack;g.lineWidth=1.5;for(let i=0;i<90;i++){const x=rnd(0,W),y=rnd(0,H),w=rnd(6,16);g.beginPath();g.moveTo(x-w,y);g.quadraticCurveTo(x-w/2,y-4,x,y);g.quadraticCurveTo(x+w/2,y+4,x+w,y);g.stroke()}g.globalAlpha=1}
   for(let i=0;i<(th.sea?0:14);i++){const x=rnd(T,W-T),y=rnd(T,H-T),r=rnd(3,7);
     g.fillStyle="#0002";g.beginPath();g.ellipse(x+2,y+2,r*1.3,r,0,0,7);g.fill();
@@ -1475,7 +1669,7 @@ function startLevel(){fixCampTank();
   fly=null;if(st&&st.b52>0){st.b52--;if(st.b52>0)setTimeout(()=>{try{float(P.x,P.y-30,`B-52 : bonus ×2 encore ${st.b52} niveau${st.b52>1?"x":""}`,"#ffd36a")}catch(e){}},2200)}
   for(const [c,r] of turretSpots){const hp=3+Math.floor(level/2);foes.push({x:c*T+T/2,y:r*T+T/2,a:0,t:Math.PI/2,hp,max:hp,ty:TYPES.t,s:TYPES.t.s,cd:rnd(1.5,3),spawn:0,stuck:0,flash:0,recoil:0,mflash:0,spm:1,cdm:Math.max(.5,1-.04*(level-1)),think:0,want:0})}
   if(isBoss()){
-    const k=Math.floor((level-1)/2),nb=level>=15?5:level>=10?3:level>=7?2:1,hm=[1,.7,.55,.5,.45][nb-1],bu=tk().bossUp||1,hp=Math.round((135+k*99)*hm*bu*(NET.on?1+.5*OTH.length:1));
+    const k=Math.floor((level-1)/2),nb=level>=15?5:level>=10?3:level>=7?2:1,hm=[1,.7,.55,.5,.45][nb-1],bu=tk().bossUp||1,hp=Math.round((135+k*99)*hm*bu*(NET.on?1+.5*OTH.length:1)*(1+.15*(vehRank()-1)));
     const POS={1:[[7,3]],2:[[4,3],[10,3]],3:[[3,3],[7,2],[11,3]],5:[[2,2],[5,4],[7,2],[9,4],[12,2]]}[nb];
     POS.forEach(([c0,r],i)=>{const c=c0<7?c0:c0>7?c0+2*(M-7):M;const BL=AIR()?AIRB:BOSSES,name=BL[(k-1+i)%BL.length],tint=["#5a2f2a","#3f3a5a","#2f4a3a","#5a4a2a","#4a2a4a"][i];
       foes.push({x:c*T+T/2,y:r*T+T/2,a:Math.PI/2,t:Math.PI/2,hp,max:hp,s:(1.9+Math.min(.4,k*.05))*(nb>2?.85:1),boss:true,k,name,enr:false,lives:level===9?2:0,rev:0,cdm:(1+.25*(nb-1))/bu,
@@ -1483,12 +1677,40 @@ function startLevel(){fixCampTank();
     toSpawn=Math.max(1,1+k*2-nb);maxAlive=2+Math.min(3,k);spawnT=4;alertT=3;
     banner=nb>1?`Alerte : ${nb} boss !`:"Boss : "+foes.find(f=>f.boss).name;bannerT=2.6;sfx("boss");
   }else{
-    toSpawn=Math.min(32,3+level*2);maxAlive=Math.min(7,1+Math.ceil(level*.8));spawnT=.6;if(NET.on){toSpawn=Math.round(toSpawn*(1+.6*OTH.length));maxAlive+=Math.min(5,2*OTH.length)}if(NET.on&&NET.mode!=="coop"){toSpawn=0;foes=[]}
-    banner=`Niveau ${level} · ${theme.name}${isNight()?" · Nuit":""}`;bannerT=2.2;
+    toSpawn=Math.min(32,3+level*2);maxAlive=Math.min(7,1+Math.ceil(level*.8));if(BIG){toSpawn=Math.round(toSpawn*1.6);maxAlive=Math.min(9,maxAlive+2)}spawnT=.6;if(NET.on){toSpawn=Math.round(toSpawn*(1+.6*OTH.length));maxAlive+=Math.min(5,2*OTH.length)}if(NET.on&&NET.mode!=="coop"){toSpawn=0;foes=[]}
+    banner=`Niveau ${level} · ${theme.name}${isNight()?" · Nuit":""}${vehRank()>1?" · Ennemis rang "+["I","II","III","IV","V","VI","VII","VIII"][vehRank()-1]:""}`;bannerT=2.2;
   }
   if(NET.on&&NET.mode!=="coop")netBanner();
-  state="play";hud();saveRun();if(NET.on&&NET.role==="host")netMap();
+  state="play";try{lvSetup()}catch(e){LV=null}hud();saveRun();if(NET.on&&NET.role==="host")netMap();
 }
+
+/* ===== Niveaux : objectifs, étoiles, surprises ===== */
+let LV=null;
+function lvSetup(){LV=null;if(NET.on||isBoss())return;const k=level%3,canR=!AIR();
+  LV={obj:"kill",t:0,hp0:P.hp,ev:15+Math.random()*20,evDone:false};
+  if(level>=2&&k===0){LV.obj="survive";LV.dur=Math.min(90,45+level*3);toSpawn=999;maxAlive=Math.min(12,maxAlive+1+Math.floor((vehRank()-1)/2));banner=`Niveau ${level} · Survis ${LV.dur} secondes !`}
+  else if(level>=2&&k===2&&canR){LV.obj="radar";LV.rad=[];const free=[];for(let r=3;r<R-3;r++)for(let c=2;c<C-2;c++)if(grid[r*C+c]===0&&Math.hypot(c*T-P.x,r*T-P.y)>220)free.push([c,r]);
+    for(let i=0;i<3&&free.length;i++){const [c,r]=free.splice(Math.floor(Math.random()*free.length),1)[0];const hp=4+Math.floor(level/2);const f={x:c*T+T/2,y:r*T+T/2,a:0,t:0,hp,max:hp,ty:Object.assign({},TYPES.t,{pts:300,xp:30}),s:TYPES.t.s,cd:1e9,spawn:0,stuck:0,flash:0,recoil:0,mflash:0,spm:1,cdm:1,think:0,want:0,radar:1};foes.push(f);LV.rad.push(f)}
+    banner=`Niveau ${level} · Détruis les ${LV.rad.length} radars ${SEA()?"côtiers":"cachés"} !`}
+  else banner+=" · Détruis tout !";bannerT=2.8}
+function lvEnd(){for(const f of foes)if(f.hp>0&&!f.boss){f.hp=0;burst(f.x,f.y,18,true)}toSpawn=0}
+function lvTick(dt){if(!LV||state!=="play")return;LV.t+=dt;
+  if(LV.obj==="survive"){const left=Math.max(0,Math.ceil(LV.dur-LV.t));$("left").textContent="⏱"+left;if(LV.t>=LV.dur&&toSpawn>0){lvEnd();banner="Tu as survécu !";bannerT=1.6;bpAdd("surv",1)}}
+  else if(LV.obj==="radar"){const n=LV.rad.filter(f=>f.hp>0).length;$("left").textContent="📡"+n;if(!n&&!LV.done){LV.done=1;lvEnd();banner="Tous les radars sont détruits !";bannerT=1.6;bpAdd("radar",1)}}
+  if(!LV.evDone&&LV.t>LV.ev){LV.evDone=true;if(Math.random()<.65)lvEvent()}}
+function lvEvent(){const air=AIR(),e=air||Math.random()<.5?"amb":"bomb";
+  if(e==="bomb"){banner="⚠ Bombardement ! Sors des cercles rouges !";bannerT=2;sfx("boss");
+    for(let i=0;i<5;i++){const tx=Math.max(T,Math.min(W-T,P.x+rnd(-140,140))),ty=Math.max(T,Math.min(H-T,P.y+rnd(-140,140)));shells.push({x0:tx+rnd(-300,300),y0:-200,tx,ty,t:0,dur:1.8+i*.3,r:44})}}
+  else{const nA=3+Math.floor((vehRank()-1)/2);banner=`⚠ Embuscade ! ${nA} ennemis`;bannerT=2;sfx("boss");let n=0;
+    for(let i=0;i<nA;i++){if(!spawnFoe())break;const f=foes[foes.length-1];const free=[];for(let r=1;r<R-1;r++)for(let c=1;c<C-1;c++){const x=c*T+T/2,y=r*T+T/2,d=Math.hypot(x-P.x,y-P.y);if(grid[r*C+c]===0&&d>140&&d<240)free.push([x,y])}
+      if(free.length){const [x,y]=free[Math.floor(Math.random()*free.length)];f.x=x;f.y=y}n++}hud()}}
+function lvStars(){if(!LV)return 0;let s=1;if(P.hp>=LV.hp0*.7)s=2;if(s===2&&(LV.obj==="survive"||LV.t<=90))s=3;return s}
+function drawRadar(t){const c=ctx,now=performance.now();c.save();c.translate(t.x,t.y);
+  c.fillStyle="rgba(0,0,0,.25)";c.beginPath();c.ellipse(4,6,15,13,0,0,7);c.fill();
+  c.fillStyle=t.flash>0?"#fff":"#4a4f45";c.fillRect(-13,-13,26,26);c.strokeStyle="#22251f";c.lineWidth=2;c.strokeRect(-13,-13,26,26);
+  c.fillStyle="#6b705f";c.beginPath();c.arc(0,0,7,0,7);c.fill();c.rotate(now/400);c.fillStyle=t.flash>0?"#fff":"#c9ccc0";c.fillRect(-15,-3,30,6);c.fillStyle="#ff3a3a";c.beginPath();c.arc(14,0,2.5,0,7);c.fill();c.restore();
+  if(t.hp<t.max){c.fillStyle="#0008";c.fillRect(t.x-14,t.y-22,28,4);c.fillStyle="#ff5a3a";c.fillRect(t.x-14,t.y-22,28*t.hp/t.max,4)}
+  c.fillStyle="#ffd36a";c.font="bold 11px system-ui";c.textAlign="center";c.fillText("📡",t.x,t.y-26)}
 
 function pickType(){
   const w0={n:5,f:level>=2?3:0,h:level>=3?2+level*.15:0,s:level>=4?1.6+level*.1:0,k:level>=5?1.6+level*.1:0,mt:level>=5?1.3+level*.08:0,fl:level>=6?1.4+level*.08:0,aa:TANKS[meta.tank]&&TANKS[meta.tank].plane?(3.2+level*.25)*2:0};const w=AIR()?{aj:5,ai:level>=2?3:0,ab:level>=4?1.5+level*.12:0,dr:level>=5?1+level*.08:0}:w0;if(SEA()){w.fl=0;w.aa=0}
@@ -1497,15 +1719,17 @@ function pickType(){
   return"n";
 }
 
+function vehRank(){try{const id=VEH||meta.tank,K=TANKS[id],T=TREE[campOf(K)];const r=T&&T.pos[id]?T.pos[id][2]:4;return Math.max(1,Math.min(8,r))}catch(e){return 1}}
 function spawnFoe(){
   const pts=[[2,2],[M,2],[C-3,2],...(NET.on?[[2,Math.floor(R/2)],[C-3,Math.floor(R/2)]].filter(([c,r])=>grid[r*C+c]===0):[])].map(([c,r])=>({x:c*T+T/2,y:r*T+T/2})).filter(p=>!alive().some(o=>Math.hypot(o.x-p.x,o.y-p.y)<34)&&!foes.some(f=>f.spawn>0&&f.x===p.x&&f.y===p.y));
+  if(BIG){const bp=bigSpawnPts();pts.length=0;pts.push(...bp)}
   if(!pts.length)return false;
-  const p=pts[Math.floor(rnd(0,pts.length))],k=pickType(),ty=TYPES[k];
+  const p=pts[Math.floor(rnd(0,pts.length))],k=pickType(),ty=TYPES[k],RK=vehRank();
   const elite=level>=4&&!ty.kami&&Math.random()<Math.min(.45,.05*(level-3));
-  let hp=ty.hp+Math.floor((level-1)/(AIR()?3:2));if(elite)hp=Math.round(hp*1.8);
+  let hp=ty.hp+Math.floor((level-1)/(AIR()?3:2));if(elite)hp=Math.round(hp*1.8);hp=Math.max(1,Math.round(hp*(1+.2*(RK-1))));
   let cls=null,cs=1;if(SEA()&&!ty.kami&&!ty.drone&&!ty.jet&&!ty.turret&&Math.random()<.5){const pk=TANKS[meta.tank];if(pk&&pk.naval){cls=pk.key;hp=Math.max(1,Math.round(hp*Math.max(.6,Math.min(2.5,pk.hp/7))));cs=Math.max(.9,pk.s*.95)/ty.s*ty.s/ty.s}}
   foes.push({x:p.x,y:p.y,a:Math.PI/2,t:Math.PI/2,hp,max:hp,ty,cls,s:ty.s*(elite?1.08:1)*cs,elite,cd:rnd(1,2),think:0,want:Math.PI/2,spawn:1,stuck:0,flash:0,recoil:0,mflash:0,
-    spm:Math.min(1.6,1+.04*(level-1)),cdm:Math.max(.42,1-.045*(level-1))});
+    spm:Math.min(1.85,(1+.04*(level-1))*(1+.035*(RK-1))),cdm:Math.max(.32,(1-.045*(level-1))*(1-.045*(RK-1)))});
   {const nf=foes[foes.length-1];if(nf&&nf.ty.jet)Object.assign(nf,{fly:true,mode:"fly",modeT:3+Math.random()*2.5,orb:Math.random()*6,gun:.5+Math.random(),spawn:.3});if(nf&&nf.ty.drone)Object.assign(nf,{fly:true,orb:Math.random()*6})}
   return true;
 }
@@ -1568,7 +1792,7 @@ function killed(t){
     if(!foes.some(f=>f.boss&&f!==t&&f.hp>0)){banner=foes.filter(f=>f.boss).length>1?"Boss vaincus !":"Boss vaincu !";bannerT=2;boss=null;mines.forEach(m=>m.life=Math.min(m.life,.01));shells=[];
       foes.filter(f=>!f.boss&&f.hp>0).forEach(f=>{f.hp=0;burst(f.x,f.y,20,true);if(!f.ty.drone&&!f.ty.jet)wrecks.push({x:f.x,y:f.y,a:f.a,tu:f.t,s:f.s,sm:0})});toSpawn=0}
     else{banner=t.name[0].toUpperCase()+t.name.slice(1)+" détruit !";bannerT=1.6}}
-  const m=t.elite?2:1;score+=t.ty.pts*m;kills++;meta.kills=(meta.kills||0)+1;if(meta.kills===100||meta.kills===1000)checkMetaAch();else if(meta.kills%25===0)saveMeta();if(t.boss){ach("boss1");st.runBoss=(st.runBoss||0)+1;meta.bossN=(meta.bossN||0)+1;if(XMAS&&!SEA()&&!AIR()&&!xqBanned()){meta.xq=meta.xq||{b:0};if(!meta.xq.claimed&&(meta.xq.b||0)<XQ_N){meta.xq.b=(meta.xq.b||0)+1;showToast(meta.xq.b>=XQ_N?"<b>QUÊTE DE NOËL RÉUSSIE !</b>🎁 Va dans « Événement de Noël » pour choisir ton skin":`<b>QUÊTE DE NOËL</b>🎄 Boss de Noël battus : ${meta.xq.b}/${XQ_N}`)}}saveMeta()}
+  const m=t.elite?2:1;score+=t.ty.pts*m;kills++;if(!t.radar)bpAdd("kills",1);meta.kills=(meta.kills||0)+1;if(meta.kills===100||meta.kills===1000)checkMetaAch();else if(meta.kills%25===0)saveMeta();if(t.boss){ach("boss1");st.runBoss=(st.runBoss||0)+1;bpAdd("boss",1);meta.bossN=(meta.bossN||0)+1;if(XMAS&&!SEA()&&!AIR()&&!xqBanned()){meta.xq=meta.xq||{b:0};if(!meta.xq.claimed&&(meta.xq.b||0)<XQ_N){meta.xq.b=(meta.xq.b||0)+1;showToast(meta.xq.b>=XQ_N?"<b>QUÊTE DE NOËL RÉUSSIE !</b>🎁 Va dans « Événement de Noël » pour choisir ton skin":`<b>QUÊTE DE NOËL</b>🎄 Boss de Noël battus : ${meta.xq.b}/${XQ_N}`)}}saveMeta()}
   combo=comboT>0?combo+1:1;comboT=2.2;
   if(combo>=5)ach("combo5");
   if(combo>=2){sfx("combo");float(W/2,H*.3,COMBO[Math.min(5,combo)],"#ffcf5a",1);xp+=12*combo}
@@ -1614,8 +1838,8 @@ function hitTile(c,r,b){
   const v=at(c,r),k=r*C+c,x=c*T+T/2,y=r*T+T/2;
   if(v===1||v===4||v===5){hpg[k]=Math.max(0,hpg[k]-b.dmg);sfx("thud");
     if(!hpg[k]){grid[k]=0;debris(x,y,v);
-      if(b.side===0)gainXP(3,x,y);
-      if(v===5){st.runMun=(st.runMun||0)+1;meta.munN=(meta.munN||0)+1;dropPower(x,y)}else if(Math.random()<.07*(1+.25*ml("loot")))picks.push({x,y,life:12})}}
+      if(b.side===0)gainXP(HOUSE&&HOUSE[k]?3:1,x,y);if(HOUSE&&HOUSE[k]&&b.side===0)bpAdd("house",1);
+      if(v===5){st.runMun=(st.runMun||0)+1;bpAdd("mun",1);meta.munN=(meta.munN||0)+1;dropPower(x,y)}else if(Math.random()<.07*(1+.25*ml("loot")))picks.push({x,y,life:12})}}
   else if(v===3){grid[k]=0;explode(x,y,1,2)}
   else if(v===2&&b.side===0)sfx("ping");
 }
@@ -1842,7 +2066,8 @@ function playerStep(dt){
   }
   P.vx=(P.x-ox)/Math.max(dt,.001);P.vy=(P.y-oy)/Math.max(dt,.001);
 }
-function update(dt){if(shake>prevShake+2)vib(Math.min(400,Math.round(shake*8)));prevShake=shake;
+function update(dt){if(BIG&&MINI&&(update._m=(update._m||0)+dt)>1){update._m=0;try{buildMini()}catch(e){}}
+if(shake>prevShake+2)vib(Math.min(400,Math.round(shake*8)));prevShake=shake;
   if(bannerT>0)bannerT-=dt;
   flashT=Math.max(0,flashT-dt);if(alertT>0)alertT-=dt;if(fadeT>0)fadeT-=dt*1.6;
   for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.94;p.vy*=.94;p.life-=dt}
@@ -1869,7 +2094,7 @@ function update(dt){if(shake>prevShake+2)vib(Math.min(400,Math.round(shake*8)));
   playerStep(dt);if(NET.on&&NET.role==="host")for(const q of OTH)if(q.p)asPl(q,()=>{playerStep(dt);applyNetFlags(q)});
 
   spawnT-=dt;
-  if(toSpawn>0&&spawnT<=0&&foes.filter(f=>f.hp>0&&!f.boss).length<maxAlive){if(spawnFoe()){toSpawn--;hud()}spawnT=Math.max(.6,rnd(1.2,2.4)-level*.05)}
+  if(toSpawn>0&&spawnT<=0&&foes.filter(f=>f.hp>0&&!f.boss).length<maxAlive){if(spawnFoe()){toSpawn--;hud()}{const sv=LV&&LV.obj==="survive";spawnT=Math.max(sv?.35:.6,(rnd(1.2,2.4)-level*.05)/(sv?1+.1*(vehRank()-1):1))}}
   for(const e of [...foes]){
     if(e.hp<=0)continue;
     if(e.spawn>0){e.spawn-=dt;continue}
@@ -1933,19 +2158,20 @@ function update(dt){if(shake>prevShake+2)vib(Math.min(400,Math.round(shake*8)));
   hud();
 
   if(NET.on&&NET.mode!=="coop"){netRules(dt);return}
+  try{lvTick(dt)}catch(e){}
   if(pendingUps>0&&anyAlive()){offerUp();return}
   if(!anyAlive()){state="dead";if(NET.on){netSendAll({t:"over"});setTimeout(()=>{if(NET.on)netLeave(true)},1600)}setTimeout(gameOver,1400)}
-  else if(toSpawn<=0&&!foes.length){state="clear";if(!P.hitLv)ach("nohit");if(isNight())ach("night");if(level+1>=5)ach("lv5");if(level+1>=10)ach("lv10");if(level+1>=15)ach("lv15");if(level+1>=20)ach("lv20");saveMeta();sfx("win");banner=`Niveau ${level} nettoyé !`;bannerT=2.2;score+=level*100;gainXP(20*level,P.x,P.y);
+  else if(toSpawn<=0&&!foes.length){state="clear";if(!P.hitLv)ach("nohit");if(isNight())ach("night");if(level+1>=5)ach("lv5");if(level+1>=10)ach("lv10");if(level+1>=15)ach("lv15");if(level+1>=20)ach("lv20");{const sN=lvStars();bpAdd("lvl",1);if(sN===3)bpAdd("star3",1);if(sN){const k=CAMP()+level;meta.stars=meta.stars||{};meta.stars[k]=Math.max(meta.stars[k]||0,sN);meta.rp=(meta.rp||0)+sN*2}var _st=sN?" "+"★".repeat(sN)+"☆".repeat(3-sN)+(sN?` (+${sN*2} 🔬)`:""):""}saveMeta();sfx("win");banner=`Niveau ${level} nettoyé !${_st}`;bannerT=2.6;score+=level*100;gainXP(20*level,P.x,P.y);
     setTimeout(()=>{level++;startLevel()},2300)}
 }
 
-function gameOver(){
+function gameOver(){bpAdd("games",1);
   clearRun();
   sfx("lose");setEngine(0);
   let best=0;try{best=+localStorage.getItem("assaut-best")||0;if(score>best)localStorage.setItem("assaut-best",score)}catch(e){}
   $("ovt").textContent=AIR()?"Avion abattu":"Char détruit";
-  const earned=Math.round((Math.floor(score/120)+(level-1)*4+Math.floor(kills/2))*(1+.1*ml("bonus"))*(tk().medal||1)*(NET.on?2.5:1))*(tk().nomedal?0:1);meta.medals+=earned;saveMeta();$("medN").textContent=meta.medals;
-  $("ovp").textContent=`${tk().name} : niveau ${level}, rang ${rank}, ${kills} ${AIR()?"avions abattus":"chars détruits"}, ${st.runBoss||0} boss battus, ${st.runMun||0} caisses MUN, ${score} points.`+(score>best?" Nouveau record !":best?` Record : ${best}.`:"")+` ${tk().nomedal?`Le char ${tk().name} ne rapporte pas de médailles.`:`Médailles gagnées : +${earned}.`}`;
+  const earned=Math.round((Math.floor(score/120)+(level-1)*4+Math.floor(kills/2))*(1+.1*ml("bonus"))*(tk().medal||1)*(NET.on?2.5:1))*(tk().nomedal?0:1);meta.medals+=earned;const rpG=Math.round(earned/1.75);meta.rp=(meta.rp||0)+rpG;saveMeta();$("medN").textContent=meta.medals;
+  $("ovp").textContent=`${tk().name} : niveau ${level}, rang ${rank}, ${kills} ${AIR()?"avions abattus":"chars détruits"}, ${st.runBoss||0} boss battus, ${st.runMun||0} caisses MUN, ${score} points.`+(score>best?" Nouveau record !":best?` Record : ${best}.`:"")+` ${tk().nomedal?`Le char ${tk().name} ne rapporte pas de médailles.`:`Médailles gagnées : +${earned} 🏅 · Recherche : +${rpG} 🔬.`}`;
   {const gm=Math.round((Math.floor(kills/8)+(st.runBoss||0)*5+(st.runMun||0)*2+Math.floor(level/2))*(NET.on?2.5:1));if(gm>0){meta.gems=(meta.gems||0)+gm;saveMeta();$("ovp").textContent+=` +${gm} 💎 diamants (pour les skins).`}}
   $("go").innerHTML=GOICO+"Rejouer";$("ov").hidden=false;state="over";updTank();
 }
@@ -2153,6 +2379,7 @@ function drawPlane(t){
   if(tk().jx){drawJ2(t,tk().jx,tk(),true,t.s*1.15);return}
   if(tk().key==="f35"){drawJet(t,true,t===P&&!!P.hover);return}
   if(tk().key==="a10"){drawA10(t);return}
+  if(tk().prop){drawProp(t,tk());return}
   if(tk().heli){drawHeli(t);return}
   const now=performance.now(),K=tk(),sc=t.s*1.15;
   if(t.rapid>0)circ(t.x,t.y,26,"#ffcf3a33");
@@ -2438,7 +2665,7 @@ const SEAICON={
   mortar:'<path d="M6 30h22l-3 5H9z" fill="#7b848c"/><circle cx="17" cy="27" r="4" fill="#5a636b"/><path d="M17 27 28 14" stroke="#2b2f33" stroke-width="3"/><path d="M28 12C32 6 38 8 40 14" stroke="#ffcf5a" stroke-width="2" fill="none" stroke-dasharray="3 3"/>',
   magnet:'<path d="M22 6v18" stroke="#8a8f94" stroke-width="3"/><path d="M12 24c0 10 20 10 20 0" stroke="#8a8f94" stroke-width="4" fill="none"/><path d="M12 24l-3-4M32 24l3-4" stroke="#8a8f94" stroke-width="4"/><circle cx="22" cy="5" r="3" fill="#d8b878"/>'};
 const upN=u=>SEA()&&SEAUP[u.id]?SEAUP[u.id][0]:u.name,upD=(u,l)=>SEA()&&SEAUP[u.id]?SEAUP[u.id][1](l):u.d(l),upI=u=>SEA()&&SEAICON[u.id]?SEAICON[u.id]:ICON[u.id];
-function drawTank(t,col,dk,isP){if(t.boss&&!isP&&AIR()){if(t.inv>0){const r=10-t.inv,al=r<.6?1-r/.6:t.inv<.6?1-t.inv/.6:0;if(al>0){ctx.save();ctx.globalAlpha=al;drawBomber(t);ctx.restore()}else if(t.flash>0){ctx.save();ctx.globalAlpha=.25;drawBomber(t);ctx.restore()}return}drawBomber(t);return}if(XMAS&&t.boss&&!isP&&!SEA()){drawXBoss(t,col,dk);return}
+function drawTank(t,col,dk,isP){if(t.radar){drawRadar(t);return}if(t.boss&&!isP&&AIR()){if(t.inv>0){const r=10-t.inv,al=r<.6?1-r/.6:t.inv<.6?1-t.inv/.6:0;if(al>0){ctx.save();ctx.globalAlpha=al;drawBomber(t);ctx.restore()}else if(t.flash>0){ctx.save();ctx.globalAlpha=.25;drawBomber(t);ctx.restore()}return}drawBomber(t);return}if(XMAS&&t.boss&&!isP&&!SEA()){drawXBoss(t,col,dk);return}
   if(t.spawn>0){const p=1-Math.min(1,t.spawn);ctx.strokeStyle=`rgba(255,240,200,${.4+.6*Math.abs(Math.sin(p*14))})`;ctx.lineWidth=2;
     ctx.beginPath();ctx.arc(t.x,t.y,(6+p*12)*t.s,0,7);ctx.stroke();return}
   if(t.ty&&t.ty.drone){drawDrone(t);return}
@@ -2658,7 +2885,8 @@ function render(){
   if(!ground)makeMap();
   ctx.drawImage(ground,0,0);if(NET.on&&NET.mode==="zone")drawZones();
   const ti=THEMES.indexOf(theme),nw=performance.now(),PC=["#6f8f94","#4f86a8","#c4e6f4","#ff5a1a"];
-  if(over)for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(over[r*C+c]===2){const x=c*T,y=r*T,v=vari[r*C+c];
+  const _r0=CAM?Math.max(0,Math.floor(camY/T)-1):0,_r1=CAM?Math.min(R,Math.ceil((camY+VH)/T)+1):R,_c0=CAM?Math.max(0,Math.floor(camX/T)-1):0,_c1=CAM?Math.min(C,Math.ceil((camX+VW)/T)+1):C;
+  if(over)for(let r=_r0;r<_r1;r++)for(let c=_c0;c<_c1;c++)if(over[r*C+c]===2){const x=c*T,y=r*T,v=vari[r*C+c];
     ctx.fillStyle=ti===3?"#7a2a10":"#00000022";ctx.beginPath();ctx.roundRect(x-2,y-1,T+4,T+4,10);ctx.fill();
     ctx.fillStyle=PC[ti];ctx.beginPath();ctx.roundRect(x-1,y-1,T+2,T+2,10);ctx.fill();
     if(ti===3){ctx.globalAlpha=.5+.3*Math.sin(nw/300+v);ctx.fillStyle="#ffc23a";ctx.beginPath();ctx.arc(x+8+v%16,y+10+(v>>4)%12,5,0,7);ctx.fill();ctx.globalAlpha=1}
@@ -2676,11 +2904,12 @@ function render(){
     ctx.rotate(w.a);ctx.fillStyle="#1e1c18";ctx.fillRect(-15,-14,30,7);ctx.fillRect(-15,7,30,7);
     ctx.fillStyle="#2f2b25";ctx.beginPath();ctx.roundRect(-13,-9,26,18,3);ctx.fill();
     ctx.rotate(w.tu-w.a+.5);ctx.fillStyle="#26231e";ctx.fillRect(2,-2.4,17,4.8);ctx.beginPath();ctx.arc(0,0,7,0,7);ctx.fill();ctx.restore()}
-  for(let r=0;r<R;r++)for(let c=0;c<C;c++){
+  for(let r=_r0;r<_r1;r++)for(let c=_c0;c<_c1;c++){
     const v=grid[r*C+c],x=c*T,y=r*T;if(!v)continue;
     if(theme.sea&&v===2&&c>0&&r>0&&c<C-1&&r<R-1){drawIslet(x,y,r*C+c);continue}
     if(theme.sea&&v===3){drawSeaMine(x,y);continue}
     if(theme.air){if(v===5)drawAirCrate(x,y);else drawCloudEdge(x,y,c,r);continue}
+    if(HOUSE&&v===1&&HOUSE[r*C+c]&&drawHouseTile(x,y,c,r,r*C+c))continue;
     if(v===2&&vari[r*C+c]<50&&c>0&&r>0&&c<C-1&&r<R-1){ctx.fillStyle="#0003";ctx.beginPath();ctx.ellipse(x+T/2+3,y+T/2+4,12,9,0,0,7);ctx.fill();
       ctx.lineCap="round";ctx.strokeStyle="#33373b";ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(x+5,y+5);ctx.lineTo(x+T-5,y+T-5);ctx.moveTo(x+T-5,y+5);ctx.lineTo(x+5,y+T-5);ctx.moveTo(x+T/2,y+3);ctx.lineTo(x+T/2,y+T-3);ctx.stroke();
       ctx.strokeStyle="#727980";ctx.lineWidth=2.5;ctx.stroke();ctx.lineCap="butt"}
@@ -2782,7 +3011,7 @@ function render(){
   if(cine)drawCine();
   if(XMAS)drawSnow();
   if(CAM){for(const t of texts){ctx.globalAlpha=Math.min(1,t.life*2);ctx.textAlign="center";ctx.font=t.big?"400 26px 'Black Ops One',sans-serif":"700 14px 'Chakra Petch',sans-serif";ctx.fillStyle="#000a";ctx.fillText(t.s,t.x+1,t.y+1);ctx.fillStyle=t.c;ctx.fillText(t.s,t.x,t.y)}ctx.globalAlpha=1;
-    ctx.setTransform(s,0,0,s,0,0);W=VW;H=VH;
+    ctx.setTransform(s,0,0,s,0,0);W=VW;H=VH;try{drawMini()}catch(e){}
     for(const q of OTH){const Q=q.p;if(!Q||Q.hp<=0||hostile(ME,q.i))continue;const dx=Q.x-camX,dy=Q.y-camY;if(dx<0||dy<0||dx>VW||dy>VH){const cx=Math.max(16,Math.min(VW-16,dx)),cy=Math.max(16,Math.min(VH-16,dy)),a=Math.atan2(dy-VH/2,dx-VW/2);ctx.save();ctx.translate(cx,cy);ctx.rotate(a);ctx.fillStyle="#5fd0ff";ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(-6,-8);ctx.lineTo(-6,8);ctx.closePath();ctx.fill();ctx.restore()}}}
   if(P&&(state==="play"||state==="clear"||state==="pause")){ctx.save();ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);const fs=Math.max(11,W*.026),txt=`🎯 ${kills}   💀 ${st.runBoss||0}   📦 ${st.runMun||0}`;ctx.font=`600 ${fs}px "Chakra Petch", sans-serif`;
     ctx.textAlign="left";const w=ctx.measureText(txt).width+16;ctx.fillStyle="rgba(10,12,8,.55)";ctx.beginPath();ctx.roundRect(6,6,w,fs+10,8);ctx.fill();ctx.fillStyle="#f1eedf";ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(txt,14,6+(fs+10)/2);ctx.restore()}
@@ -2867,33 +3096,303 @@ function updTank(){try{$("gemN").textContent=meta.gems||0}catch(e){}try{fixCampT
   let b=0;try{b=+localStorage.getItem("assaut-best")||0}catch(e){}$("mBest").textContent=b;
   const r=loadRun();$("cont").hidden=!r;if(r){$("cont").textContent="Continuer · niveau "+r.level;$("go").innerHTML=GOICO+"Nouvelle partie"}}
 const THUMBS={};
+const THUMBC={};function thumbC(id){thumb(id);return THUMBC[id]||THUMBS[id]}
 function thumb(id){
   if(THUMBS[id])return THUMBS[id];
   const c=document.createElement("canvas");c.width=164;c.height=100;const g=c.getContext("2d"),oc=ctx,om=meta.tank,os=st;
   try{ctx=g;meta.tank=id;st=newStats();const K=TANKS[id],rear=Math.max(K.hl+3,K.flag==="chit"?26:0,K.plane?24:0,K.heli?33:0)*K.s,front=Math.min((K.heli?30:K.tox+K.len+6),K.zs?42:999)*K.s,hh=(K.heli?29:K.hw+6)*K.s,sc=K.naval?1.7:Math.min(164/(rear+front+4),100/(2*hh+4));g.setTransform(sc,0,0,sc,0,0);
-    drawTank({x:K.naval?86/sc:rear+2,y:50/sc,a:0,t:0,s:K.s,inv:0,sh:0,flash:0,recoil:0,mflash:0,odo:0},K.col,K.dk,true);THUMBS[id]=c.toDataURL()}
+    drawTank({x:K.naval?86/sc:rear+2,y:50/sc,a:0,t:0,s:K.s,inv:0,sh:0,flash:0,recoil:0,mflash:0,odo:0},K.col,K.dk,true);THUMBS[id]=c.toDataURL();
+    try{g.setTransform(1,0,0,1,0,0);const d=g.getImageData(0,0,164,100).data;let x0=164,y0=100,x1=0,y1=0;for(let y=0;y<100;y++)for(let x=0;x<164;x++)if(d[(y*164+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+      if(x1>x0){const w=x1-x0+3,h=y1-y0+3,k=Math.max(1,Math.min(3,140/w,60/h)),o=document.createElement("canvas");o.width=Math.ceil(w*k);o.height=Math.ceil(h*k);const og=o.getContext("2d");og.imageSmoothingQuality="high";og.drawImage(c,x0-1,y0-1,w,h,0,0,o.width,o.height);THUMBC[id]=o.toDataURL()}}catch(_){}}
   catch(e){THUMBS[id]=""}finally{ctx=oc;meta.tank=om;st=os}
   return THUMBS[id];
 }
+/* ===== 40 nouveaux véhicules (aperçu) ===== */
+(()=>{const T=(k,o)=>TANKS[k]=Object.assign({key:k,tox:0},o);
+ // --- chars ---
+ T("m3st",{name:"M3 Stuart",country:"États-Unis",flag:"us",year:1941,d:"Petit char léger américain, très rapide mais peu blindé.",hp:3,sp:1.45,dmg:0,cd:.75,s:.86,col:"#6b7040",dk:"#3e4223",cost:200,hull:"round",hl:11,hw:7.5,tur:"round",bw:2.8,len:15});
+ T("luchs",{name:"Pz.II Luchs",country:"Allemagne",flag:"de",year:1943,d:"Char léger de reconnaissance, rapide et discret.",hp:3,sp:1.55,dmg:0,cd:.7,s:.82,col:"#8a8d86",dk:"#4e504b",cost:600,hull:"slope",hl:11,hw:7,tur:"hex",bw:2.6,len:14});
+ T("m24",{name:"M24 Chaffee",country:"États-Unis",flag:"us",year:1944,d:"Char léger moderne pour son époque, avec un canon de 75.",hp:4,sp:1.5,dmg:0,cd:.75,s:.9,col:"#5f6a3a",dk:"#353b1f",cost:1200,hull:"slope",hl:12.5,hw:8,tur:"round",bw:3.2,len:20});
+ T("pz3j",{name:"Pz.III J",country:"Allemagne",flag:"de",year:1941,d:"Char moyen allemand du début de la guerre, fiable.",hp:4,sp:1.1,dmg:0,cd:.95,s:.95,col:"#7d8178",dk:"#474a43",cost:200,hull:"box",hl:12.5,hw:8.5,tur:"box",bw:3.4,len:17});
+ T("pz4h",{name:"Pz.IV H",country:"Allemagne",flag:"de",year:1943,d:"Le cheval de bataille allemand avec son long canon de 75.",hp:5,sp:1,dmg:1,cd:1.05,s:1,col:"#b59a5e",dk:"#6e5c33",camo:"#6b7a3a",cost:600,hull:"box",hl:13.5,hw:8.8,skirt:1,tur:"box",bw:3.6,len:24});
+ T("t3485",{name:"T-34-85",country:"URSS",flag:"ussr",year:1944,d:"T-34 avec une plus grande tourelle et un canon de 85.",hp:6,sp:1.25,dmg:1,cd:1,s:1.02,col:"#566b36",dk:"#2f3b1c",cost:1200,hull:"slope",hl:14,hw:9,tur:"round",bw:4.2,len:24});
+ T("b1",{name:"Char B1 bis",country:"France",flag:"fr",year:1936,d:"Char lourd français très blindé, avec un canon dans la caisse.",hp:8,sp:.7,dmg:1,cd:1.2,s:1.08,col:"#7b7a55",dk:"#45442d",camo:"#4b5a3a",cost:200,hull:"box",hl:15,hw:8.5,tur:"round",bw:3,len:12});
+ T("kv1",{name:"KV-1",country:"URSS",flag:"ussr",year:1939,d:"Char lourd soviétique presque impossible à percer en 1941.",hp:9,sp:.75,dmg:1,cd:1.15,s:1.12,col:"#55673a",dk:"#2f3a1f",cost:200,hull:"box",hl:14.5,hw:9.5,tur:"round",bw:4.4,len:20});
+ T("churchill",{name:"Churchill VII",country:"Royaume-Uni",flag:"uk",year:1943,d:"Char d'infanterie britannique : lent, mais très blindé.",hp:10,sp:.65,dmg:1,cd:1.1,s:1.15,col:"#6b6d48",dk:"#3d3e27",cost:600,hull:"box",hl:17,hw:9,tur:"box",bw:3.6,len:20});
+ T("tiger2",{name:"Tiger II",country:"Allemagne",flag:"de",year:1944,d:"Le Tigre royal : blindage énorme et canon de 88 très long.",hp:12,sp:.72,dmg:3,cd:1.45,s:1.25,col:"#9a8f62",dk:"#5c5435",camo:"#6b7a3a",cost:2200,hull:"chamfer",hl:16,hw:10,tur:"box",tox:-2,bw:5,len:31});
+ T("is3",{name:"IS-3",country:"URSS",flag:"ussr",year:1945,d:"Char lourd au nez en pointe et à la tourelle en dôme.",hp:10,sp:.85,dmg:3,cd:1.6,s:1.15,col:"#526538",dk:"#2d381e",cost:3500,hull:"chamfer",hl:15,hw:9.5,tur:"is2",bw:5,len:29});
+ T("marder",{name:"Marder III",country:"Allemagne",flag:"de",year:1942,d:"Chasseur de chars léger : gros canon sur un petit châssis.",hp:4,sp:1.15,dmg:2,cd:1.2,s:.9,col:"#a39663",dk:"#615937",cost:200,hull:"box",hl:12,hw:8,tur:"none",tox:2,bw:3.6,len:24});
+ T("stug",{name:"StuG III G",country:"Allemagne",flag:"de",year:1942,d:"Canon d'assaut très bas, difficile à toucher.",hp:6,sp:1,dmg:2,cd:1.15,s:.95,col:"#80837c",dk:"#484a45",cost:600,hull:"box",hl:13,hw:9,tur:"none",tox:3,bw:4,len:22});
+ T("jpanther",{name:"Jagdpanther",country:"Allemagne",flag:"de",year:1944,d:"Chasseur de chars rapide avec le canon du Tiger II. Obus perforants dès le départ.",hp:9,sp:1.05,dmg:3,cd:1.3,s:1.12,col:"#b09a5e",dk:"#6a5c33",camo:"#6b7a3a",cost:1200,hull:"slope",hl:15,hw:10,tur:"none",tox:4,bw:4.4,len:30,perk:s=>{s.pierce=1;s.lv.pierce=1}});
+ T("jtiger",{name:"Jagdtiger",country:"Allemagne",flag:"de",year:1944,d:"Le plus lourd des chasseurs de chars : canon de 128 et blindage énorme. Obus perforants dès le départ.",hp:14,sp:.55,dmg:4,cd:1.7,s:1.3,col:"#a99a63",dk:"#655b38",camo:"#6b7a3a",cost:2200,hull:"box",hl:17,hw:10.5,tur:"none",tox:3,bw:5.6,len:31,perk:s=>{s.pierce=1;s.lv.pierce=1}});
+ // --- bateaux ---
+ const B=(k,o)=>T(k,Object.assign({naval:1,grip:.68,cs:1,hull:"boat",tur:"round"},o));
+ B("vosper",{name:"Vosper MTB",country:"Royaume-Uni",flag:"uk",year:1940,grip:.75,cs:.95,d:"Vedette lance-torpilles britannique, rapide et légère.",hp:3,sp:1.7,dmg:0,cd:.75,s:.88,col:"#8a9096",dk:"#4e545a",cost:200,hl:9,hw:4,bw:2,len:12,lenM:22});
+ B("g5",{name:"Torpilleur G-5",country:"URSS",flag:"ussr",year:1934,grip:.78,cs:.9,d:"Minuscule torpilleur soviétique : le plus rapide, mais très fragile.",hp:2,sp:1.9,dmg:0,cd:.7,s:.8,col:"#7d868d",dk:"#454c52",cost:600,hl:7,hw:3.2,bw:1.8,len:10,lenM:19});
+ B("fairmile",{name:"Fairmile D",country:"Royaume-Uni",flag:"uk",year:1942,grip:.74,cs:.95,d:"Grosse vedette armée de canons, solide pour sa taille.",hp:4,sp:1.5,dmg:0,cd:.8,s:.95,col:"#8e959b",dk:"#50565c",cost:1200,hl:10.5,hw:4.4,bw:2.4,len:14,lenM:35});
+ B("pr183",{name:"Pr.183 Bolshevik",country:"URSS",flag:"ussr",year:1952,grip:.74,cs:.95,d:"Vedette soviétique d'après-guerre avec 2 canons de 25 mm.",hp:4,sp:1.65,dmg:1,cd:.8,s:.93,col:"#7a848b",dk:"#434a50",cost:2200,hl:10,hw:4.2,bw:2.4,len:14,lenM:25});
+ B("bswan",{name:"Sloop Black Swan",country:"Royaume-Uni",flag:"uk",year:1943,d:"Navire d'escorte anti-sous-marin, bien armé.",hp:7,sp:1.1,dmg:1,cd:.85,s:1.05,col:"#8c9399",dk:"#4f555b",cost:600,hl:14,hw:5.4,bw:3,len:17,lenM:91});
+ B("tacoma",{name:"Frégate Tacoma",country:"États-Unis",flag:"us",year:1943,d:"Frégate d'escorte américaine, simple et robuste.",hp:8,sp:1.1,dmg:1,cd:.85,s:1.06,col:"#7e8a95",dk:"#46505a",cost:1200,hl:14.5,hw:5.4,bw:3,len:17,lenM:93});
+ B("clemson",{name:"Destroyer Clemson",country:"États-Unis",flag:"us",year:1920,d:"Vieux destroyer à 4 cheminées, rapide.",hp:6,sp:1.35,dmg:1,cd:.75,s:1.05,col:"#7f8b95",dk:"#47515a",cost:200,hl:15.5,hw:5.6,bw:3,len:17,lenM:95});
+ B("gearing",{name:"Destroyer Gearing",country:"États-Unis",flag:"us",year:1945,d:"Grand destroyer avec 2 tourelles doubles dès le départ.",hp:9,sp:1.28,dmg:1,cd:.7,s:1.12,col:"#7f8b95",dk:"#47515a",cost:1200,hl:18,hw:6.6,bw:3.2,len:20,lenM:119,perk:s=>{s.multi=2;s.lv.multi=1}});
+ B("emden",{name:"Croiseur Emden",country:"Allemagne",flag:"de",year:1925,grip:.64,cs:1.08,d:"Croiseur léger allemand : 2 tourelles dès le départ.",hp:10,sp:1.1,dmg:2,cd:1,s:1.18,col:"#8a8f94",dk:"#4e5358",cost:600,hl:19,hw:7,bw:3.6,len:21,lenM:155,perk:s=>{s.multi=2;s.lv.multi=1}});
+ B("atlanta",{name:"Croiseur Atlanta",country:"États-Unis",flag:"us",year:1941,grip:.64,cs:1.08,d:"Croiseur anti-aérien couvert de tourelles : 3 tourelles dès le départ.",hp:11,sp:1.15,dmg:2,cd:.8,s:1.2,col:"#7d8994",dk:"#45505a",cost:1200,hl:19,hw:7,bw:3.4,len:20,lenM:165,perk:s=>{s.multi=3;s.lv.multi=2}});
+ B("dread",{name:"Cuirassé Dreadnought",country:"Royaume-Uni",flag:"uk",year:1906,grip:.6,cs:1.12,d:"Le premier cuirassé moderne : 2 tourelles de gros canons.",hp:14,sp:.8,dmg:3,cd:1.5,s:1.25,col:"#8b9196",dk:"#4f5459",cost:200,hl:21,hw:8.2,bw:4.2,len:24,lenM:160,perk:s=>{s.multi=2;s.lv.multi=1}});
+ // --- avions ---
+ const A=(k,o)=>T(k,Object.assign({plane:1,hull:"plane",hl:14,hw:12,tur:"none",bw:3,len:14},o));
+ const GD=" Ses mitrailleuses tirent droit devant (elles corrigent de 5° vers la cible). Il vole : seuls les drones, les missiles et la DCA peuvent le toucher. Bouton FEU à la place du joystick de tir.";
+ A("bf109",{name:"Bf 109 E",country:"Allemagne",flag:"de",year:1939,gatling:1,prop:{L:8.8,S:9.9,sw:0,rc:2.0,tc:1.1,wx:1.6,ts:3.2,eng:1,rd:"de"},d:"Chasseur allemand à hélice, petit et agile."+GD,hp:4,sp:1.3,dmg:0,cd:.26,s:.95,col:"#8b9184",dk:"#4c5048",cost:200});
+ A("spit",{name:"Spitfire Mk V",country:"Royaume-Uni",flag:"uk",year:1941,gatling:1,prop:{L:9.1,S:11.2,sw:0,rc:2.4,tc:.9,wx:1.4,ts:3.3,eng:1,rd:"uk",ell:1},d:"Le célèbre chasseur britannique aux ailes elliptiques, très maniable."+GD,hp:4,sp:1.35,dmg:0,cd:.24,s:1,col:"#6f7a5a",dk:"#3e4532",cost:600});
+ A("p51",{name:"P-51D Mustang",country:"États-Unis",flag:"us",year:1944,gatling:1,prop:{L:9.8,S:11.3,sw:0,rc:2.6,tc:1.2,wx:1,ts:4,eng:1,rd:"us"},d:"Chasseur américain rapide avec 6 mitrailleuses."+GD,hp:5,sp:1.4,dmg:0,cd:.2,s:1.02,col:"#b8bec4",dk:"#6b7177",cost:1200});
+ A("me262",{name:"Me 262",country:"Allemagne",flag:"de",year:1944,gatling:1,prop:{L:10.6,S:12.5,sw:18,rc:2.6,tc:1.3,wx:.6,ts:5,eng:-2,rd:"de"},d:"Le premier avion à réaction de combat, avec 4 canons de 30 mm."+GD,hp:5,sp:1.5,dmg:1,cd:.3,s:1.05,col:"#8a9488",dk:"#4c544a",cost:2200});
+ A("mig15",{name:"MiG-15",country:"URSS",flag:"ussr",year:1949,gatling:1,prop:{L:10.1,S:10.1,sw:35,rc:2.8,tc:1.6,wx:.8,ts:3.6,eng:0,rd:"ussr"},d:"Chasseur à réaction soviétique aux ailes en flèche, avec 3 canons."+GD,hp:5,sp:1.5,dmg:1,cd:.28,s:1.02,col:"#b7bdc3",dk:"#6a7076",cost:3500});
+ A("f86",{name:"F-86 Sabre",country:"États-Unis",flag:"us",year:1949,gatling:1,prop:{L:11.4,S:11.3,sw:35,rc:3,tc:1.5,wx:.6,ts:4.6,eng:0,rd:"us"},d:"Chasseur à réaction américain, très maniable, avec 6 mitrailleuses."+GD,hp:5,sp:1.5,dmg:0,cd:.18,s:1.05,col:"#c2c8ce",dk:"#727880",cost:3500});
+ A("stuka",{name:"Ju 87 Stuka",country:"Allemagne",flag:"de",year:1939,gatling:1,prop:{L:11.1,S:13.8,sw:0,rc:2.6,tc:1.3,wx:1,ts:4.6,eng:1,rd:"de"},d:"Bombardier en piqué allemand, lent mais solide."+GD,hp:6,sp:1.05,dmg:1,cd:.32,s:1.08,col:"#7c8168",dk:"#464a3a",cost:200});
+ A("il2",{name:"Il-2 Sturmovik",country:"URSS",flag:"ussr",year:1941,gatling:1,prop:{L:11.6,S:14.6,sw:6,rc:3,tc:1.4,wx:.8,ts:4.8,eng:1,rd:"ussr"},d:"Le « char volant » : avion d'attaque très blindé."+GD,hp:8,sp:1.05,dmg:1,cd:.3,s:1.1,col:"#6a7650",dk:"#3b432c",cost:600});
+ A("skyr",{name:"AD-4 Skyraider",country:"États-Unis",flag:"us",year:1949,gatling:1,prop:{L:11.8,S:15.3,sw:0,rc:3.2,tc:1.6,wx:1.4,ts:5.6,eng:1,rd:"us"},d:"Gros avion d'attaque à hélice, avec 4 canons de 20 mm."+GD,hp:8,sp:1.1,dmg:1,cd:.26,s:1.12,col:"#3f4f6a",dk:"#232c3c",cost:2200});
+ A("he111",{name:"He 111",country:"Allemagne",flag:"de",year:1937,gatling:1,prop:{L:16.4,S:22.6,sw:4,rc:4.4,tc:1.8,wx:1.6,ts:8.4,eng:2,rd:"de",glass:1},d:"Bombardier bimoteur allemand : lent, mais encaisse beaucoup."+GD,hp:9,sp:.9,dmg:1,cd:.34,s:.9,col:"#7a7f6c",dk:"#45483c",cost:200});
+ A("b17",{name:"B-17 Flying Fortress",country:"États-Unis",flag:"us",year:1938,gatling:1,prop:{L:22.7,S:31.6,sw:4,rc:5.6,tc:2.2,wx:2.2,ts:13,eng:4,rd:"us"},d:"La « forteresse volante » : 4 moteurs et énormément de points de vie."+GD,hp:13,sp:.8,dmg:1,cd:.3,s:.82,col:"#b6bcc2",dk:"#6a7076",cost:600});
+ A("huey",Object.assign({},TANKS.apache,{key:"huey",name:"UH-1 Huey",country:"États-Unis",flag:"us",year:1959,d:"Hélicoptère américain célèbre de la guerre du Vietnam : plus fragile que l'Apache.",hp:6,sp:1.8,cd:2,s:1,col:"#5b6440",dk:"#343a24",cost:3500}));
+ // jets dessinés avec le modèle détaillé
+ 
+ A("mig21",Object.assign({},TANKS.f16,{key:"mig21",name:"MiG-21",country:"URSS",flag:"ussr",year:1959,jx:"mig21",d:"Chasseur soviétique à aile delta, très rapide. Missiles guidés ou canon (bouton de mode).",hp:5,sp:1.5,dmg:1,cd:2,s:1,cost:5000}));
+ A("f4",Object.assign({},TANKS.f16,{key:"f4",name:"F-4 Phantom II",country:"États-Unis",flag:"us",year:1960,jx:"f4",d:"Gros chasseur biréacteur américain, solide. Missiles guidés ou canon (bouton de mode).",hp:8,sp:1.3,dmg:1,cd:1.95,s:1.12,col:"#7d8466",dk:"#4a4f3c",cost:5000}));
+})();
+function drawProp(t,K){const p=K.prop,c=ctx,now=performance.now(),U=JU*t.s*.98,tsw=Math.tan(p.sw*Math.PI/180),col=t.flash>0?"#fff":K.col,dk=K.dk||"#2a2e2a";
+  const hw=Math.max(.45,p.L*.055),shape=()=>{c.beginPath();const L=p.L;c.moveTo(L/2,0);c.quadraticCurveTo(L/2-.6,hw,L/2-1.6,hw);c.lineTo(-L/2+1.2,hw*.5);c.lineTo(-L/2,hw*.3);c.lineTo(-L/2,-hw*.3);c.lineTo(-L/2+1.2,-hw*.5);c.lineTo(L/2-1.6,-hw);c.quadraticCurveTo(L/2-.6,-hw,L/2,0);c.closePath();
+    for(const m of[1,-1]){const x0=p.wx+p.rc/2,yr=hw*.6,yt=p.S/2,xt=x0-(yt-yr)*tsw;
+      if(p.ell){c.moveTo(x0,yr*m);c.bezierCurveTo(x0,yt*.7*m,x0-p.rc*.3,yt*m,x0-p.rc*.5,yt*m);c.bezierCurveTo(x0-p.rc*.8,yt*m,x0-p.rc,yt*.7*m,x0-p.rc,yr*m)}
+      else{c.moveTo(x0,yr*m);c.lineTo(xt,yt*m);c.lineTo(xt-p.tc,yt*m);c.lineTo(x0-p.rc,yr*m)}c.closePath();
+      const tx=-L/2+1.6,ts=p.ts/2;c.moveTo(tx,hw*.3*m);c.lineTo(tx-.9-ts*tsw*.6,ts*m);c.lineTo(tx-1.6-ts*tsw*.6,ts*m);c.lineTo(-L/2+.1,hw*.2*m);c.closePath()}};
+  if(c.canvas.width>200){c.save();c.translate(t.x+7,t.y+11);c.rotate(t.a);c.scale(U,U);c.fillStyle="rgba(0,0,0,.22)";shape();c.fill("nonzero");c.restore()}
+  if(t.rapid>0)circ(t.x,t.y,26,"#ffcf3a33");
+  c.save();c.translate(t.x,t.y);c.rotate(t.a);c.scale(U,U);c.lineJoin="round";
+  shape();const g=c.createLinearGradient(0,-p.S/2,0,p.S/2);g.addColorStop(0,col);g.addColorStop(.5,t.flash>0?"#fff":"rgba(255,255,255,.18)");g.addColorStop(1,col);c.fillStyle=col;c.fill("nonzero");c.fillStyle=g;c.fill("nonzero");c.strokeStyle=dk;c.lineWidth=.1;c.stroke();
+  // gouvernes et lignes
+  c.strokeStyle="rgba(0,0,0,.25)";c.lineWidth=.06;for(const m of[1,-1]){const x0=p.wx+p.rc/2-p.rc*.78,yt=p.S/2;c.beginPath();c.moveTo(x0,(hw+.4)*m);c.lineTo(x0-(yt-hw)*tsw+.2,(yt-.4)*m);c.stroke()}
+  c.beginPath();c.moveTo(p.L/2-1.8,0);c.lineTo(-p.L/2+.6,0);c.stroke();
+  // moteurs
+  const n=p.eng;if(n===1){c.fillStyle="#2a2a2a";c.beginPath();c.arc(p.L/2,0,.28,0,7);c.fill();c.save();c.translate(p.L/2+.08,0);c.fillStyle="rgba(40,40,40,.22)";c.beginPath();c.ellipse(0,0,.14,p.S*.15,0,0,7);c.fill();c.rotate(0);c.fillStyle="rgba(30,30,30,.55)";const a=now/25;for(let i=0;i<3;i++){const s=Math.sin(a+i*2.09)*p.S*.15;c.fillRect(-.06,Math.min(0,s),.12,Math.abs(s))}c.restore()}
+  else if(n!==0){const ys=Math.abs(n)===4?[p.S*.17,p.S*.31]:[p.S*.18];for(const m of[1,-1])for(const y of ys){const x0=p.wx+p.rc/2-y*tsw;c.fillStyle=n<0?"#4a4d50":col;c.beginPath();c.ellipse(x0-.6,y*m,1.3,.45,0,0,7);c.fill();c.strokeStyle=dk;c.lineWidth=.08;c.stroke();
+    if(n>0){c.fillStyle="#2a2a2a";c.beginPath();c.arc(x0+.7,y*m,.2,0,7);c.fill();c.fillStyle="rgba(40,40,40,.22)";c.beginPath();c.ellipse(x0+.78,y*m,.12,1.25,0,0,7);c.fill()}
+    else{c.fillStyle="#1a1a1a";c.beginPath();c.arc(x0+.65,y*m,.3,0,7);c.fill();c.fillStyle=`rgba(255,150,60,${.4+.3*Math.sin(now/50+y)})`;c.beginPath();c.ellipse(x0-2.1,y*m,.6,.25,0,0,7);c.fill()}}}
+  if(n===0){c.fillStyle="#1a1a1a";c.beginPath();c.arc(p.L/2-.05,0,.32,0,7);c.fill();c.fillStyle=`rgba(255,150,60,${.5+.3*Math.sin(now/45)})`;c.beginPath();c.ellipse(-p.L/2-.5,0,.8,.3,0,0,7);c.fill()}
+  // verrière + pilote
+  const cx=p.glass?p.L/2-.9:p.L*.1;c.fillStyle=p.glass?"rgba(150,200,240,.8)":"#1e2c38";c.beginPath();c.ellipse(cx,0,p.glass?1:.95,.33,0,0,7);c.fill();c.fillStyle="rgba(255,255,255,.55)";c.beginPath();c.ellipse(cx+.25,-.1,.35,.08,0,0,7);c.fill();
+  if(!p.glass){c.fillStyle="#3a3e42";c.beginPath();c.arc(cx-.15,0,.17,0,7);c.fill()}
+  // cocardes
+  const rd=p.rd,ccx=p.wx-p.rc*.2,cy=p.S*.36;
+  for(const m of[1,-1]){const y=cy*m,r=Math.max(.45,p.S*.045);
+    if(rd==="de"){c.fillStyle="#fff";c.fillRect(ccx-r,y-r*.3,2*r,r*.6);c.fillRect(ccx-r*.3,y-r,r*.6,2*r);c.fillStyle="#111";c.fillRect(ccx-r*.85,y-r*.17,1.7*r,r*.34);c.fillRect(ccx-r*.17,y-r*.85,r*.34,1.7*r)}
+    else if(rd==="ussr"){c.fillStyle="#c8102e";c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.42:r;c.lineTo(ccx+Math.cos(a)*rr,y+Math.sin(a)*rr)}c.closePath();c.fill()}
+    else if(rd==="jp"){c.fillStyle="#fff";c.beginPath();c.arc(ccx,y,r*1.05,0,7);c.fill();c.fillStyle="#bc002d";c.beginPath();c.arc(ccx,y,r*.85,0,7);c.fill()}
+    else if(rd==="se"){c.fillStyle="#005293";c.beginPath();c.arc(ccx,y,r,0,7);c.fill();c.fillStyle="#fecb00";for(const [dx,dy] of[[0,-.35],[-.3,.2],[.3,.2]]){c.beginPath();c.arc(ccx+dx*r,y+dy*r,r*.2,0,7);c.fill()}}
+    else{const cs=rd==="uk"?["#012169","#fff","#c8102e"]:rd==="fr"?["#ed2939","#fff","#002395"]:rd==="it"?["#009246","#fff","#ce2b37"]:["#1e3a8a","#fff","#1e3a8a"];c.fillStyle=cs[0];c.beginPath();c.arc(ccx,y,r,0,7);c.fill();c.fillStyle=cs[1];c.beginPath();c.arc(ccx,y,r*.62,0,7);c.fill();c.fillStyle=rd==="us"?"#fff":cs[2];c.beginPath();c.arc(ccx,y,r*.3,0,7);c.fill()}}
+  if(t.mflash>0){c.fillStyle="#ffe27a";for(const m of[1,-1]){c.beginPath();c.arc(p.wx+p.rc/2+.4,p.S*.12*m,.45,0,7);c.fill()}}
+  c.restore()}
+
+/* ===== 41 véhicules de plus (aperçu) ===== */
+(()=>{const T=(k,o)=>TANKS[k]=Object.assign({key:k,tox:0},o);
+ T("pt76",{name:"PT-76",country:"URSS",flag:"ussr",year:1951,d:"Char léger amphibie soviétique, très rapide.",hp:4,sp:1.55,dmg:0,cd:.8,s:.92,col:"#5c6b3a",dk:"#323b1e",cost:2200,hull:"slope",hl:13,hw:8.4,tur:"round",bw:3.2,len:20});
+ T("m551",{name:"M551 Sheridan",country:"États-Unis",flag:"us",year:1966,d:"Char léger aéroporté avec un gros canon court.",hp:5,sp:1.5,dmg:2,cd:1.2,s:.9,col:"#606b40",dk:"#363d22",cost:5000,hull:"slope",hl:12.5,hw:8.2,tur:"round",bw:4.4,len:16});
+ T("sprut",{name:"2S25 Sprut-SD",country:"Russie",flag:"ru",year:2005,d:"Chasseur léger parachutable avec un canon de 125 mm.",hp:6,sp:1.55,dmg:3,cd:1.1,s:.95,col:"#5a6a42",dk:"#323b23",camo:"#2b2a24",cost:7000,hull:"chamfer",hl:14,hw:8.6,tur:"round",bw:4,len:28});
+ T("cv90",{name:"CV90120",country:"Suède",flag:"se",year:1998,d:"Char léger suédois moderne avec un canon de 120 mm.",hp:7,sp:1.45,dmg:3,cd:1,s:1,col:"#4f6040",dk:"#2c3622",camo:"#2a2e22",camo2:"#7a6a45",cost:9500,hull:"chamfer",hl:14,hw:9,tur:"box",bw:4.2,len:28});
+ T("t54",{name:"T-54",country:"URSS",flag:"ussr",year:1949,d:"Le char le plus construit de l'histoire, tourelle en dôme.",hp:7,sp:1.1,dmg:1,cd:.95,s:1.04,col:"#5b6a3c",dk:"#323b20",cost:3500,hull:"slope",hl:14,hw:9.2,tur:"round",bw:4.6,len:24});
+ T("leo1",{name:"Leopard 1",country:"Allemagne",flag:"de",year:1965,d:"Char allemand très rapide, précis mais peu blindé.",hp:6,sp:1.35,dmg:1,cd:.85,s:1.04,col:"#5a6340",dk:"#333823",camo:"#2b2a24",camo2:"#6e5a3a",cost:3500,hull:"chamfer",hl:15,hw:9.2,tur:"box",bw:4,len:26});
+ T("t72",{name:"T-72A",country:"URSS",flag:"ussr",year:1979,d:"Char soviétique compact avec chargeur automatique.",hp:8,sp:1.15,dmg:2,cd:.85,s:1.05,col:"#6a7348",dk:"#3b4127",cost:5000,hull:"chamfer",hl:14.5,hw:9.4,skirt:1,tur:"round",bw:4.4,len:27});
+ T("t29",{name:"T29",country:"États-Unis",flag:"us",year:1947,d:"Char lourd américain avec une énorme tourelle.",hp:12,sp:.75,dmg:3,cd:1.5,s:1.22,col:"#5d683b",dk:"#343b20",cost:3500,hull:"box",hl:16.5,hw:10,tur:"box",bw:5,len:30});
+ T("is7",{name:"IS-7",country:"URSS",flag:"ussr",year:1948,d:"Le char lourd soviétique ultime : rapide pour sa taille et très blindé.",hp:14,sp:.85,dmg:4,cd:1.6,s:1.28,col:"#4f6236",dk:"#2b361d",cost:3500,hull:"chamfer",hl:17,hw:10.4,tur:"is2",bw:5.4,len:31});
+ T("m103",{name:"M103",country:"États-Unis",flag:"us",year:1957,d:"Char lourd de la guerre froide avec un canon de 120 mm.",hp:13,sp:.8,dmg:4,cd:1.55,s:1.22,col:"#59633c",dk:"#323820",cost:5000,hull:"box",hl:16.5,hw:10.2,tur:"round",bw:5,len:31});
+ T("conq",{name:"Conqueror",country:"Royaume-Uni",flag:"uk",year:1955,d:"Char lourd britannique massif, canon de 120 mm.",hp:14,sp:.72,dmg:4,cd:1.6,s:1.25,col:"#646a46",dk:"#383c27",cost:5000,hull:"box",hl:17,hw:10.4,tur:"box",bw:5.2,len:31});
+ T("t10m",{name:"T-10M",country:"URSS",flag:"ussr",year:1957,d:"Dernier char lourd soviétique, avec stabilisateur.",hp:13,sp:.85,dmg:4,cd:1.5,s:1.2,col:"#56683a",dk:"#2f3a1f",cost:5000,hull:"chamfer",hl:16,hw:10,tur:"is2",bw:5.2,len:30});
+ T("su100",{name:"SU-100",country:"URSS",flag:"ussr",year:1944,d:"Chasseur de chars soviétique avec un canon de 100 mm. Obus perforants dès le départ.",hp:8,sp:1.15,dmg:3,cd:1.3,s:1.05,col:"#56683a",dk:"#2f3a1f",cost:2200,hull:"slope",hl:14.5,hw:9.2,tur:"none",tox:4,bw:4.6,len:28,perk:s=>{s.pierce=1;s.lv.pierce=1}});
+ T("kanjpz",{name:"Kanonenjagdpanzer",country:"Allemagne",flag:"de",year:1965,d:"Chasseur de chars allemand bas et rapide.",hp:8,sp:1.25,dmg:3,cd:1.15,s:1.02,col:"#59613f",dk:"#323722",camo:"#2b2a24",cost:3500,hull:"chamfer",hl:14,hw:9,tur:"none",tox:3,bw:4.2,len:26});
+ T("centauro",{name:"Centauro",country:"Italie",flag:"it",year:1991,d:"Chasseur de chars sur roues : le plus rapide de tous.",hp:7,sp:1.7,dmg:3,cd:1,s:1.05,col:"#7b6f4c",dk:"#463f2a",camo:"#4b4a2e",cost:7000,hull:"box",hl:15,hw:8.6,tur:"box",bw:4,len:28});
+ const B=(k,o)=>T(k,Object.assign({naval:1,grip:.68,cs:1,hull:"boat",tur:"round"},o));
+ B("pr206",{name:"Pr.206M Shtorm",country:"URSS",flag:"ussr",year:1970,grip:.72,cs:.98,d:"Vedette à ailes portantes, très rapide.",hp:5,sp:1.65,dmg:1,cd:.75,s:1,col:"#7c868d",dk:"#444b51",cost:3500,hl:11.5,hw:4.6,bw:2.6,len:15,lenM:40});
+ B("pr1241",{name:"Pr.12411 Molniya",country:"URSS",flag:"ussr",year:1979,grip:.7,cs:1,d:"Corvette lance-missiles soviétique : canon rapide et missiles.",hp:6,sp:1.5,dmg:1,cd:.7,s:1.02,col:"#7f888f",dk:"#474e54",cost:7000,hl:13,hw:5,bw:2.8,len:16,lenM:56});
+ B("riga",{name:"Frégate Riga",country:"URSS",flag:"ussr",year:1952,d:"Frégate soviétique d'après-guerre avec 3 canons de 100 mm.",hp:8,sp:1.15,dmg:1,cd:.85,s:1.06,col:"#808a90",dk:"#474f55",cost:2200,hl:15,hw:5.6,bw:3,len:18,lenM:91});
+ B("knox",{name:"Frégate Knox",country:"États-Unis",flag:"us",year:1969,d:"Frégate anti-sous-marine américaine, solide.",hp:9,sp:1.15,dmg:1,cd:.8,s:1.08,col:"#8a949c",dk:"#4d565d",cost:3500,hl:16,hw:6,bw:3.2,len:19,lenM:134});
+ B("pr56",{name:"Destroyer Pr.56",country:"URSS",flag:"ussr",year:1955,d:"Destroyer soviétique rapide : 2 tourelles dès le départ.",hp:10,sp:1.3,dmg:1,cd:.7,s:1.14,col:"#7c868d",dk:"#444b51",cost:2200,hl:18.5,hw:6.6,bw:3.2,len:20,lenM:126,perk:s=>{s.multi=2;s.lv.multi=1}});
+ B("adams",{name:"Destroyer C. F. Adams",country:"États-Unis",flag:"us",year:1960,d:"Destroyer lance-missiles : 2 tourelles dès le départ.",hp:10,sp:1.28,dmg:2,cd:.75,s:1.14,col:"#86909a",dk:"#4b545d",cost:3500,hl:18,hw:6.6,bw:3,len:20,lenM:133,perk:s=>{s.multi=2;s.lv.multi=1}});
+ B("baltimore",{name:"Croiseur Baltimore",country:"États-Unis",flag:"us",year:1943,grip:.62,cs:1.1,d:"Croiseur lourd américain : 3 tourelles dès le départ.",hp:13,sp:1,dmg:3,cd:1.1,s:1.25,col:"#7d8994",dk:"#45505a",cost:2200,hl:21,hw:7.8,bw:4,len:23,lenM:205,perk:s=>{s.multi=3;s.lv.multi=2}});
+ B("desmoines",{name:"Croiseur Des Moines",country:"États-Unis",flag:"us",year:1948,grip:.62,cs:1.1,d:"Croiseur lourd à tir rapide : 3 tourelles dès le départ.",hp:14,sp:1,dmg:3,cd:.85,s:1.27,col:"#808c96",dk:"#48525c",cost:3500,hl:21.5,hw:8,bw:4,len:23,lenM:218,perk:s=>{s.multi=3;s.lv.multi=2}});
+ B("tico",{name:"Croiseur Ticonderoga",country:"États-Unis",flag:"us",year:1983,grip:.64,cs:1.08,d:"Croiseur lance-missiles avec le système Aegis : 2 tourelles dès le départ.",hp:14,sp:1.2,dmg:3,cd:.8,s:1.2,col:"#8a949c",dk:"#4d565d",cost:7000,hl:19.5,hw:7.2,bw:3.4,len:21,lenM:173,perk:s=>{s.multi=2;s.lv.multi=1}});
+ B("dunk",{name:"Cuirassé Dunkerque",country:"France",flag:"fr",year:1937,grip:.6,cs:1.12,d:"Cuirassé rapide français avec ses tourelles quadruples à l'avant.",hp:15,sp:.9,dmg:3,cd:1.4,s:1.27,col:"#868d93",dk:"#4c5257",cost:600,hl:22,hw:8.4,bw:4.4,len:25,lenM:215,perk:s=>{s.multi=2;s.lv.multi=1}});
+ B("richelieu",{name:"Cuirassé Richelieu",country:"France",flag:"fr",year:1940,grip:.58,cs:1.15,d:"Le plus puissant cuirassé français : 3 tourelles dès le départ.",hp:17,sp:.78,dmg:3,cd:1.5,s:1.32,col:"#868d93",dk:"#4c5257",cost:1200,hl:23,hw:8.8,bw:4.6,len:27,lenM:247,perk:s=>{s.multi=3;s.lv.multi=2}});
+ const A=(k,o)=>T(k,Object.assign({plane:1,hull:"plane",hl:14,hw:12,tur:"none",bw:3,len:14},o));
+ const GD=" Ses canons tirent droit devant (ils corrigent de 5° vers la cible). Il vole : seuls les drones, les missiles et la DCA peuvent le toucher. Bouton FEU à la place du joystick de tir.";
+ A("a26",{name:"A-26 Invader",country:"États-Unis",flag:"us",year:1944,gatling:1,prop:{L:15.2,S:21.3,sw:0,rc:3.2,tc:1.5,wx:1,ts:6.5,eng:2,rd:"us"},d:"Bimoteur d'attaque rapide, avec 8 mitrailleuses dans le nez."+GD,hp:8,sp:1.1,dmg:1,cd:.2,s:.95,col:"#c0c6cc",dk:"#70767c",cost:1200});
+ A("a4",{name:"A-4 Skyhawk",country:"États-Unis",flag:"us",year:1956,gatling:1,prop:{L:12.2,S:8.4,sw:33,rc:4.6,tc:1.2,wx:.6,ts:3.4,eng:0,rd:"us"},d:"Petit avion d'attaque à réaction, rapide et agile."+GD,hp:6,sp:1.45,dmg:1,cd:.26,s:1.05,col:"#c9cdd1",dk:"#787d82",cost:3500});
+ A("harrier",{name:"Harrier GR.3",country:"Royaume-Uni",flag:"uk",year:1969,gatling:1,prop:{L:14.3,S:7.7,sw:34,rc:3.6,tc:1.2,wx:.4,ts:4.2,eng:0,rd:"uk"},d:"Le premier avion à décollage vertical, avec 2 canons de 30 mm."+GD,hp:7,sp:1.35,dmg:1,cd:.28,s:1.08,col:"#6c7458",dk:"#3c4130",cost:5000});
+ A("su25",{name:"Su-25",country:"URSS",flag:"ussr",year:1981,gatling:1,prop:{L:15.5,S:14.4,sw:20,rc:3.4,tc:1.6,wx:0,ts:4.6,eng:-2,rd:"ussr"},d:"Avion d'attaque soviétique très blindé, le rival de l'A-10."+GD,hp:10,sp:1.15,dmg:1,cd:.22,s:1.12,col:"#9a9a86",dk:"#57574a",cost:9500});
+ A("lanc",{name:"Avro Lancaster",country:"Royaume-Uni",flag:"uk",year:1942,gatling:1,prop:{L:21.1,S:31.1,sw:2,rc:4.8,tc:2,wx:2.6,ts:10,eng:4,rd:"uk"},d:"Bombardier lourd britannique à 4 moteurs, très résistant."+GD,hp:13,sp:.82,dmg:1,cd:.3,s:.82,col:"#3a3d34",dk:"#1e201b",cost:1200});
+ A("b29",{name:"B-29 Superfortress",country:"États-Unis",flag:"us",year:1944,gatling:1,prop:{L:30.2,S:43.1,sw:6,rc:5.6,tc:2,wx:3,ts:15,eng:4,rd:"us"},d:"Le plus gros bombardier de la guerre : énormément de points de vie."+GD,hp:16,sp:.78,dmg:1,cd:.28,s:.72,col:"#c3c9cf",dk:"#73797f",cost:2200});
+ A("canb",{name:"Canberra",country:"Royaume-Uni",flag:"uk",year:1951,gatling:1,prop:{L:19.9,S:19.5,sw:4,rc:6,tc:3,wx:.8,ts:8.6,eng:-2,rd:"uk"},d:"Bombardier à réaction britannique, rapide pour sa taille."+GD,hp:12,sp:1.1,dmg:1,cd:.28,s:.85,col:"#9aa0a6",dk:"#5a6066",cost:3500});
+ const H=(k,o)=>A(k,Object.assign({},TANKS.apache,{key:k},o));
+ H("alou",{name:"Alouette III",country:"France",flag:"fr",year:1961,d:"Petit hélicoptère français léger et rapide, mais fragile.",hp:5,sp:2,cd:2.1,s:.85,col:"#6c7a86",dk:"#3c4650",cost:3500});
+ H("mi24",{name:"Mi-24 Hind",country:"URSS",flag:"ussr",year:1972,d:"Hélicoptère de combat soviétique géant et blindé.",hp:12,sp:1.6,cd:1.7,s:1.25,col:"#6d7346",dk:"#3d4127",cost:5000});
+ H("tigre",{name:"Tigre HAD",country:"France",flag:"fr",year:2008,d:"Hélicoptère de combat franco-allemand, rapide et précis.",hp:9,sp:2,cd:1.6,s:1.05,col:"#55604a",dk:"#30372a",cost:9500});
+ H("ka52",{name:"Ka-52",country:"Russie",flag:"ru",year:2011,d:"Hélicoptère russe à double rotor, très puissant.",hp:11,sp:1.85,cd:1.55,s:1.15,col:"#3c4238",dk:"#22261f",cost:9500});
+ const J=(k,jx,o)=>A(k,Object.assign({},TANKS.f16,{key:k,jx},o));
+ J("mir3","mir3",{name:"Mirage III",country:"France",flag:"fr",year:1961,d:"Chasseur français à aile delta, très rapide. Missiles guidés ou canon (bouton de mode).",hp:5,sp:1.55,dmg:1,cd:2,s:1.02,col:"#8a8f86",dk:"#4e524b",cost:5000});
+ J("f14","f14",{name:"F-14 Tomcat",country:"États-Unis",flag:"us",year:1974,d:"Gros chasseur de la marine américaine. Missiles guidés ou canon (bouton de mode).",hp:9,sp:1.3,dmg:2,cd:1.85,s:1.15,col:"#a8afb6",dk:"#62696f",cost:7000});
+ J("su27","su27",{name:"Su-27",country:"URSS",flag:"ussr",year:1985,d:"Chasseur soviétique très agile. Missiles guidés ou canon (bouton de mode).",hp:8,sp:1.55,dmg:2,cd:1.6,s:1.12,col:"#9aa7b4",dk:"#56606a",cost:9500});
+ J("gripen","gripen",{name:"JAS 39 Gripen",country:"Suède",flag:"se",year:1996,d:"Petit chasseur suédois à ailes delta et plans canard. Missiles guidés ou canon (bouton de mode).",hp:6,sp:1.65,dmg:2,cd:1.55,s:1.05,col:"#8e959c",dk:"#50575e",cost:9500});
+})();
+
+
+/* ===== 67 véhicules par pays (aperçu) ===== */
+const NEWV=[["m3lee", "land", "Moyens", 2, "M3 Lee", 1941, "us", ["clone", "sherman", 1.02, "#6b7040", "#3e4223"]], ["m1a2", "land", "Moyens", 7, "M1A2 Abrams", 1992, "us", ["clone", "abrams", 1.0, "#b9a77a", "#6e6244"]], ["sepv3", "land", "Moyens", 8, "M1A2 SEPv3", 2020, "us", ["clone", "abrams", 1.02, "#6f7553", "#3f432f"]], ["p36", "air", "Chasseurs", 1, "P-36 Hawk", 1938, "us", ["prop", {"L": 8.7, "S": 11.4, "sw": 0, "rc": 2.4, "tc": 1.3, "wx": 1.2, "ts": 3.8, "eng": 1, "col": "#b8bec4", "rd": "us"}]], ["t14", "land", "Moyens", 8, "T-14 Armata", 2015, "ru", ["clone", "t90", 1.05, "#5d6a46", "#343c27"]], ["i16", "air", "Chasseurs", 1, "I-16", 1934, "ussr", ["prop", {"L": 6.1, "S": 9.0, "sw": 0, "rc": 2.2, "tc": 1.2, "wx": 1.0, "ts": 3.4, "eng": 1, "col": "#6b7a4a", "rd": "ussr"}]], ["yak3", "air", "Chasseurs", 3, "Yak-3", 1944, "ussr", ["prop", {"L": 8.5, "S": 9.2, "sw": 0, "rc": 2.2, "tc": 1.0, "wx": 1.2, "ts": 3.2, "eng": 1, "col": "#8a949c", "rd": "ussr"}]], ["mig9", "air", "Chasseurs", 4, "MiG-9", 1946, "ussr", ["prop", {"L": 9.8, "S": 10.0, "sw": 6, "rc": 2.6, "tc": 1.4, "wx": 0.6, "ts": 3.8, "eng": 0, "col": "#b7bdc3", "rd": "ussr"}]], ["mig29", "air", "Chasseurs", 7, "MiG-29", 1983, "ussr", ["jx", "su27", ["#9aa7b4", "#7c8894", "#b4c0cc"]]], ["mo4", "sea", "Bateaux côtiers", 1, "Patrouilleur MO-4", 1937, "ussr", ["clone", "sboot", 0.72, "#7d868d", "#454c52"]], ["pr7", "sea", "Destroyers", 3, "Destroyer Pr.7 Gnevny", 1938, "ussr", ["clone", "fletcher", 1.0, "#7c868d", "#444b51"]], ["gorshkov", "sea", "Frégates et corvettes", 8, "Frégate Amiral Gorshkov", 2018, "ru", ["clone", "fremm", 1.0, "#7f888f", "#474e54"]], ["leo1a5", "land", "Moyens", 6, "Leopard 1A5", 1987, "de", ["clone", "leo", 0.98, "#5a6340", "#333823"]], ["leo2a6", "land", "Moyens", 7, "Leopard 2A6", 2001, "de", ["clone", "leo", 1.04, "#58623f", "#323822"]], ["bf110", "air", "Chasseurs", 2, "Bf 110", 1939, "de", ["prop", {"L": 12.3, "S": 16.3, "sw": 2, "rc": 3.0, "tc": 1.4, "wx": 1.2, "ts": 5.0, "eng": 2, "col": "#8b9184", "rd": "de"}]], ["fw190", "air", "Chasseurs", 3, "Fw 190 A", 1941, "de", ["prop", {"L": 8.8, "S": 10.5, "sw": 0, "rc": 2.4, "tc": 1.2, "wx": 1.4, "ts": 3.6, "eng": 1, "col": "#7d8378", "rd": "de"}]], ["g91", "air", "Avions d'attaque", 5, "Fiat G.91 R/3", 1962, "de", ["prop", {"L": 10.3, "S": 8.6, "sw": 37, "rc": 3.0, "tc": 1.2, "wx": 0.6, "ts": 3.6, "eng": 0, "col": "#7e8468", "rd": "de"}]], ["f104g", "air", "Chasseurs", 6, "F-104G Starfighter", 1960, "de", ["prop", {"L": 16.7, "S": 6.6, "sw": 0, "rc": 2.6, "tc": 1.6, "wx": 0.6, "ts": 3.6, "eng": 0, "col": "#9aa0a6", "rd": "de"}]], ["tornado", "air", "Avions d'attaque", 7, "Tornado IDS", 1980, "de", ["jx", "f18", ["#6b7458", "#4f5640", "#868f72"]]], ["tigeruht", "air", "Hélicoptères", 8, "Tiger UHT", 2005, "de", ["heli", 0.92, "#55604a"]], ["s38", "sea", "Bateaux côtiers", 1, "Schnellboot S-38", 1940, "de", ["clone", "sboot", 0.95, "#8a9096", "#4e545a"]], ["z1", "sea", "Destroyers", 4, "Destroyer Z1 Leberecht Maass", 1937, "de", ["clone", "fletcher", 1.02, "#8a8f94", "#4e5358"]], ["hipper", "sea", "Croiseurs", 5, "Croiseur Admiral Hipper", 1939, "de", ["clone", "iowa", 0.74, "#8a8f94", "#4e5358"]], ["lutjens", "sea", "Destroyers", 6, "Destroyer Lütjens", 1969, "de", ["clone", "burke", 0.9, "#8a8f94", "#4e5358"]], ["brandenburg", "sea", "Frégates et corvettes", 7, "Frégate Brandenburg", 1994, "de", ["clone", "lafayette", 1.05, "#8a9096", "#4e545a"]], ["bw", "sea", "Frégates et corvettes", 8, "Frégate Baden-Württemberg", 2019, "de", ["clone", "fremm", 1.05, "#8a9096", "#4e545a"]], ["matilda", "land", "Moyens", 1, "Matilda II", 1939, "uk", ["clone", "churchill", 0.85, "#8a8d6a", "#4f513c"]], ["cromwell", "land", "Moyens", 3, "Cromwell", 1944, "uk", ["clone", "t34", 0.98, "#5f6a3c", "#353b21"]], ["chieftain", "land", "Lourds", 5, "Chieftain Mk3", 1966, "uk", ["clone", "challenger", 0.98, "#5e6646", "#353a27"]], ["chblack", "land", "Moyens", 8, "Challenger 2 Black Night", 2021, "uk", ["clone", "challenger", 1.03, "#59624a", "#32382a"]], ["hurri", "air", "Chasseurs", 1, "Hurricane Mk I", 1937, "uk", ["prop", {"L": 9.6, "S": 12.2, "sw": 0, "rc": 2.6, "tc": 1.3, "wx": 1.4, "ts": 3.6, "eng": 1, "col": "#6f7a5a", "rd": "uk"}]], ["meteor", "air", "Chasseurs", 4, "Gloster Meteor", 1944, "uk", ["prop", {"L": 12.6, "S": 13.1, "sw": 0, "rc": 2.8, "tc": 1.4, "wx": 0.6, "ts": 4.6, "eng": -2, "col": "#9aa0a6", "rd": "uk"}]], ["tornadof3", "air", "Chasseurs", 7, "Tornado F.3", 1986, "uk", ["jx", "f18", ["#8e959c", "#737a81", "#aab1b8"]]], ["belfast", "sea", "Croiseurs", 4, "Croiseur Belfast", 1939, "uk", ["clone", "iowa", 0.72, "#8b9196", "#4f5459"]], ["daring52", "sea", "Destroyers", 5, "Destroyer Daring (1952)", 1952, "uk", ["clone", "fletcher", 1.1, "#8c9399", "#4f555b"]], ["type22", "sea", "Frégates et corvettes", 6, "Frégate Type 22", 1979, "uk", ["clone", "lafayette", 1.0, "#8c9399", "#4f555b"]], ["type26", "sea", "Frégates et corvettes", 8, "Frégate Type 26", 2022, "uk", ["clone", "fremm", 1.05, "#8c9399", "#4f555b"]], ["somua", "land", "Moyens", 2, "Somua S35", 1936, "fr", ["clone", "sherman", 0.9, "#7b7a55", "#45442d"]], ["arl44", "land", "Lourds", 3, "ARL 44", 1949, "fr", ["clone", "tiger", 1.08, "#6b7148", "#3c4028"]], ["amx50", "land", "Lourds", 4, "AMX-50", 1950, "fr", ["clone", "tiger", 1.15, "#5f6a46", "#353b27"]], ["amx30", "land", "Moyens", 6, "AMX-30B2", 1982, "fr", ["clone", "leo", 0.98, "#6b7148", "#3c4028"]], ["leclercxlr", "land", "Moyens", 8, "Leclerc XLR", 2024, "fr", ["clone", "leclerc", 1.02, "#5b6748", "#343b29"]], ["ms406", "air", "Chasseurs", 1, "MS.406", 1938, "fr", ["prop", {"L": 8.2, "S": 10.6, "sw": 0, "rc": 2.4, "tc": 1.2, "wx": 1.4, "ts": 3.4, "eng": 1, "col": "#7c7f6a", "rd": "fr"}]], ["d520", "air", "Chasseurs", 2, "Dewoitine D.520", 1940, "fr", ["prop", {"L": 8.8, "S": 10.2, "sw": 0, "rc": 2.4, "tc": 1.1, "wx": 1.4, "ts": 3.4, "eng": 1, "col": "#6f7a5a", "rd": "fr"}]], ["mb157", "air", "Chasseurs", 3, "Bloch MB.157", 1942, "fr", ["prop", {"L": 9.6, "S": 10.8, "sw": 0, "rc": 2.4, "tc": 1.2, "wx": 1.4, "ts": 3.6, "eng": 1, "col": "#8b9184", "rd": "fr"}]], ["ouragan", "air", "Chasseurs", 4, "Dassault Ouragan", 1952, "fr", ["prop", {"L": 10.7, "S": 13.2, "sw": 10, "rc": 2.8, "tc": 1.6, "wx": 0.6, "ts": 4.4, "eng": 0, "col": "#b7bdc3", "rd": "fr"}]], ["vtb23", "sea", "Bateaux côtiers", 1, "Vedette VTB 23", 1940, "fr", ["clone", "pt109", 0.9, "#868d93", "#4c5257"]], ["fantasque", "sea", "Destroyers", 4, "Destroyer Le Fantasque", 1935, "fr", ["clone", "fletcher", 1.08, "#868d93", "#4c5257"]], ["colbert", "sea", "Croiseurs", 5, "Croiseur Colbert", 1959, "fr", ["clone", "iowa", 0.76, "#868d93", "#4c5257"]], ["forbin", "sea", "Destroyers", 7, "Frégate Forbin", 2008, "fr", ["clone", "daring", 1.0, "#868d93", "#4c5257"]], ["chiha", "land", "Moyens", 1, "Type 97 Chi-Ha", 1938, "jp", ["clone", "sherman", 0.82, "#7b7a55", "#45442d"]], ["strvm42", "land", "Moyens", 2, "Strv m/42", 1943, "se", ["clone", "t34", 0.92, "#4f6040", "#2c3622"]], ["g13", "land", "Chasseurs de chars", 3, "Panzerjäger G-13", 1946, "ch", ["clone", "elefant", 0.72, "#5e6648", "#353a28"]], ["type61", "land", "Moyens", 4, "Type 61", 1961, "jp", ["clone", "m60", 0.92, "#5f6a46", "#353b27"]], ["cr42", "air", "Chasseurs", 1, "Fiat CR.42", 1939, "it", ["prop", {"L": 8.3, "S": 9.7, "sw": 0, "rc": 2.0, "tc": 1.4, "wx": 1.4, "ts": 3.4, "eng": 1, "col": "#a39663", "rd": "us"}]], ["zero", "air", "Chasseurs", 2, "A6M Zero", 1940, "jp", ["prop", {"L": 9.1, "S": 12.0, "sw": 0, "rc": 2.4, "tc": 1.0, "wx": 1.4, "ts": 3.6, "eng": 1, "col": "#c9c6b4", "rd": "jp"}]], ["ki84", "air", "Chasseurs", 3, "Ki-84 Hayate", 1944, "jp", ["prop", {"L": 9.9, "S": 11.2, "sw": 0, "rc": 2.4, "tc": 1.1, "wx": 1.4, "ts": 3.8, "eng": 1, "col": "#5e6a42", "rd": "jp"}]], ["j29", "air", "Chasseurs", 4, "Saab J29 Tunnan", 1951, "se", ["prop", {"L": 10.2, "S": 11.0, "sw": 25, "rc": 2.8, "tc": 1.5, "wx": 0.4, "ts": 4.0, "eng": 0, "col": "#b7bdc3", "rd": "se"}]], ["draken", "air", "Chasseurs", 5, "Saab J35 Draken", 1960, "se", ["prop", {"L": 15.4, "S": 9.4, "sw": 60, "rc": 7.0, "tc": 1.4, "wx": -1.0, "ts": 0.1, "eng": 0, "col": "#8e959c", "rd": "se", "delta": 1}]], ["kfir", "air", "Chasseurs", 6, "Kfir C2", 1976, "il", ["jx", "m2000", ["#b8a37a", "#8c7a54", "#d2c09a"]]], ["f2a", "air", "Chasseurs", 7, "Mitsubishi F-2A", 2000, "jp", ["jx", "f16", ["#4a6a9a", "#36507a", "#6a8aba"]]], ["mas501", "sea", "Bateaux côtiers", 1, "MAS 501", 1937, "it", ["clone", "pt109", 0.8, "#8a9096", "#4e545a"]], ["fubuki", "sea", "Destroyers", 2, "Destroyer Fubuki", 1928, "jp", ["clone", "fletcher", 1.05, "#7d868d", "#454c52"]], ["mogami", "sea", "Croiseurs", 3, "Croiseur Mogami", 1935, "jp", ["clone", "iowa", 0.72, "#7d868d", "#454c52"]], ["gotalejon", "sea", "Croiseurs", 5, "Croiseur Göta Lejon", 1947, "se", ["clone", "fletcher", 1.35, "#8a9096", "#4e545a"]], ["saar5", "sea", "Frégates et corvettes", 6, "Corvette Sa'ar 5", 1994, "il", ["clone", "visby", 1.0, "#8a9096", "#4e545a"]], ["maya", "sea", "Destroyers", 8, "Destroyer Maya", 2020, "jp", ["clone", "burke", 1.05, "#7d868d", "#454c52"]]];
+const NATS=[["al","🛡️ Alliés",["us","ussr","ru","uk","fr"]],["ax","⚔️ Axe",["de","jp","it"]],["ot","🌍 Autres",["se","ch","kr","il"]]];
+const natOf=id=>{const f=(TANKS[id]||{}).flag;const n=NATS.find(x=>x[2].includes(f));return n?n[0]:"ot"};
+(()=>{const CN={us:"États-Unis",ussr:"URSS",ru:"Russie",de:"Allemagne",uk:"Royaume-Uni",fr:"France",se:"Suède",ch:"Suisse",jp:"Japon",kr:"Corée du Sud",il:"Israël",it:"Italie"};
+ const SG={"Moyens":"Char moyen","Lourds":"Char lourd","Légers":"Char léger","Chasseurs de chars":"Chasseur de chars","Chasseurs":"Avion de chasse","Avions d'attaque":"Avion d'attaque","Hélicoptères":"Hélicoptère","Bombardiers":"Bombardier","Bateaux côtiers":"Bateau côtier","Frégates et corvettes":"Frégate","Destroyers":"Destroyer","Croiseurs":"Croiseur","Cuirassés":"Cuirassé"};
+ const CO={1:200,2:600,3:1200,4:2200,5:3500,6:5000,7:7000,8:9500};
+ const GD=" Ses canons tirent droit devant (bouton FEU). Il vole : seuls les drones, les missiles et la DCA peuvent le toucher.";
+ for(const [id,camp,cls,r,n,y,f,sp] of NEWV){const base={key:id,name:n,country:CN[f]||"",flag:f,year:y,cost:CO[r],d:`${SG[cls]||cls} (${CN[f]||""}, ${y}).`,_cls:cls,_r:r,_camp:camp};
+   if(sp[0]==="clone"){const B=TANKS[sp[1]];TANKS[id]=Object.assign({},B,base,{s:B.s*sp[2],col:sp[3],dk:sp[4]})}
+   else if(sp[0]==="prop"){const pr=Object.assign({},sp[1]),col=pr.col;delete pr.col;TANKS[id]=Object.assign({},TANKS.bf109,base,{prop:pr,col,dk:"#2a2e2a",hp:3+r,sp:1.2+r*.04,dmg:r>3?1:0,s:1,d:base.d+GD})}
+   else if(sp[0]==="jx"){TANKS[id]=Object.assign({},TANKS.f16,base,{jx:id,hp:4+Math.round(r/2),d:base.d+" Missiles guidés ou canon (bouton de mode)."})}
+   else{const B=TANKS.apache;TANKS[id]=Object.assign({},B,base,{s:B.s*sp[1],col:sp[2],d:base.d+" "+B.d})}}})();
+
+/* ===== Amélioration des véhicules avec les points de recherche ===== */
+const UPMAX=5,UPC={};
+function upTarget(id){try{return upTarget0(id)}catch(e){return null}}
+function upTarget0(id){const K=TANKS[id];if(!K)return null;const T=TREE[campOf(K)];if(!T||!T.pos[id])return null;const n=treeLinks(T).filter(l=>l[0]===id).map(l=>TANKS[l[1]]).filter(Boolean);
+  if(!n.length)return null;n.sort((a,b)=>(b.hp+b.dmg*3)-(a.hp+a.dmg*3));return n[0]}
+function upStats(id,l){const K=TANKS[id],T=upTarget(id);if(!T||!l)return{hp:K.hp,sp:K.sp,dmg:K.dmg||0,cd:K.cd};const f=l/UPMAX;
+  let hp=K.hp+Math.max(0,T.hp-K.hp)*f,sp=K.sp+Math.max(0,T.sp-K.sp)*f,dmg=(K.dmg||0)+Math.max(0,(T.dmg||0)-(K.dmg||0))*f,cd=K.cd-Math.max(0,K.cd-T.cd)*f;
+  if(T.hp<=K.hp&&T.sp<=K.sp&&(T.dmg||0)<=(K.dmg||0)&&T.cd>=K.cd)hp=K.hp+2*f;
+  return{hp:Math.round(hp),sp:+sp.toFixed(3),dmg:Math.round(dmg),cd:+cd.toFixed(3)}}
+function upK(id){const K=TANKS[id],l=Math.min(UPMAX,(meta.up||{})[id]||0);if(!l||!upTarget(id))return K;const k=id+":"+l;if(UPC[k])return UPC[k];return UPC[k]=Object.assign({},K,upStats(id,l))}
+const upCost=(id,l)=>{const T=upTarget(id);return Math.max(15*l,Math.round((T?T.cost:1000)*.06*l))};
+function renderUpg(id){const b=$("upgBox");if(!b)return;const K=TANKS[id],T=upTarget(id),l=(meta.up||{})[id]||0,own=meta.tanks.includes(id);
+  if(!own||!T){b.innerHTML=T?"":'<div class="upgc"><b>Amélioration</b><p>Ce véhicule est déjà au bout de sa branche : il ne peut pas être amélioré.</p></div>';return}
+  const a=upStats(id,l),m=upStats(id,UPMAX),row=(n,x,y,inv)=>`<span>${n} <b>${x}</b>${x!==y?` → <i>${y}</i>`:""}</span>`;
+  const nx=l<UPMAX?upCost(id,l+1):0;
+  b.innerHTML=`<div class="upgc"><b>Amélioration · niv. ${l}/${UPMAX}</b><div class="upgd">${Array.from({length:UPMAX},(_,i)=>`<i class="${i<l?"on":""}"></i>`).join("")}</div>
+   <p>Au niveau ${UPMAX}, ${K.name} a les mêmes forces que le ${T.name} (rang suivant).</p>
+   <div class="upgs">${row("Blindage",a.hp,m.hp)}${row("Vitesse",a.sp.toFixed(2),m.sp.toFixed(2))}${row("Dégâts",a.dmg,m.dmg)}${row("Rechargement",a.cd.toFixed(2)+" s",m.cd.toFixed(2)+" s")}</div>
+   ${l<UPMAX?`<button class="mbtn" id="upgBtn" ${(meta.rp||0)<nx?"disabled":""}>Améliorer : ${nx} 🔬 <small>(tu as ${meta.rp||0})</small></button>`:`<p class="upgmax">✔ Niveau maximum atteint</p>`}</div>`;
+  const bt=$("upgBtn");if(bt)bt.onclick=()=>{const c=upCost(id,l+1);if((meta.rp||0)<c)return;meta.rp-=c;(meta.up=meta.up||{})[id]=l+1;saveMeta();sfx("levelup");renderUpg(id);try{updTank()}catch(e){}}}
+
+/* ===== Arbre de recherche (garage) ===== */
+const TREE={
+ land:{cls:[["LÉGERS","◇",1],["MOYENS","◆",4],["LOURDS","⬢",3],["CHASSEURS DE CHARS","▲",2]],
+  pos:{m3st:[0,0,1],luchs:[0,0,2],m24:[0,0,3],pt76:[0,0,4],amx13:[0,0,5],m551:[0,0,6],sprut:[0,0,7],cv90:[0,0,8],t54:[1,2,5],leo1:[1,3,5],t72:[1,3,6],sherman:[1,0,1],pz3j:[1,1,1],t34:[1,0,2],pz4h:[1,1,2],panther:[1,0,3],t3485:[1,1,3],centurion:[1,0,4],pershing:[1,1,4],m60:[1,0,5],strv:[1,1,5],leo:[1,0,6],pz68:[1,1,6],abrams:[1,2,6],
+   leclerc:[1,0,7],t90:[1,1,7],challenger:[1,2,7],leo2a8:[1,0,8],k2:[1,1,8],merkava:[1,2,8],type10:[1,3,8],b1:[2,0,1],kv1:[2,1,1],kv2:[2,0,2],churchill:[2,1,2],tiger:[2,0,3],is2:[2,0,4],maus:[2,1,4],tiger2:[2,2,4],is3:[2,0,5],t29:[2,1,5],is7:[2,2,5],t10m:[2,0,6],m103:[2,1,6],conq:[2,2,6],marder:[3,0,1],stug:[3,0,2],elefant:[3,0,3],jpanther:[3,1,3],jtiger:[3,0,4],su100:[3,1,4],kanjpz:[3,0,5],centauro:[3,0,7]}},
+ sea:{cls:[["BATEAUX CÔTIERS","◇",2],["FRÉGATES ET CORVETTES","◆",1],["DESTROYERS","⬢",1],["CROISEURS","▲",1],["CUIRASSÉS","■",2]],
+  pos:{pt109:[0,0,1],vosper:[0,1,1],sboot:[0,0,2],g5:[0,1,2],fairmile:[0,0,3],pr183:[0,0,4],pr206:[0,0,5],vedette:[0,0,6],pr1241:[0,0,7],flower:[1,0,1],bswan:[1,0,2],tacoma:[1,0,3],riga:[1,0,4],knox:[1,0,5],lafayette:[1,0,6],visby:[1,0,7],fremm:[1,0,8],clemson:[2,0,1],fletcher:[2,0,2],gearing:[2,0,3],pr56:[2,0,4],adams:[2,0,5],burke:[2,0,6],daring:[2,0,7],zumwalt:[2,0,8],emden:[3,0,2],atlanta:[3,0,3],baltimore:[3,0,4],desmoines:[3,0,5],kirov:[3,0,6],tico:[3,0,7],dread:[4,0,1],dunk:[4,0,2],bismarck:[4,0,3],richelieu:[4,1,3],yamato:[4,0,4],iowa:[4,0,5]}},
+ air:{cls:[["CHASSEURS","✈",3],["AVIONS D'ATTAQUE","◆",1],["BOMBARDIERS","⬢",1],["HÉLICOPTÈRES","✚",2]],
+  pos:{bf109:[0,0,1],spit:[0,0,2],p51:[0,0,3],me262:[0,0,4],mig15:[0,0,5],f86:[0,1,5],mig21:[0,0,6],f4:[0,1,6],mir3:[0,2,6],f16:[0,0,7],m2000:[0,1,7],f14:[0,2,7],su27:[0,1,9],gripen:[0,2,9],rafale:[0,0,8],f18:[0,1,8],typhoon:[0,2,8],f22:[0,0,9],f35:[0,0,10],stuka:[1,0,1],il2:[1,0,2],a26:[1,0,3],skyr:[1,0,4],a4:[1,0,5],harrier:[1,0,6],a10:[1,0,7],su25:[1,0,8],he111:[2,0,1],b17:[2,0,2],lanc:[2,0,3],b29:[2,0,4],canb:[2,0,5],huey:[3,0,5],alou:[3,1,5],mi24:[3,0,6],apache:[3,0,7],tigre:[3,0,8],ka52:[3,1,8]}}};
+const RN=["I","II","III","IV","V","VI","VII","VIII"];
+function treeLinks(T){if(T.links)return T.links;const L=[],P=T.pos;
+  for(let c=0;c<T.cls.length;c++){const sub={};for(const [k,[cc,s,r]] of Object.entries(P))if(cc===c)(sub[s]=sub[s]||[]).push([r,k]);
+    for(const [s,l] of Object.entries(sub)){l.sort((a,b)=>a[0]-b[0]);for(let i=1;i<l.length;i++)L.push([l[i-1][1],l[i][1]]);
+      if(+s>0){const [r0,k0]=l[0];let best=null;for(const [ss,ll] of Object.entries(sub))for(const [r,k] of ll)if(r<r0&&(!best||r>best[0]||(r===best[0]&&P[k][1]<P[best[1]][1])))best=[r,k];if(best)L.push([best[1],k0])}}}
+  return T.links=L}
+function treePrev(id){const T=TREE[campOf(TANKS[id])];if(!T||!T.pos[id])return[];return treeLinks(T).filter(l=>l[1]===id).map(l=>l[0])}
+const isRes=id=>meta.tanks.includes(id)||(meta.res||[]).includes(id),rpCost=id=>TANKS[id].cost,buyCost=id=>Math.round(TANKS[id].cost*.5);
+function treeOK(id){if(isRes(id))return true;const pv=treePrev(id);return !pv.length||pv.some(isRes)}
+const TV={};
+function treeHTML(){const camp=CAMP(),T=TREE[camp];if(!T)return"";
+  const ranks=[...new Set(Object.values(T.pos).map(p=>p[2]))].sort((a,b)=>a-b),col={};ranks.forEach((r,i)=>col[r]=i+2);
+  let rows=[],b=2;for(const c of T.cls){rows.push(b);b+=c[2]}
+  let h=`<div class="tg" style="grid-template-columns:118px repeat(${ranks.length},150px);grid-template-rows:40px repeat(${b-2},150px)">`;
+  T.cls.forEach((c,i)=>{h+=`<div class="thd" style="grid-row:${rows[i]}/${rows[i]+c[2]}"><span>${c[1]}</span>${c[0]}</div><div class="tband${i%2?" o":""}" style="grid-row:${rows[i]}/${rows[i]+c[2]};grid-column:1/${ranks.length+2}"></div>`});
+  ranks.forEach(r=>h+=`<div class="trk" style="grid-column:${col[r]}">RANG ${RN[Math.min(7,r-1)]}</div>`);
+  for(const [id,[c,s,r]] of Object.entries(T.pos)){const K=TANKS[id];if(!K||K.removed)continue;const own=meta.tanks.includes(id),sel=meta.tank===id,ok=treeOK(id);
+    const res=isRes(id),cls=sel?"sel own":own?"own":res?"buy":ok?"next":"lock",lv=(meta.up||{})[id]||0,tag=sel?`✔ Choisi${lv?" · ★"+lv:""}`:own?`✔ Débloqué${lv?" · ★"+lv:""}`:res?`🛒 ${buyCost(id)} 🏅`:ok?`🔬 ${rpCost(id)}`:`🔒 🔬 ${rpCost(id)}`;
+    const poor=!own&&(res?meta.medals<buyCost(id):ok&&(meta.rp||0)<rpCost(id));
+    h+=`<button class="tn ${cls}${poor?" poor":""}" data-tid="${id}" style="grid-row:${rows[c]+s};grid-column:${col[r]}"><img src="${thumbC(id)}" alt=""><b>${svgFlag(K.flag)}${K.name}</b><i>${K.year}</i><s>${tag}</s></button>`}
+  return h+'</div>'}
+function initTree(){const vp=$("tvp");if(!vp)return;const st=$("tst"),W=st.querySelector(".tg"),camp0=CAMP(),T=TREE[camp0],camp=camp0+":"+curNat(camp0);vp.querySelectorAll("#tnat button[data-nat]").forEach(b=>b.onclick=e=>{e.stopPropagation();natSel[camp0]=b.dataset.nat;sfx("click");renderShop()});
+  const r0=W.getBoundingClientRect(),sc=r0.width/W.offsetWidth||1;let s=`<svg class="tln" width="${W.offsetWidth}" height="${W.offsetHeight}">`;
+  for(const [a,b] of treeLinks(T)){const A=W.querySelector(`[data-tid="${a}"]`),B=W.querySelector(`[data-tid="${b}"]`);if(!A||!B)continue;
+    const x1=A.offsetLeft+A.offsetWidth,y1=A.offsetTop+A.offsetHeight/2,x2=B.offsetLeft,y2=B.offsetTop+B.offsetHeight/2,mx=x2-12,c=isRes(a)?"#e6b43a":"#6c7a3a";if(Math.abs(x1-B.offsetLeft-B.offsetWidth)<4||A.offsetLeft===B.offsetLeft){const xm=A.offsetLeft+A.offsetWidth/2,yb=A.offsetTop+A.offsetHeight,yt=B.offsetTop;s+=`<path d="M${xm} ${yb}V${yt-7}" fill="none" stroke="${c}" stroke-width="3"/><path d="M${xm-7} ${yt-9}L${xm+7} ${yt-9}L${xm} ${yt}Z" fill="${c}"/>`;continue}
+    s+=`<path d="M${x1} ${y1}H${mx}V${y2}H${x2-8}" fill="none" stroke="${c}" stroke-width="3"/><path d="M${x2-10} ${y2-7}L${x2-10} ${y2+7}L${x2} ${y2}Z" fill="${c}"/>`}
+  W.insertAdjacentHTML("beforeend",s+"</svg>");
+  let v=TV[camp];if(!v){v=TV[camp]={z:.62,x:8,y:8};const S=W.querySelector(".tn.sel")||W.querySelector(".tn.own")||W.querySelector(".tn");if(S){v.x=vp.clientWidth/2-(S.offsetLeft+S.offsetWidth/2)*v.z;v.y=vp.clientHeight/2-(S.offsetTop+S.offsetHeight/2)*v.z}}const SW=()=>W.offsetWidth,SH=()=>W.offsetHeight;
+  function clamp(){const w=SW()*v.z,hh=SH()*v.z,vw=vp.clientWidth,vh=vp.clientHeight,m=30;v.x=w<vw?(vw-w)/2:Math.min(m,Math.max(vw-w-m,v.x));v.y=hh<vh?(vh-hh)/2:Math.min(m,Math.max(vh-hh-m,v.y))}
+  function ap(){clamp();st.style.transform=`translate(${v.x}px,${v.y}px) scale(${v.z})`}
+  const minZ=()=>Math.min(vp.clientWidth/SW(),vp.clientHeight/SH())*.9;
+  function zoomAt(nz,cx,cy){nz=Math.max(minZ(),Math.min(1.8,nz));v.x=cx-(cx-v.x)*nz/v.z;v.y=cy-(cy-v.y)*nz/v.z;v.z=nz;ap()}
+  ap();const pts=new Map();let last=null,dist=0;vp._drag=false;
+  vp.onpointerdown=e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});dist=0;vp._drag=false};
+  vp.onpointermove=e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;dist+=Math.abs(dx)+Math.abs(dy);
+    if(dist>8&&!vp._drag){vp._drag=true;try{vp.setPointerCapture(e.pointerId)}catch(_){}}
+    if(pts.size===1&&vp._drag){v.x+=dx;v.y+=dy;ap()}
+    if(pts.size===2){vp._drag=true;const R=vp.getBoundingClientRect(),[a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y),cx=(a.x+b.x)/2-R.left,cy=(a.y+b.y)/2-R.top;if(last){v.x+=cx-last.cx;v.y+=cy-last.cy;zoomAt(v.z*d/last.d,cx,cy)}last={d,cx,cy}}};
+  const up=e=>{pts.delete(e.pointerId);last=null;if(vp._drag)setTimeout(()=>vp._drag=false,60)};vp.onpointerup=up;vp.onpointercancel=up;
+  vp.onwheel=e=>{e.preventDefault();const R=vp.getBoundingClientRect();zoomAt(v.z*Math.exp(-e.deltaY*.0015),e.clientX-R.left,e.clientY-R.top)};
+  $("tzi").onclick=()=>zoomAt(v.z*1.3,vp.clientWidth/2,vp.clientHeight/2);$("tzo").onclick=()=>zoomAt(v.z/1.3,vp.clientWidth/2,vp.clientHeight/2);
+  $("tzf").onclick=()=>{v.z=minZ()/.9;v.x=v.y=0;ap()}}
+function treeTap(id){const K=TANKS[id];
+  if(!meta.tanks.includes(id)){if(!treeOK(id)){const pv=treePrev(id).map(p=>TANKS[p].name).join(" ou ");treeMsg(`🔒 Recherche d'abord : ${pv}`);sfx("click");return}
+    if(!isRes(id)){const c=rpCost(id);if((meta.rp||0)<c){treeMsg(`🔬 Il te manque ${c-(meta.rp||0)} points de recherche pour ${K.name}`);sfx("click");return}
+      meta.rp-=c;(meta.res=meta.res||[]).push(id);saveMeta();sfx("levelup");renderShop();treeMsg(`🔬 ${K.name} recherché ! Achète-le pour ${buyCost(id)} 🏅`);return}
+    const b=buyCost(id);if(meta.medals<b){treeMsg(`🏅 Il te manque ${b-meta.medals} médailles pour acheter ${K.name}`);sfx("click");return}
+    meta.medals-=b;meta.tanks.push(id);sfx("levelup")}else sfx("click");
+  meta.tank=id;saveMeta();renderShop();updTank();openSkins(id)}
+/* ===== Arbre par pays ===== */
+for(const [id,camp,cls,r] of NEWV){const T=TREE[camp],c=T.cls.findIndex(x=>x[0].toLowerCase()===cls.toLowerCase());if(c>=0)T.pos[id]=[c,0,r]}
+treeLinks=function(T){if(T.links)return T.links;const L=[];const g={};
+  for(const [id,[c,s,r]] of Object.entries(T.pos)){if(!TANKS[id])continue;const k=natOf(id)+"|"+c;(g[k]=g[k]||[]).push([Math.min(8,r),TANKS[id].year,id])}
+  for(const l of Object.values(g)){l.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);for(let i=1;i<l.length;i++)L.push([l[i-1][2],l[i][2]])}
+  return T.links=L};
+const natSel={};
+function curNat(camp){if(natSel[camp])return natSel[camp];const T=TREE[camp];const id=T&&T.pos[meta.tank]?meta.tank:null;return natSel[camp]=id?natOf(id):"al"}
+treeHTML=function(){const camp=CAMP(),T=TREE[camp];if(!T)return"";const nat=curNat(camp);
+  const ids=Object.keys(T.pos).filter(id=>TANKS[id]&&!TANKS[id].removed&&natOf(id)===nat);
+  const cls=T.cls.map((c,i)=>i).filter(i=>ids.some(id=>T.pos[id][0]===i));
+  let h=`<div class="tg" style="grid-template-columns:118px repeat(8,150px);grid-template-rows:40px">`;
+  RN.forEach((r,i)=>h+=`<div class="trk" style="grid-column:${i+2}">RANG ${r}</div>`);
+  cls.forEach((c,ri)=>{h+=`<div class="thd" style="grid-row:${ri+2}"><span>${T.cls[c][1]}</span>${T.cls[c][0]}</div>`;
+    for(let r=1;r<=8;r++){const L=ids.filter(id=>T.pos[id][0]===c&&Math.min(8,T.pos[id][2])===r).sort((a,b)=>TANKS[a].year-TANKS[b].year);
+      h+=`<div class="tcell" style="grid-row:${ri+2};grid-column:${r+1}">`;
+      for(const id of L){const K=TANKS[id],own=meta.tanks.includes(id),sel=meta.tank===id,ok=treeOK(id),res=isRes(id),lv=(meta.up||{})[id]||0;
+        const cl=sel?"sel own":own?"own":res?"buy":ok?"next":"lock",tag=sel?`✔ Choisi${lv?" · ★"+lv:""}`:own?`✔ Débloqué${lv?" · ★"+lv:""}`:res?`🛒 ${buyCost(id)} 🏅`:ok?`🔬 ${rpCost(id)}`:`🔒 🔬 ${rpCost(id)}`;
+        const poor=!own&&(res?meta.medals<buyCost(id):ok&&(meta.rp||0)<rpCost(id));
+        h+=`<button class="tn ${cl}${poor?" poor":""}" data-tid="${id}"><img src="${thumbC(id)}" alt=""><b>${svgFlag(K.flag)}${K.name}</b><i>${K.year}</i><s>${tag}</s></button>`}
+      h+=`</div>`}});
+  return h+'</div>'};
+function natTabs(){const camp=CAMP(),T=TREE[camp];if(!T)return"";const nat=curNat(camp);
+  return `<div id="tnat">${NATS.filter(n=>Object.keys(T.pos).some(id=>TANKS[id]&&natOf(id)===n[0])).map(n=>`<button data-nat="${n[0]}" class="${n[0]===nat?"on":""} g${n[0]}">${n[1]}</button>`).join("")}</div>`}
+
+function treeMsg(t){const m=$("tmsg");if(!m)return;m.textContent=t;m.classList.add("on");clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove("on"),2200)}
+
 function renderShop(){
   $("shopm").textContent=meta.medals;$("shopg").textContent=meta.gems||0;$("medN").textContent=meta.medals;
-  let h='<h3 class="sh3">'+(SEA()?"Bateaux (taille réelle comparée)":AIR()?"Avions et hélicoptères":"Chars")+'</h3><div class="tkgrid">';
-  for(const id of Object.keys(TANKS).sort((a,b)=>(SEA()||AIR())?((TANKS[a].cost||0)-(TANKS[b].cost||0)):0)){const K=TANKS[id],own=meta.tanks.includes(id),sel=meta.tank===id;if(K.removed||(K.secret&&!own)||(campOf(K)!==CAMP()))continue;
+  let h='<h3 class="sh3">'+(SEA()?"Bateaux (taille réelle comparée)":AIR()?"Avions et hélicoptères":"Chars")+'</h3><div id="tvp">'+natTabs()+'<div id="tst">'+treeHTML()+'</div><div id="tmsg"></div><div id="tzb"><button id="tzi" aria-label="Zoomer">+</button><button id="tzo" aria-label="Dézoomer">−</button><button id="tzf" class="s">Tout</button></div></div><p class="ttip">Glisse pour te déplacer · touche un véhicule pour le choisir ou le rechercher</p><div class="tkgrid" id="tspc">';let sp=0;
+  for(const id of Object.keys(TANKS).sort((a,b)=>(SEA()||AIR())?((TANKS[a].cost||0)-(TANKS[b].cost||0)):0)){const K=TANKS[id],own=meta.tanks.includes(id),sel=meta.tank===id;if(K.removed||(K.secret&&!own)||(campOf(K)!==CAMP())||(TREE[CAMP()]&&TREE[CAMP()].pos[id]))continue;sp++;
     h+=`<button class="card tkc${sel?" sel":""}" data-tank="${id}" ${!own&&meta.medals<K.cost?"disabled":""}><img class="thumb" src="${thumb(id)}" alt=""><b>${svgFlag(K.flag)}${K.name}</b><span class="tkt">${sel?"✔ Choisi":own?"":"🔒 "+K.cost+" médailles"}</span></button>`}
-  h+='</div>';
+  h+='</div>';if(!sp)h=h.replace('<div class="tkgrid" id="tspc"></div>','');else h=h.replace('<div class="tkgrid" id="tspc">','<h3 class="sh3">Spéciaux</h3><div class="tkgrid" id="tspc">');
   h+='<h3 class="sh3">Expérience</h3>';
   h+=MUP.map(u=>{const l=ml(u.id),mx=l>=u.max,c=mcost(u);
     return`<button class="card${mx?" maxed":""}" data-id="${u.id}" ${mx||meta.medals<c?"disabled":""}><svg viewBox="0 0 44 44" aria-hidden="true">${ICON[u.icon]}</svg><b>${u.name}<em>niv. ${l} / ${u.max}</em></b><small>${u.d} (actuel : +${l*10} %)</small><span class="cost">${mx?"Niveau max":c+" médailles"}</span></button>`}).join("");
   h+=catalogHTML();
-  $("mcards").innerHTML=h;
+  $("mcards").innerHTML=h;shopLayout();requestAnimationFrame(initTree);
 }
-$("mcards").addEventListener("click",e=>{if(e.target.id==="catBtn"){sfx("click");const c=$("catal");c.hidden=!c.hidden;e.target.textContent=(c.hidden?"Voir":"Cacher")+" le catalogue";if(!c.hidden)fillCatalog();return}
+function shopLayout(){const mc=$("mcards"),sh=$("shop");if(!$("tvp")){sh.classList.remove("tm");return}sh.classList.add("tm");
+  $("gbm").textContent=meta.medals;$("gbr").textContent=meta.rp||0;$("gbg").textContent=meta.gems||0;
+  const L=$("gplc"),R=$("gprc");L.innerHTML="";R.innerHTML="";let side=null;
+  let past=false;for(const n of [...mc.children]){if(n.id==="tvp"){past=true;continue}if(!past||n.classList.contains("ttip"))continue;
+    if(n.tagName==="H3"){side=/Spéciaux/.test(n.textContent)?L:R}
+    (side||R).appendChild(n)}
+  if(!L.children.length)L.innerHTML='<p style="color:var(--sand);margin:6px 0 14px">Aucun véhicule spécial pour l\'instant.</p>';
+  const cd=$("gplcode");if(!cd.children.length){cd.appendChild($("secretIn").parentNode);cd.appendChild($("secretMsg"))}}
+const shopClick=e=>{const tn=e.target.closest(".tn");if(tn){if($("tvp")._drag)return;treeTap(tn.dataset.tid);return}if(e.target.id==="catBtn"){sfx("click");const c=$("catal");c.hidden=!c.hidden;e.target.textContent=(c.hidden?"Voir":"Cacher")+" le catalogue";if(!c.hidden)fillCatalog();return}
   const b=e.target.closest(".card");if(!b||b.disabled)return;
   if(b.dataset.tank){const id=b.dataset.tank,K=TANKS[id];
     if(!meta.tanks.includes(id)){if(meta.medals<K.cost)return;meta.medals-=K.cost;meta.tanks.push(id);sfx("levelup")}else sfx("click");
     meta.tank=id;saveMeta();renderShop();updTank();openSkins(id);return}
   const u=MUP.find(x=>x.id===b.dataset.id),c=mcost(u);
-  if(meta.medals<c||ml(u.id)>=u.max)return;meta.medals-=c;meta.lv[u.id]=ml(u.id)+1;saveMeta();sfx("levelup");renderShop()});
+  if(meta.medals<c||ml(u.id)>=u.max)return;meta.medals-=c;meta.lv[u.id]=ml(u.id)+1;saveMeta();sfx("levelup");renderShop()};$("mcards").addEventListener("click",shopClick);$("gpl").addEventListener("click",shopClick);$("gpr").addEventListener("click",shopClick);
+$("gback").addEventListener("click",()=>$("back").click());
+$("gtl").addEventListener("click",()=>{$("gpr").classList.remove("on");$("gpl").classList.toggle("on");sfx("click")});
+$("gtr").addEventListener("click",()=>{$("gpl").classList.remove("on");$("gpr").classList.toggle("on");sfx("click")});
+document.querySelectorAll(".gpan .gx").forEach(b=>b.addEventListener("click",()=>$(b.dataset.close).classList.remove("on")));
 $("toshop").addEventListener("click",()=>{initAudio();sfx("click");$("ov").hidden=true;renderShop();$("shop").hidden=false});
 $("back").addEventListener("click",()=>{sfx("click");$("shop").hidden=true;$("ov").hidden=false;updTank()});
 $("go").addEventListener("click",()=>{initAudio();sfx("click");$("ov").hidden=true;resetLvAch();newRun();startLevel()});
@@ -2976,6 +3475,8 @@ $("pauseBtn").addEventListener("click",()=>{sfx("click");setPause(true)});
 $("resume").addEventListener("click",()=>{sfx("click");setPause(false)});
 $("quit").addEventListener("click",()=>{sfx("click");$("pauseov").hidden=true;P.hp=0;burst(P.x,P.y,30,true);state="dead";setTimeout(gameOver,700)});
 let achFrom="ov";
+$("tobp").addEventListener("click",()=>{initAudio();sfx("click");renderBP();$("ov").hidden=true;$("bpov").hidden=false});
+$("bpBack").addEventListener("click",()=>{sfx("click");$("bpov").hidden=true;$("ov").hidden=false;updTank()});
 $("toach").addEventListener("click",()=>{initAudio();sfx("click");checkMetaAch();renderAch();achFrom="ov";$("ov").hidden=true;$("achov").hidden=false});
 $("pauseAch").addEventListener("click",()=>{sfx("click");renderAch();achFrom="pauseov";$("pauseov").hidden=true;$("achov").hidden=false});
 $("achBack").addEventListener("click",()=>{sfx("click");$("achov").hidden=true;$(achFrom).hidden=false;if(achFrom==="ov")updTank()});
@@ -3260,7 +3761,7 @@ function skinPrev(cvs,veh,key){const g=cvs.getContext("2d"),K=TANKS[veh],oc=ctx,
     const span=K.naval?Math.max(60,K.hl*2.4*2.3):K.plane?92:K.heli?80:Math.max(64,(K.hl+K.tox+K.len+10)*1.25),sc=Math.min(cvs.width/(span*K.s),cvs.height/(44*K.s));
     g.setTransform(sc,0,0,sc,0,0);const t={x:cvs.width/2/sc-(K.plane||K.naval?0:4),y:cvs.height/2/sc,a:0,t:0,s:K.s,inv:0,sh:0,flash:0,recoil:0,mflash:0,odo:0,dr:[]};
     skinned(t,key,K,()=>drawTank(t,K.col,K.dk,true))}catch(e){}finally{ctx=oc;meta.tank=om;st=os;VEH=ov}}
-function openSkins(veh){skinVeh=veh;const K=TANKS[veh],L=skinsOf(veh),own=(meta.skins&&meta.skins[veh])||[],cur=mySkin(veh);
+function openSkins(veh){skinVeh=veh;try{renderUpg(veh)}catch(e){}const K=TANKS[veh],L=skinsOf(veh),own=(meta.skins&&meta.skins[veh])||[],cur=mySkin(veh);
   $("skt").innerHTML=svgFlag(K.flag)+K.name+" · Skins";$("skg").textContent=meta.gems||0;
   $("skl").innerHTML=[{key:"",n:"Origine",tier:-1,price:0}].concat(L).map(s=>{const has=!s.key||own.includes(s.key),on=(cur||"")===s.key;
     return`<button class="skc${on?" on":""}" data-k="${s.key}" ${!has&&(meta.gems||0)<s.price?"disabled":""}><canvas width="240" height="130" data-k="${s.key}"></canvas><b>${s.n}</b><small>${s.tier<0?"Peinture d'origine":s.reward?"Récompense de Noël":SKTIER[s.tier]}</small><span class="cost">${on?"Équipé":has?"Équiper":s.price+" 💎"}</span></button>`}).join("");
@@ -3950,6 +4451,10 @@ function jDetails(D,b0,b1,b2,now){const c=ctx,nl=D.fus[0][0];
   if(D.serial){c.save();c.translate(D.fus[D.fus.length-1][0]+2.6,0);c.rotate(Math.PI/2);c.fillStyle="rgba(30,34,38,.55)";c.font="700 .5px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(D.serial,0,0);c.restore()}
   c.strokeStyle="rgba(40,44,48,.12)";c.lineWidth=.18;for(const m of[1,-1]){c.beginPath();c.moveTo(-1,.9*m);c.lineTo(-5,.8*m);c.stroke()}}
 
+JDEF.f4=Object.assign({},JDEF.f18,{col:["#7d8466","#5c6248","#9aa186"],marks:[["us",-2.8,-4.6,.85],["txt",-2.8,4.6,"USAF"]]});
+JDEF.mir3=Object.assign({},JDEF.m2000,{col:["#8a8f86","#6c7168","#a8ada4"]});JDEF.f14=Object.assign({},JDEF.f18,{col:["#a8afb6","#8a9198","#c4cad0"]});JDEF.gripen=Object.assign({},JDEF.typhoon,{col:["#8e959c","#737a81","#aab1b8"],marks:[["txt",-3.3,3.2,"SE"],["txt",-3.3,-3.2,"SE"]]});
+for(const [id,camp,cls,r,n,y,f,sp] of NEWV)if(sp[0]==="jx")JDEF[id]=Object.assign({},JDEF[sp[1]],{col:sp[2]});
+try{document.body.appendChild($("toast"))}catch(e){}
 updTank();size();requestAnimationFrame(loop);
 {let done=false;try{done=localStorage.getItem("assaut-tuto")==="1"||!!localStorage.getItem("assaut-meta")}catch(e){}if(!done)showTuto(0)}
 }
